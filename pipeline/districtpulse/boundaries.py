@@ -4,7 +4,8 @@ Steps:
 1. Download source boundary files (see docs/sources.md).
 2. Clip every layer to California's shoreline so districts don't extend
    into the ocean or the bay on the map.
-3. Keep each district that touches an in-scope county, in full.
+3. Keep every district statewide; flag the ones that touch an in-scope
+   county (first-release coverage).
 4. Record every county each district covers (in scope or not).
 5. Write GeoJSON per layer, a PMTiles archive (via tippecanoe) and a
    small districts.json index the site loads for search and zooming.
@@ -169,8 +170,11 @@ def build() -> None:
         districts = load_chamber(ch, outline)
         cov = county_coverage(districts, counties, min_overlap)
         cov["in_scope"] = cov["county_fips"].isin(scope_fips)
-        keep_ids = set(cov.loc[cov["in_scope"], "id"])
-        districts = districts[districts["id"].isin(keep_ids)].copy()
+        # Every district statewide is kept (all are clickable); in_scope marks the
+        # ones that touch a first-release county and will get data first.
+        scope_ids = set(cov.loc[cov["in_scope"], "id"])
+        districts = districts.copy()
+        districts["in_scope"] = districts["id"].isin(scope_ids)
         districts["label"] = [short_label(ch.key, n) for n in districts["number"]]
 
         geo = districts.to_crs(WGS84)
@@ -184,6 +188,7 @@ def build() -> None:
                     "number": int(row.number),
                     "label": row.label,
                     "name": f"{ch.long_name} {row.number}",
+                    "inScope": bool(row.in_scope),
                     "bbox": [round(v, 5) for v in (minx, miny, maxx, maxy)],
                     "counties": [
                         {
@@ -198,7 +203,7 @@ def build() -> None:
             )
 
         path = BUILD / f"{ch.key}.geojson"
-        write_geojson(districts, path, ["id", "chamber", "number", "label"])
+        write_geojson(districts, path, ["id", "chamber", "number", "label", "in_scope"])
         layer_files[ch.key] = str(path)
 
         # One label point per district, placed inside the shape.
@@ -209,7 +214,7 @@ def build() -> None:
         layer_files[f"{ch.key}_label"] = str(label_path)
 
         kept[ch.key] = districts
-        print(f"{ch.label}: {len(districts)} districts touch the in-scope counties")
+        print(f"{ch.label}: {len(districts)} districts, {int(districts['in_scope'].sum())} in first-release coverage")
 
     # For each district, the district in each other chamber it overlaps most.
     # The chamber toggle uses this to jump between related districts.

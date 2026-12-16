@@ -25,9 +25,15 @@ def test_ids_unique_and_well_formed(index):
         assert 1 <= d["number"] <= SIZES[d["chamber"]]
 
 
-def test_every_district_touches_scope(index):
+def test_every_district_statewide_present(index):
+    for chamber, n in SIZES.items():
+        numbers = sorted(d["number"] for d in index["districts"] if d["chamber"] == chamber)
+        assert numbers == list(range(1, n + 1)), chamber
+
+
+def test_in_scope_flag_matches_counties(index):
     for d in index["districts"]:
-        assert any(c["inScope"] for c in d["counties"]), d["id"]
+        assert d["inScope"] == any(c["inScope"] for c in d["counties"]), d["id"]
 
 
 def test_county_shares_sum_to_one(index):
@@ -42,12 +48,12 @@ def test_bbox_inside_california(index):
         assert -124.5 < minx < maxx < -114 and 32.5 < miny < maxy < 42.1, d["id"]
 
 
-def test_known_districts_present(index):
-    ids = {d["id"] for d in index["districts"]}
+def test_known_districts_in_scope(index):
+    in_scope = {d["id"] for d in index["districts"] if d["inScope"]}
     # Spot checks: an LA Assembly seat, an SF Senate seat, a Sacramento House seat.
-    assert {"ad-52", "sd-11", "ca-7"} <= ids
-    # Far-north districts are out of scope.
-    assert "ad-1" not in ids and "sd-1" not in ids
+    assert {"ad-52", "sd-11", "ca-7"} <= in_scope
+    # Far-north districts are present but outside first-release coverage.
+    assert "ad-1" not in in_scope and "sd-1" not in in_scope
 
 
 def test_overlaps_point_to_other_chambers(index):
