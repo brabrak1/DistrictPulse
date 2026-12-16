@@ -1,0 +1,35 @@
+.intro {
+  margin-top: 8px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  min-width: 72px;
+  text-align: center;
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+  background: var(--color-card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+.chip:hover {
+  color: var(--color-accent);
+  background: var(--color-highlight);
+  border-color: var(--color-map-3);
+}
+
+.chip:active {
+  background: var(--color-map-2);
+}

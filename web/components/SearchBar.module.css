@@ -1,0 +1,113 @@
+.form {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-body-size) / var(--type-body-line) var(--font-body);
+  color: var(--color-text);
+  background: var(--color-card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: 0;
+  border-color: var(--color-accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-card);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button:active {
+  background: var(--color-accent-pressed);
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: var(--color-card);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Message sits under the bar without shifting the header. */
+.message {
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.message:empty {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .message {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--color-card);
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .message {
+    margin-top: 8px;
+  }
+}

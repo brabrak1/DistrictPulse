@@ -1,0 +1,42 @@
+.wrap {
+  position: relative;
+  height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: var(--border);
+  background: var(--color-page);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.error {
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+  background: var(--color-card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .wrap {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    height: 320px;
+  }
+}

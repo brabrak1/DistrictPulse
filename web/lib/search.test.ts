@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { parseDistrict, search } from "./search";
+
+describe("parseDistrict", () => {
+  it.each([
+    ["AD 52", "ad", 52],
+    ["ad52", "ad", 52],
+    ["Assembly District 52", "ad", 52],
+    ["asm 52", "ad", 52],
+    ["SD 26", "sd", 26],
+    ["Senate 26", "sd", 26],
+    ["state senate district 26", "sd", 26],
+    ["CA-34", "ca", 34],
+    ["ca 34", "ca", 34],
+    ["CD34", "ca", 34],
+    ["Congressional District 34", "ca", 34],
+    ["U.S. House 34", "ca", 34],
+    ["House #34", "ca", 34],
+  ])("%s -> %s %i", (q, chamber, number) => {
+    expect(parseDistrict(q, "ad")).toEqual({ chamber, number });
+  });
+
+  it("uses the current chamber for a bare number", () => {
+    expect(parseDistrict("26", "sd")).toEqual({ chamber: "sd", number: 26 });
+    expect(parseDistrict("district 26", "ca")).toEqual({ chamber: "ca", number: 26 });
+  });
+
+  it.each(["Oakland", "123 Main St, Los Angeles", "Gavin", "AD"])("rejects %s", (q) => {
+    expect(parseDistrict(q, "ad")).toBeNull();
+  });
+});
+
+describe("search", () => {
+  it("finds an in-scope district", () => {
+    const r = search("AD 52", "sd");
+    expect(r.kind).toBe("district");
+  });
+
+  it("flags a real district outside coverage", () => {
+    // AD 1 is in far Northern California.
+    expect(search("AD 1", "ad")).toEqual({ kind: "out-of-scope", label: "AD 1" });
+  });
+
+  it("flags a district number that doesn't exist", () => {
+    expect(search("SD 41", "ad")).toMatchObject({ kind: "no-such-district", max: 40 });
+  });
+
+  it("treats addresses and names as unsupported for now", () => {
+    expect(search("123 Main St", "ad").kind).toBe("unsupported");
+  });
+});

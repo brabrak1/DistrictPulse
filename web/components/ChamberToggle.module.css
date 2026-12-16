@@ -1,0 +1,58 @@
+/* Segmented control: one 12px-radius outline, flush options. */
+.toggle {
+  display: inline-flex;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.option {
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 0;
+  border-left: var(--border);
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.option:first-child {
+  border-left: 0;
+}
+
+.option:hover {
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+.option:active {
+  background: var(--color-border);
+}
+
+.option[aria-pressed="true"] {
+  color: var(--color-card);
+  background: var(--color-accent);
+}
+
+.option[aria-pressed="true"]:hover {
+  background: var(--color-accent-hover);
+}
+
+.option:focus-visible {
+  /* Inset ring so it isn't clipped by the control's rounded edge. */
+  outline: var(--focus-ring-width) solid var(--color-text);
+  outline-offset: -4px;
+}
+
+@media (max-width: 480px) {
+  .toggle {
+    display: flex;
+    width: 100%;
+  }
+  .option {
+    flex: 1;
+    padding: 8px;
+  }
+}
