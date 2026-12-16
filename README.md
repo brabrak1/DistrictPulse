@@ -21,7 +21,9 @@ Requirements: Node 24+, [uv](https://docs.astral.sh/uv/), and [tippecanoe](https
 # 1. Build boundaries (downloads Census files to data/raw, writes web/public/data)
 cd pipeline
 uv sync
-uv run python -m districtpulse.boundaries
+uv run python -m districtpulse.boundaries   # district shapes
+uv run python -m districtpulse.crosswalk    # 2020 blocks -> block group weights (382 MB download)
+uv run python -m districtpulse.acs          # ACS poverty, income, rent burden (~400 MB download)
 uv run pytest
 
 # 2. Run the site
@@ -35,4 +37,7 @@ The built boundary files in `web/public/data/` are committed, so the site runs w
 
 ## Status
 
-Built in phases; see the project spec. Phase 1 (scaffold, boundaries, map, district search, chamber toggle) is complete.
+Built in phases; see the project spec.
+
+- Phase 1 (scaffold, boundaries, map, district search, chamber toggle) is complete.
+- Phase 2 (Census ACS baseline, population-weighted crosswalks, poverty and income stat boxes) is complete.

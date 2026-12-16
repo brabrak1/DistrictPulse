@@ -26,7 +26,7 @@ export function MapCard() {
         ) : null}
         <li>
           <span className={`${styles.swatch} ${styles.noData}`} aria-hidden="true" />
-          No data yet
+          Census data only
         </li>
         <li>
           <span className={`${styles.swatch} ${styles.county}`} aria-hidden="true" />

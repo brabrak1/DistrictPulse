@@ -95,3 +95,15 @@
   margin-top: 8px;
   font-weight: 600;
 }
+
+.population {
+  margin-top: 8px;
+}
+
+/* 3 x 2 on wide screens once all six boxes exist; 2 columns now. */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}

@@ -1,0 +1,68 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+}
+
+.value {
+  font: 700 var(--type-stat-size) / var(--type-stat-line) var(--font-heading);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.change {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+}
+
+.change svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.improving {
+  color: var(--color-improve);
+}
+
+.worsening {
+  color: var(--color-worsen);
+}
+
+.no-clear-change {
+  color: var(--color-text-secondary);
+}
+
+.comparison {
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+}
+
+.source {
+  margin-top: auto;
+  font: var(--type-label-size) / var(--type-label-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.skLabel {
+  width: 96px;
+  height: 16px;
+  border-radius: var(--radius-small);
+}
+
+.skValue {
+  width: 120px;
+  height: 32px;
+  border-radius: var(--radius-small);
+}
+
+.skLine {
+  height: 16px;
+  border-radius: var(--radius-small);
+}

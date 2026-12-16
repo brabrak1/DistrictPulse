@@ -84,7 +84,8 @@ export default function Welcome() {
           The first release covers Los Angeles County, the nine Bay Area counties (Alameda, Contra
           Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano and Sonoma) and
           Sacramento County: {covered} districts in all. Every other district can still be opened on
-          the map and shows &ldquo;No data yet&rdquo; until coverage expands.
+          the map and shows Census figures such as poverty and income, with &ldquo;No data
+          yet&rdquo; for local data until coverage expands.
         </p>
       </section>
     </>

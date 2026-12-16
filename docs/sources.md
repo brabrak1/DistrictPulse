@@ -32,6 +32,26 @@ The legislature's own copy of the same map: https://selc.senate.ca.gov/system/fi
 3. Records each district's counties with land-area shares, and the most-overlapping district in each other chamber.
 4. Writes `web/public/data/boundaries.pmtiles` (tippecanoe, zoom 2 to 12) and `web/public/data/districts.json`.
 
+## Census ACS: poverty, income, rent burden, population (Phase 2)
+
+Verified 2026-12-16. Downloaded in bulk from the table-based summary files. **No API key is needed.** The Census Data API (api.census.gov) now redirects requests without a key to a "missing key" page, so the pipeline doesn't use it.
+
+| Item | URL pattern | Notes |
+| --- | --- | --- |
+| ACS 5-year detailed tables | `https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/5YRData/acsdt5y{year}-{table}.dat` | Pipe-delimited national files with estimates and margins of error, one file per table. We keep California rows: the state, Senate (`610U…`) and Assembly (`620L…`) districts, and block groups (`1500000US06…`). |
+| Releases used | 2024 (2020–2024, files dated 2026-01-29) and 2023 (2019–2023) | The 2025 (2021–2025) folder returns HTTP 401: not public yet. When it opens, bump `CURRENT` and `PREVIOUS` in `pipeline/districtpulse/acs.py`. |
+| Tables | B01003 (population), C17002 (ratio of income to poverty level), B19013 (median household income), B19001 (household income brackets), B25070 (rent as a share of income) | |
+| 2020 Census blocks | https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_06_tabblock20.zip | 382 MB. Block population (`POP20`), housing units and internal points, used for crosswalk weights. |
+| CPI-U annual averages | BLS API, series `CUUR0000SA0` (https://api.bls.gov/publicAPI/v1/timeseries/data/) | 2023 = 304.702, 2024 = 313.689. Used to put 2019–2023 incomes in 2024 dollars. Stored as constants in `acs.py`. |
+
+**Terms:** Census and BLS data are U.S. government works in the public domain.
+
+**Method:**
+- Senate and Assembly districts use the published district estimates.
+- U.S. House districts (the Prop 50 map, which Census doesn't publish ACS figures for) are built from block groups with population weights (`pipeline/districtpulse/crosswalk.py`). Medians are interpolated from income brackets.
+- The crosswalk is validated against the published Senate and Assembly figures on every run. The results are in `acs.json` → `validation`, and a test fails if the error grows.
+- A change counts as improving or worsening only if it exceeds its 90% margin of error. For the overlapping 5-year periods, the margin of error of a difference is `sqrt(1 - 4/5) * sqrt(MOE1² + MOE2²)`.
+
 ## Basemap
 
 | Service | URL | Terms |

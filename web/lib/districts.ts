@@ -26,7 +26,7 @@ export interface District {
   number: number;
   label: string;
   name: string;
-  /** Touches a first-release county; districts outside show "No data yet". */
+  /** Touches a first-release county; districts outside get Census data only. */
   inScope: boolean;
   bbox: [number, number, number, number];
   counties: DistrictCounty[];

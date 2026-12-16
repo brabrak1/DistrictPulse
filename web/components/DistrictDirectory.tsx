@@ -13,7 +13,7 @@ function ChipList({ list, noData }: { list: District[]; noData?: boolean }) {
           <Link
             href={`/district/${d.id}`}
             className={noData ? `${styles.chip} ${styles.chipNoData}` : styles.chip}
-            aria-label={noData ? `${d.name}, no data yet` : d.name}
+            aria-label={noData ? `${d.name}, Census data only` : d.name}
           >
             {d.label}
           </Link>
@@ -42,9 +42,10 @@ export function DistrictDirectory() {
       </p>
       <ChipList list={covered} />
 
-      <h3 className={`label ${styles.group}`}>No data yet ({noData.length})</h3>
+      <h3 className={`label ${styles.group}`}>Census data only ({noData.length})</h3>
       <p className="small secondary">
-        Boundaries and counties only, until coverage expands statewide.
+        Census figures such as poverty and income. Local data like 311 requests, rents and permits
+        comes when coverage expands statewide.
       </p>
       <ChipList list={noData} noData />
     </section>
