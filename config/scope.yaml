@@ -1,0 +1,30 @@
+# Geographic scope for District Pulse v1.
+# Any district (Senate, Assembly, U.S. House) that touches one of these
+# counties is included in full.
+state_fips: "06"
+
+counties:
+  - { fips: "037", name: Los Angeles }
+  - { fips: "001", name: Alameda }
+  - { fips: "013", name: Contra Costa }
+  - { fips: "041", name: Marin }
+  - { fips: "055", name: Napa }
+  - { fips: "075", name: San Francisco }
+  - { fips: "081", name: San Mateo }
+  - { fips: "085", name: Santa Clara }
+  - { fips: "095", name: Solano }
+  - { fips: "097", name: Sonoma }
+  - { fips: "067", name: Sacramento }
+
+# Big-city pages (Census place GEOIDs).
+cities:
+  - { geoid: "0644000", name: Los Angeles, slug: los-angeles }
+  - { geoid: "0667000", name: San Francisco, slug: san-francisco }
+  - { geoid: "0668000", name: San Jose, slug: san-jose }
+  - { geoid: "0653000", name: Oakland, slug: oakland }
+  - { geoid: "0664000", name: Sacramento, slug: sacramento }
+  - { geoid: "0643000", name: Long Beach, slug: long-beach }
+
+# A district "touches" a county only if the overlap is at least this much
+# land area (square meters). Filters out slivers along shared boundaries.
+min_overlap_m2: 1000000
