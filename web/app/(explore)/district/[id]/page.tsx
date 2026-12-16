@@ -12,12 +12,12 @@ import {
   type District,
 } from "@/lib/districts";
 import { formatDate, formatPercent, joinNames } from "@/lib/format";
-import { incomeBox, povertyBox } from "@/lib/stats";
+import { incomeBox, povertyBox, rentBox, unemploymentBox } from "@/lib/stats";
+import { joinSeries, monthLabel, rents, unemployment } from "@/lib/trends";
+import { TrendChart } from "@/components/TrendChart";
 import styles from "./page.module.css";
 
 const COMING = [
-  "unemployment",
-  "median rent",
   "311 response time",
   "insurance non-renewals",
   "housing permits",
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/district/[id]">):
   const where = joinNames(d.counties.map((c) => `${c.name} County`));
   return {
     title: `${d.name} (${d.label})`,
-    description: `How California's ${d.name} is doing: poverty, income and more. Covers ${where}.`,
+    description: `How California's ${d.name} is doing: unemployment, rent, poverty, income and more. Covers ${where}.`,
   };
 }
 
@@ -67,6 +67,8 @@ function DistrictSkeleton() {
         <div className={styles.statGrid}>
           <StatBoxSkeleton />
           <StatBoxSkeleton />
+          <StatBoxSkeleton />
+          <StatBoxSkeleton />
         </div>
       </section>
     </>
@@ -84,12 +86,17 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
     .map((c) => districtById[d.overlaps![c]!])
     .filter(Boolean);
 
-  const boxes = stats
-    ? [povertyBox(stats, acs.state, acs.release), incomeBox(stats, acs.state, d.chamber, acs.release)].filter(
-        (b) => b !== null,
-      )
-    : [];
+  const jobless = unemployment.districts[d.id];
+  const rent = rents.districts[d.id];
+  const boxes = [
+    jobless ? unemploymentBox(jobless, unemployment.state, d.chamber, unemployment.preliminary) : null,
+    rent ? rentBox(rent, rents.state, d.chamber) : null,
+    stats ? povertyBox(stats, acs.state, acs.release) : null,
+    stats ? incomeBox(stats, acs.state, d.chamber, acs.release) : null,
+  ].filter((b) => b !== null);
   const population = stats?.population.value;
+  const joblessRows = jobless ? joinSeries(jobless.series, unemployment.state.series) : [];
+  const joblessGaps = joblessRows.filter((r) => r.district == null).map((r) => r.month);
 
   return (
     <>
@@ -98,7 +105,7 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         <h1 id="district-title" className={`page-title ${styles.title}`}>
           {d.name}
         </h1>
-        {d.inScope ? null : <p className={styles.noDataBadge}>Census data only</p>}
+        {d.inScope ? null : <p className={styles.noDataBadge}>Statewide data only</p>}
         {population != null ? (
           <p className={`small secondary ${styles.population}`}>
             Population {Math.round(population).toLocaleString("en-US")} (Census ACS{" "}
@@ -173,15 +180,43 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
           </p>
         )}
         <p className={`small secondary ${styles.source}`}>
-          Census figures: American Community Survey {acs.release.current.label} 5-year estimates
-          (Census files dated {formatDate(acs.release.current.published)}). Changes compare with{" "}
-          {acs.release.previous.label} and count only when larger than the margin of error.{" "}
+          Unemployment is estimated from EDD city and county figures; rent from Zillow ZIP code
+          rents. Census figures: American Community Survey {acs.release.current.label} 5-year
+          estimates (Census files dated {formatDate(acs.release.current.published)}); their changes
+          compare with {acs.release.previous.label} and count only when larger than the margin of
+          error.{" "}
           {stats?.method === "crosswalk"
             ? "The Census Bureau doesn't publish figures for the 2026 U.S. House map yet, so these are estimated from block groups. "
             : null}
-          <Link href="/methodology#census">How these are calculated</Link>
+          <Link href="/methodology#district-estimates">How these are calculated</Link>
         </p>
       </section>
+
+      {jobless || rent?.series ? (
+        <section className="card" aria-labelledby="trends-heading">
+          <h2 id="trends-heading" className="section-heading">
+            Trends
+          </h2>
+          {jobless ? (
+            <TrendChart
+              title="Unemployment rate"
+              districtLabel={d.label}
+              format="percent"
+              rows={joblessRows}
+              caption={`Monthly, not seasonally adjusted, so it rises and falls with the seasons. California EDD, through ${monthLabel(unemployment.latest)}${unemployment.preliminary ? " (preliminary)" : ""}.${joblessGaps.length ? ` EDD has no figures for ${joinNames(joblessGaps.map((m) => monthLabel(m)))}, shown as a gap.` : ""}`}
+            />
+          ) : null}
+          {rent?.series ? (
+            <TrendChart
+              title="Typical monthly rent"
+              districtLabel={d.label}
+              format="dollars"
+              rows={joinSeries(rent.series, rents.state.series ?? [])}
+              caption={`Monthly asking rent for all home types, through ${monthLabel(rents.latest)}. Zillow Observed Rent Index; Data Provided by Zillow Group.`}
+            />
+          ) : null}
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section className="card" aria-labelledby="related-heading">

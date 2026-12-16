@@ -52,6 +52,44 @@ Verified 2026-12-16. Downloaded in bulk from the table-based summary files. **No
 - The crosswalk is validated against the published Senate and Assembly figures on every run. The results are in `acs.json` → `validation`, and a test fails if the error grows.
 - A change counts as improving or worsening only if it exceeds its 90% margin of error. For the overlapping 5-year periods, the margin of error of a difference is `sqrt(1 - 4/5) * sqrt(MOE1² + MOE2²)`.
 
+## Unemployment: EDD LAUS (Phase 3)
+
+Verified 2026-12-16.
+
+| Item | URL | Notes |
+| --- | --- | --- |
+| Dataset metadata | https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus | The pipeline reads the current CSV URL from here, because the file name carries a release date. The download redirects to a signed URL that expires after 60 seconds, so it's followed, never stored. |
+| Monthly CSV | `laborforceandunemployment_monthly_YYYYMMDD.csv` (about 25 MB) | Labor force, employment, unemployment and rate for the state (1976–), counties (1990–) and about 934 sub-county places (2010–). Places are not seasonally adjusted only and rounded to the nearest 100. The latest month is "Preliminary". |
+| Census place names | https://www2.census.gov/geo/docs/reference/codes2020/place/st06_ca_place2020.txt | EDD lists places by name only. Names are matched to Census place codes (hyphens and a few aliases handled). 13 small places with ambiguous or retired names stay unmatched; their counts remain in the county remainder, so no one is dropped. |
+
+- **Terms:** CC BY (data.ca.gov). Credit: California Employment Development Department.
+- **Method:** see `pipeline/districtpulse/unemployment.py`.
+  - Places are split among districts by 2020 block population.
+  - Each county's remainder (county minus its listed places) is spread over the county's other blocks.
+  - Labor force is conserved: every chamber adds up to the state total, and a test checks this.
+- **Caveats:**
+  - EDD estimates places with the Census share method: county monthly figures times each place's ACS share. A district's monthly movement therefore follows its counties.
+  - October 2025 has no estimates because the federal shutdown stopped the national household survey that month. When the latest month has no year-earlier figure, the change uses the latest month that does.
+- **Update cadence:** monthly, around the third week of the month, for the month before last.
+
+## Rent: Zillow ZORI (Phase 3)
+
+Verified 2026-12-16.
+
+| Item | URL | Notes |
+| --- | --- | --- |
+| ZIP-level ZORI | https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv | About 10 MB. Wide CSV with one column per month from 2015-01. Covers 933 California ZIPs (only those with enough listings). "All Homes Plus Multifamily", smoothed. There is no state-level ZORI CSV, so the California figure is aggregated from ZIPs the same way as districts. |
+| Renter households | ACS 5-year table B25003 (block groups), same summary-file pattern as Phase 2 | Used as weights. |
+| ZIP ↔ block | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt | 1 GB national file, streamed and filtered to California blocks. ZIPs are matched to ZCTAs by code. |
+| Place ↔ block | https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST06_CA.zip | 2020 block assignment file (`INCPLACE_CDP`). |
+
+- **Terms:** Zillow's Terms of Use, section C ("Use of Content"), allow displaying aggregate data and derived works such as graphs when Zillow is cited on every page that shows the data. The required wording is "Data Provided by Zillow Group". No Zillow logos, and no implied relationship.
+  - **Caveat:** that clause is written about Zillow's local-info pages. The Research data page itself states no separate terms. Applying the clause to the research CSVs is a reasonable reading, but it is not explicit. **Ask Zillow Research before a wide public launch.**
+- **Method:** see `pipeline/districtpulse/rents.py`.
+  - Each ZIP is weighted by renter households inside the district.
+  - The rent is shown only when ZIPs with data hold at least 50% of the district's renters.
+  - The series is chain-linked month to month over matched ZIPs and anchored to the latest month.
+
 ## Basemap
 
 | Service | URL | Terms |

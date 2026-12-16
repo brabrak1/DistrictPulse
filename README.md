@@ -22,8 +22,10 @@ Requirements: Node 24+, [uv](https://docs.astral.sh/uv/), and [tippecanoe](https
 cd pipeline
 uv sync
 uv run python -m districtpulse.boundaries   # district shapes
-uv run python -m districtpulse.crosswalk    # 2020 blocks -> block group weights (382 MB download)
+uv run python -m districtpulse.crosswalk    # 2020 blocks -> block group, ZIP and place weights (~1.4 GB download)
 uv run python -m districtpulse.acs          # ACS poverty, income, rent burden (~400 MB download)
+uv run python -m districtpulse.unemployment # EDD monthly unemployment by district
+uv run python -m districtpulse.rents        # Zillow ZIP rents by district
 uv run pytest
 
 # 2. Run the site
@@ -41,3 +43,4 @@ Built in phases; see the project spec.
 
 - Phase 1 (scaffold, boundaries, map, district search, chamber toggle) is complete.
 - Phase 2 (Census ACS baseline, population-weighted crosswalks, poverty and income stat boxes) is complete.
+- Phase 3 (EDD unemployment and Zillow rents by district, monthly trend charts) is complete.

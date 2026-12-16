@@ -1,0 +1,113 @@
+.figure {
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.figure + .figure {
+  margin-top: 32px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
+  color: var(--color-text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+}
+
+.legend li,
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keyDistrict,
+.keyState {
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--color-accent);
+}
+
+.keyState {
+  border-top: 2px dashed var(--color-text-secondary);
+}
+
+.chart {
+  height: 240px;
+}
+
+.caption {
+  font: var(--type-label-size) / var(--type-label-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+}
+
+.tooltipMonth {
+  font-weight: 600;
+}
+
+.tableWrap {
+  max-height: 320px;
+  overflow-y: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 8px 16px;
+  text-align: right;
+  border-bottom: var(--border);
+}
+
+.table th[scope="row"],
+.table thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-card);
+  font-weight: 600;
+}

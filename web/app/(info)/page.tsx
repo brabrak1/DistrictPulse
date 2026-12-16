@@ -18,9 +18,9 @@ const FEATURES = [
   },
   {
     title: "See how it's doing",
-    status: "Coming soon",
-    available: false,
-    body: "Six key numbers for each district: unemployment, median rent, 311 response time, insurance non-renewals, housing permits and poverty, each with its trend and a plain comparison to the state or to other districts.",
+    status: "Partly available",
+    available: true,
+    body: "Key numbers for each district, each with a plain comparison to the state or to other districts. Unemployment, rent, poverty and income are live, with monthly trend charts; 311 response time, insurance non-renewals and housing permits are coming.",
   },
   {
     title: "Read what's changing",
@@ -84,8 +84,8 @@ export default function Welcome() {
           The first release covers Los Angeles County, the nine Bay Area counties (Alameda, Contra
           Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano and Sonoma) and
           Sacramento County: {covered} districts in all. Every other district can still be opened on
-          the map and shows Census figures such as poverty and income, with &ldquo;No data
-          yet&rdquo; for local data until coverage expands.
+          the map and shows statewide figures (unemployment, rent, poverty and income), with
+          &ldquo;No data yet&rdquo; for local data until coverage expands.
         </p>
       </section>
     </>

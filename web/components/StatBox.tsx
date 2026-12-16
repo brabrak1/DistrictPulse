@@ -12,6 +12,8 @@ export interface StatBoxProps {
     status: ChangeStatus;
     /** e.g. "since 2019–2023". */
     since: string;
+    /** Shown after a no-clear-change, e.g. "within the margin of error". */
+    note?: string;
   };
   comparison: string;
   /** Source and caveats, e.g. "Census ACS 2020–2024 · ±1.1 points". */
@@ -21,7 +23,7 @@ export interface StatBoxProps {
 const STATUS_TEXT: Record<ChangeStatus, string> = {
   improving: "improving",
   worsening: "worsening",
-  "no-clear-change": "no statistically clear change",
+  "no-clear-change": "no clear change",
 };
 
 function Arrow({ direction }: { direction: "up" | "down" | "flat" }) {
@@ -53,7 +55,7 @@ export function StatBox({ label, value, change, comparison, source }: StatBoxPro
           <span>
             {change.direction === "up" ? "Up" : change.direction === "down" ? "Down" : "No change"}{" "}
             {change.direction === "flat" ? null : change.amount} {change.since}
-            {change.status === "no-clear-change" ? ", within the margin of error" : null}
+            {change.status === "no-clear-change" && change.note ? `, ${change.note}` : null}
           </span>
           <span className="visually-hidden">, {STATUS_TEXT[change.status]}</span>
         </p>

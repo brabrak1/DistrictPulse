@@ -21,9 +21,11 @@ def fetch(url: str, dest_name: str | None = None, *, refresh: bool = False) -> P
     dest = RAW / (dest_name or url.rsplit("/", 1)[-1])
     if dest.exists() and not refresh:
         return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
     with requests.get(url, stream=True, timeout=120, headers={"User-Agent": USER_AGENT}) as r:
         r.raise_for_status()
+        r.raw.decode_content = True  # undo gzip transfer encoding
         with open(tmp, "wb") as f:
             shutil.copyfileobj(r.raw, f, length=1 << 20)
     tmp.replace(dest)

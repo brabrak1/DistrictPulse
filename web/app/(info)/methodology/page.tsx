@@ -26,8 +26,8 @@ export default function Methodology() {
           Sacramento County. Every State Senate, Assembly and U.S. House district that touches one
           of these counties gets data first and is shown in full, with a note naming any other
           counties it covers. Every other district in California can be opened too. It shows
-          statewide Census figures, and says &ldquo;No data yet&rdquo; for local data such as 311
-          requests until coverage expands.
+          the figures available statewide (unemployment, rent, poverty and income), and says
+          &ldquo;No data yet&rdquo; for local data such as 311 requests until coverage expands.
         </p>
       </section>
 
@@ -46,6 +46,44 @@ export default function Methodology() {
         <p>
           &ldquo;Overlapping districts&rdquo; lists, for each other chamber, the district that
           shares the most land with the one you are viewing.
+        </p>
+      </section>
+
+      <section id="district-estimates">
+        <h2 className="section-heading">Unemployment and rent</h2>
+        <p>
+          Neither number is published for legislative districts, so District Pulse estimates them
+          from smaller areas, using where people lived in the 2020 Census to split each area among
+          the districts it overlaps.
+        </p>
+        <p>
+          <strong>Unemployment</strong> comes from the California Employment Development
+          Department&apos;s monthly Local Area Unemployment Statistics, which cover each county and
+          about 930 cities and Census places. Each city&apos;s labor force and unemployed residents
+          are split among districts by population. The rest of each county (unincorporated areas
+          and places EDD doesn&apos;t list) is spread over the county&apos;s remaining population.
+          The rate is unemployed residents divided by the labor force. EDD estimates cities from
+          their county&apos;s monthly figures, so a district&apos;s ups and downs mostly follow its
+          counties. The figures aren&apos;t seasonally adjusted, so a change compares the same
+          month a year earlier, and moves under 0.2 points are shown as little change. EDD has no
+          figures for October 2025: the federal government shutdown stopped the national survey
+          they rely on that month.
+        </p>
+        <p>
+          <strong>Rent</strong> is Zillow&apos;s Observed Rent Index for ZIP codes: a typical
+          asking rent for all home types, including apartment buildings, smoothed month to month.
+          Each ZIP is weighted by its renter households inside the district (from the Census
+          Bureau&apos;s American Community Survey). Zillow covers only ZIP codes with enough
+          listings, so a district&apos;s rent is shown only when ZIPs with data hold at least
+          half of its renter households; the stat box says when coverage is partial. Trends are
+          chained month to month over the same ZIP codes, so a ZIP joining Zillow&apos;s data
+          doesn&apos;t cause a jump. Rising rent is shown as worsening and falling rent as
+          improving; changes under 1% a year are shown as little change. Data Provided by Zillow
+          Group.
+        </p>
+        <p>
+          <strong>Comparisons:</strong> both are ranked against every other district of the same
+          type statewide, and shown next to the California figure.
         </p>
       </section>
 
@@ -110,6 +148,18 @@ export default function Methodology() {
           </li>
           <li>Block populations: U.S. Census Bureau, 2020 Census, TIGER/Line 2020 tabulation blocks.</li>
           <li>Inflation: U.S. Bureau of Labor Statistics, CPI-U annual averages.</li>
+          <li>
+            Unemployment: California Employment Development Department, Local Area Unemployment
+            Statistics, monthly, not seasonally adjusted (via data.ca.gov, CC BY).
+          </li>
+          <li>
+            Rent: Zillow Observed Rent Index (ZORI), ZIP codes, all homes plus multifamily,
+            smoothed. Data Provided by Zillow Group.
+          </li>
+          <li>
+            ZIP codes and places: U.S. Census Bureau, 2020 ZCTA-to-block relationship file and 2020
+            block assignment files.
+          </li>
           <li>State shoreline: U.S. Census Bureau, Cartographic Boundary Files 2025 (1:500,000).</li>
           <li>Basemap: OpenFreeMap, using OpenStreetMap data (© OpenStreetMap contributors).</li>
         </ul>
