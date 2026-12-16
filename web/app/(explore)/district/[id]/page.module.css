@@ -77,3 +77,21 @@
   margin-top: 16px;
   border-radius: var(--radius-small);
 }
+
+.noDataBadge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0 8px;
+  border: 1px dashed var(--color-ca-line);
+  border-radius: var(--radius-small);
+  background: var(--color-page);
+  color: var(--color-text-secondary);
+  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--font-body);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: uppercase;
+}
+
+.noDataText {
+  margin-top: 8px;
+  font-weight: 600;
+}

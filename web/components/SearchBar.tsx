@@ -26,11 +26,6 @@ export function SearchBar() {
         setMessage(null);
         startTransition(() => router.push(`/district/${result.district.id}`));
         return;
-      case "out-of-scope":
-        setMessage(
-          `${result.label} is outside current coverage. District Pulse covers districts in Los Angeles County, the Bay Area and Sacramento County.`,
-        );
-        return;
       case "no-such-district":
         setMessage(`${result.label} doesn't exist. This chamber has districts 1 to ${result.max}.`);
         return;

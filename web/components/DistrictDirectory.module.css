@@ -1,5 +1,5 @@
-.intro {
-  margin-top: 8px;
+.group {
+  margin: 24px 0 8px;
 }
 
 .list {
@@ -32,4 +32,11 @@
 
 .chip:active {
   background: var(--color-map-2);
+}
+
+.chipNoData {
+  color: var(--color-text-secondary);
+  background: var(--color-page);
+  border-style: dashed;
+  border-color: var(--color-ca-line);
 }

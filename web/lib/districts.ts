@@ -26,6 +26,8 @@ export interface District {
   number: number;
   label: string;
   name: string;
+  /** Touches a first-release county; districts outside show "No data yet". */
+  inScope: boolean;
   bbox: [number, number, number, number];
   counties: DistrictCounty[];
   overlaps?: Partial<Record<ChamberKey, string>>;

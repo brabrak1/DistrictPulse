@@ -36,9 +36,11 @@ describe("search", () => {
     expect(r.kind).toBe("district");
   });
 
-  it("flags a real district outside coverage", () => {
-    // AD 1 is in far Northern California.
-    expect(search("AD 1", "ad")).toEqual({ kind: "out-of-scope", label: "AD 1" });
+  it("opens districts outside first-release coverage too", () => {
+    // AD 1 is in far Northern California: it opens and shows "No data yet".
+    const r = search("AD 1", "ad");
+    expect(r.kind).toBe("district");
+    expect(r.kind === "district" && r.district.inScope).toBe(false);
   });
 
   it("flags a district number that doesn't exist", () => {

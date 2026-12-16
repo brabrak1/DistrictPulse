@@ -139,3 +139,56 @@ button {
 .skip-link:focus {
   top: 16px;
 }
+
+/* ---------- Buttons (also used on links) ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--color-card);
+  background: var(--color-accent);
+}
+
+.button:hover {
+  color: var(--color-card);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button:active {
+  color: var(--color-card);
+  background: var(--color-accent-pressed);
+  border-color: var(--color-accent-pressed);
+}
+
+.button-secondary {
+  color: var(--color-accent);
+  background: var(--color-card);
+  border-color: var(--color-border);
+}
+
+.button-secondary:hover {
+  color: var(--color-accent-hover);
+  background: var(--color-highlight);
+  border-color: var(--color-map-3);
+}
+
+.button-secondary:active {
+  color: var(--color-accent-pressed);
+  background: var(--color-map-2);
+  border-color: var(--color-map-3);
+}
+
+.button-large {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  padding: 16px 32px;
+}

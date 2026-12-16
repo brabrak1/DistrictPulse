@@ -38,6 +38,11 @@
   border: 2px solid var(--color-accent);
 }
 
+.noData {
+  background: var(--color-page);
+  border: 1px dashed var(--color-ca-line);
+}
+
 .county {
   height: 0;
   border-radius: 0;

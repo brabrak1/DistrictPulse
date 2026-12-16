@@ -17,7 +17,7 @@ export function ChamberToggle() {
     if (selected) {
       // Jump to the district in the other chamber that overlaps this one most.
       const target = selected.overlaps?.[next];
-      startTransition(() => router.push(target ? `/district/${target}` : "/"));
+      startTransition(() => router.push(target ? `/district/${target}` : "/explore"));
     }
   }
 

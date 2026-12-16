@@ -71,6 +71,7 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         <h1 id="district-title" className={`page-title ${styles.title}`}>
           {d.name}
         </h1>
+        {d.inScope ? null : <p className={styles.noDataBadge}>No data yet</p>}
 
         <h2 className={`label ${styles.subhead}`}>Counties in this district</h2>
         <table className={styles.table}>
@@ -90,7 +91,9 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
               <tr key={c.fips}>
                 <th scope="row">
                   {c.name}
-                  {c.inScope ? null : <span className={styles.tag}>Outside coverage</span>}
+                  {d.inScope && !c.inScope ? (
+                    <span className={styles.tag}>Outside coverage</span>
+                  ) : null}
                 </th>
                 <td className={styles.num}>{formatPercent(c.areaShare)}</td>
               </tr>
@@ -98,7 +101,7 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
           </tbody>
         </table>
 
-        {outside.length > 0 ? (
+        {d.inScope && outside.length > 0 ? (
           <p className={`small secondary ${styles.note}`}>
             This district also covers part of {joinNames(outside.map((c) => `${c.name} County`))}.
             District Pulse shows the whole district, but some local data covers only{" "}
@@ -132,14 +135,25 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         </section>
       ) : null}
 
-      <section className="card" aria-labelledby="coming-heading">
-        <h2 id="coming-heading" className="section-heading">
+      <section className="card" aria-labelledby="snapshot-heading">
+        <h2 id="snapshot-heading" className="section-heading">
           District snapshot
         </h2>
-        <p className={`secondary ${styles.note}`}>
-          Stats for unemployment, rent, 311 response times, insurance non-renewals, housing permits
-          and poverty are being added next. The boundaries shown here are complete.
-        </p>
+        {d.inScope ? (
+          <p className={`secondary ${styles.note}`}>
+            Stats for unemployment, rent, 311 response times, insurance non-renewals, housing
+            permits and poverty are being added next. The boundaries shown here are complete.
+          </p>
+        ) : (
+          <>
+            <p className={styles.noDataText}>No data yet.</p>
+            <p className={`secondary ${styles.note}`}>
+              District Pulse starts with districts in Los Angeles County, the nine Bay Area
+              counties and Sacramento County. Stats for {d.label} will be added when coverage
+              expands statewide. Its boundary and counties above are complete.
+            </p>
+          </>
+        )}
       </section>
     </>
   );

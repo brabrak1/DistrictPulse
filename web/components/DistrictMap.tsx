@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { Map as MlMap, MapLayerMouseEvent } from "maplibre-gl";
+import type { ExpressionSpecification, Map as MlMap, MapLayerMouseEvent } from "maplibre-gl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CHAMBERS, CHAMBER_LABEL, coverageBbox, type ChamberKey } from "@/lib/districts";
@@ -22,12 +22,25 @@ const C = {
   map3: "#9dbdef",
   map4: "#6497e2",
   county: "#9aa1ad",
+  // Districts with no data yet: neutral gray instead of the blue scale.
+  noData: "#f4f5f7",
+  noDataHover: "#e3e5e9",
+  noDataLine: "#9aa1ad",
+  textSecondary: "#4a505c",
 };
+
+const IN_SCOPE: ExpressionSpecification = ["==", ["get", "in_scope"], true];
 
 const PADDING = { top: 32, bottom: 32, left: 32, right: 32 };
 
 function layerIds(c: ChamberKey) {
-  return { fill: `${c}-fill`, line: `${c}-line`, selected: `${c}-selected`, label: `${c}-label` };
+  return {
+    fill: `${c}-fill`,
+    line: `${c}-line`,
+    lineNoData: `${c}-line-nodata`,
+    selected: `${c}-selected`,
+    label: `${c}-label`,
+  };
 }
 
 export function DistrictMap() {
@@ -116,10 +129,10 @@ export function DistrictMap() {
                 "fill-color": [
                   "case",
                   ["boolean", ["feature-state", "selected"], false],
-                  C.map3,
+                  ["case", IN_SCOPE, C.map3, C.noDataHover],
                   ["boolean", ["feature-state", "hover"], false],
-                  C.map2,
-                  C.map1,
+                  ["case", IN_SCOPE, C.map2, C.noDataHover],
+                  ["case", IN_SCOPE, C.map1, C.noData],
                 ],
                 "fill-opacity": [
                   "case",
@@ -138,7 +151,22 @@ export function DistrictMap() {
               source: SOURCE,
               "source-layer": c,
               layout: { visibility: "none" },
+              filter: IN_SCOPE,
               paint: { "line-color": C.map4, "line-width": 1 },
+            },
+            firstSymbol,
+          );
+          // Districts with no data yet: dashed gray outline, so the difference
+          // doesn't rely on color alone.
+          map.addLayer(
+            {
+              id: ids.lineNoData,
+              type: "line",
+              source: SOURCE,
+              "source-layer": c,
+              layout: { visibility: "none" },
+              filter: ["!", IN_SCOPE],
+              paint: { "line-color": C.noDataLine, "line-width": 1, "line-dasharray": [2, 2] },
             },
             firstSymbol,
           );

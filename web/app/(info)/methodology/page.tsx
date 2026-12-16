@@ -19,7 +19,9 @@ export default function Methodology() {
           District Pulse starts with Los Angeles County, the nine Bay Area counties (Alameda, Contra
           Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano and Sonoma) and
           Sacramento County. Every State Senate, Assembly and U.S. House district that touches one
-          of these counties is shown in full, with a note naming any other counties it covers.
+          of these counties gets data first and is shown in full, with a note naming any other
+          counties it covers. Every other district in California can be opened too; it shows its
+          boundary and counties and says &ldquo;No data yet&rdquo; until coverage expands.
         </p>
       </section>
 

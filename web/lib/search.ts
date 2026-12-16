@@ -9,7 +9,6 @@ import {
 
 export type SearchResult =
   | { kind: "district"; district: District }
-  | { kind: "out-of-scope"; label: string }
   | { kind: "no-such-district"; label: string; max: number }
   | { kind: "unsupported"; query: string }
   | { kind: "empty" };
@@ -56,6 +55,6 @@ export function search(query: string, currentChamber: ChamberKey): SearchResult 
     return { kind: "no-such-district", label, max: CHAMBER_SIZE[chamber] };
   }
   const district = districtById[districtId(chamber, number)];
-  if (!district) return { kind: "out-of-scope", label };
+  if (!district) return { kind: "no-such-district", label, max: CHAMBER_SIZE[chamber] };
   return { kind: "district", district };
 }

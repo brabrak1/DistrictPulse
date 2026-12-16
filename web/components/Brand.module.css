@@ -1,0 +1,26 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-small);
+}
+
+.brand:hover {
+  color: var(--color-text);
+}
+
+.brand:hover .wordmark {
+  color: var(--color-accent);
+}
+
+.flag {
+  border: var(--border);
+  display: block;
+}
+
+.wordmark {
+  font: 700 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+  white-space: nowrap;
+}

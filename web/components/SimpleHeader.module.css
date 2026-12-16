@@ -1,0 +1,20 @@
+.header {
+  background: var(--color-card);
+  border-bottom: var(--border);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    padding: 16px;
+  }
+}

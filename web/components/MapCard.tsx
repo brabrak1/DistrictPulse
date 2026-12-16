@@ -16,7 +16,7 @@ export function MapCard() {
       <ul className={styles.legend} aria-label="Map legend">
         <li>
           <span className={`${styles.swatch} ${styles.district}`} aria-hidden="true" />
-          {CHAMBER_LABEL[chamber]} district
+          First-release coverage
         </li>
         {selected ? (
           <li>
@@ -24,6 +24,10 @@ export function MapCard() {
             {selected.label}
           </li>
         ) : null}
+        <li>
+          <span className={`${styles.swatch} ${styles.noData}`} aria-hidden="true" />
+          No data yet
+        </li>
         <li>
           <span className={`${styles.swatch} ${styles.county}`} aria-hidden="true" />
           County line
