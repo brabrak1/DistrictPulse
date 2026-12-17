@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DistrictOverview } from "@/components/DistrictOverview";
+import { DistrictTabs } from "@/components/DistrictTabs";
 import { PublishDistrictView } from "@/components/DistrictView";
 import { Insights } from "@/components/Insights";
 import { Representative } from "@/components/Representative";
@@ -106,6 +107,7 @@ async function DistrictContent({
   const population = stats?.population.value;
   return (
     <>
+      <DistrictTabs id={d.id} chamber={d.chamber} current="overview" />
       <section className="card" aria-labelledby="district-title">
         <p className="label">{CHAMBER_LABEL[d.chamber]}</p>
         <h1 id="district-title" className={`page-title ${styles.title}`}>
@@ -125,6 +127,13 @@ async function DistrictContent({
           member={memberFor(d.id)}
           chamber={d.chamber}
           source={legislators.sources[d.chamber]}
+          projects={{
+            href: `/district/${d.id}/projects`,
+            label:
+              d.chamber === "ca"
+                ? "See federal projects requested for this district"
+                : "See state projects funded in this district",
+          }}
         />
 
         <details className={styles.counties}>

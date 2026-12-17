@@ -275,6 +275,41 @@ export default function Methodology() {
         </p>
       </section>
 
+      <section id="projects">
+        <h2 className="section-heading">State projects</h2>
+        <p>
+          State projects come from the text of the Budget Acts of 2017 through
+          2026 and the later budget bills that amended them, read from the
+          Legislature&apos;s official bill files. Projects appear in two ways:
+          the &ldquo;legislative priorities&rdquo; sections added in 2021 to
+          2023 (Sections 19.56 to 19.58), where every line is a project, and
+          lines inside budget items such as &ldquo;$3,000,000 to the City of
+          Perris for renovations at Patriot Park.&rdquo; Item lines are kept
+          only when they name a city, county or a specific organization, not a
+          state agency or statewide program. Each section or item is read from
+          the last bill that restated it, so amounts are as last amended.
+          Money a later budget took back through a separate reversion item is
+          not subtracted.
+        </p>
+        <p>
+          Bills rarely give an address. District Pulse looks for the place a
+          line names: &ldquo;City of&rdquo; or &ldquo;County of&rdquo; a place,
+          a neighborhood of Los Angeles or San Francisco, or a California city
+          named elsewhere in the line (such as &ldquo;Visit Sacramento&rdquo;).
+          A project then appears in every district holding part of that place,
+          with the share of the place&apos;s 2020 residents who live in the
+          district. A district&apos;s page lists projects in places at least
+          90% inside it first; projects in cities and counties it shares come
+          after. Projects that name no place are listed together on one page.
+          This matching is automatic and can be wrong; the bill link on every
+          project shows the original words.
+        </p>
+        <p>
+          No official source records which legislator asked for each state
+          project, so none is credited.
+        </p>
+      </section>
+
       <section id="census">
         <h2 className="section-heading">Census figures: poverty and income</h2>
         <p>

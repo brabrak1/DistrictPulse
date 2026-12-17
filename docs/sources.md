@@ -207,6 +207,32 @@ Portraits are linked from their source, not copied into this repository. A photo
 | City limits | U.S. Census Bureau TIGER/Line 2026 places, https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip | Public domain. Clipped to the shoreline used for counties, so San Francisco's limits don't take in open water or zoom the map out to the Farallon Islands. |
 | Citywide figures | The same sources as district pages | Unemployment is EDD's own city estimate. Rent and insurance weight ZIP codes by the share of their people inside the city. Housing is the city's own report to HCD. Poverty and income come from block groups. |
 
+## State budget projects (Phase 7)
+
+Verified 2026-12-16.
+
+| Data | Source | Format and terms |
+| --- | --- | --- |
+| Budget bill text | California Legislative Counsel bulk files, https://downloads.leginfo.legislature.ca.gov/pubinfo_{2017,2019,2021,2023,2025}.zip (one per two-year session, about 1 GB each) | ZIP of tab-separated tables plus one CAML XML file per bill version. The server accepts HTTP range requests, so `districtpulse.leginfo` reads only `BILL_VERSION_TBL.dat` and the chaptered bills titled "Budget Act of …" (seconds per session, cached in `data/raw/leginfo/`). The XML says "Copyright © Legislative Counsel Bureau"; the files are published for free public download with no stated reuse limits. The bill pages at leginfo.legislature.ca.gov sit behind a browser check, so they're only linked, not fetched. |
+| Bill links | `https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id={session}{session+1}0{bill}` | Each project links to the last bill that restated its section or item. |
+
+**Where projects are.** 2021–2023: Sections 19.56, 19.561–19.569, 19.57 and 19.58 of each Budget Act ("legislative priorities"); every lowest-level line is a project. 19.54 and 19.55 are large program packages and are left out. 2017–2020 and 2024–2026: provisions of budget items (for example Item 3790-101-0001, Provision 1). Item lines are kept when they name a city or county, or a specific non-state recipient, and dropped when they describe a statewide program, staff positions, a settlement or a reappropriation. 2020 and 2024 were deficit years with few projects.
+
+**Amendments.** Later bills restate whole sections and items ("… is amended to read:"); the last chaptered restatement wins. Reversions made through separate items (NNNN-49x) are not subtracted, and amounts moved between recipients follow the restated text.
+
+**Member attribution.** None is official. Legislative leaders collect members' requests privately, and the Legislature doesn't publish who asked for each project. CalMatters names requesters for some projects in its 2025 and 2026 articles, but publishes no dataset and its republishing terms cover whole articles, not data, so District Pulse doesn't use them.
+
+## Places for projects (Phase 7)
+
+| Data | Source | Terms |
+| --- | --- | --- |
+| Cities, towns, CDPs | `web/data/places.json` (see Address search) | |
+| Counties | U.S. Census Bureau TIGER/Line 2026 counties, https://www2.census.gov/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip, with the block crosswalk | Public domain. |
+| Los Angeles neighborhoods | County of Los Angeles eGIS, Cities and Communities (Statistical Areas), https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/Political_Boundaries/MapServer/23 (139 communities of the City of Los Angeles) | Free to use under the eGIS terms of use, https://egis-lacounty.hub.arcgis.com/pages/terms-of-use: "for informational purposes", no warranty. |
+| San Francisco neighborhoods | DataSF, Analysis Neighborhoods, https://data.sf.gov/resource/j2bu-swwd.geojson (41 neighborhoods) | Open Data Commons Public Domain Dedication and License (PDDL). |
+
+Each neighborhood is given the share of its 2020 residents in each district from the Census blocks inside it (`districtpulse.neighborhoods`). Names too generic to find in text ("Central", "Mission", "Marina") are skipped; names found in both cities, like Chinatown, count only when the bill also names the city.
+
 ## Basemap
 
 | Service | URL | Terms |

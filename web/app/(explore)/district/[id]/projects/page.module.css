@@ -1,0 +1,33 @@
+.title {
+  margin-top: 4px;
+}
+
+.who {
+  margin-top: 8px;
+}
+
+.intro {
+  margin-top: 16px;
+  max-width: 64ch;
+}
+
+.footnote {
+  padding: 0 8px;
+}
+
+.skelLabel {
+  width: 96px;
+  height: 16px;
+}
+
+.skelTitle {
+  width: 60%;
+  height: 32px;
+  margin-top: 8px;
+}
+
+.skelRow {
+  width: 100%;
+  height: 20px;
+  margin-top: 16px;
+}

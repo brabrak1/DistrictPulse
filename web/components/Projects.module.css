@@ -1,0 +1,136 @@
+.summary {
+  margin-top: 8px;
+}
+
+.tableWrap {
+  margin-top: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  padding: 8px 0;
+  border-bottom: var(--border);
+}
+
+.table td + td,
+.table th + th {
+  padding-left: 16px;
+}
+
+.table thead th {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.yearRow th {
+  padding-top: 24px;
+  font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
+  color: var(--color-text);
+}
+
+.yearMeta {
+  font: 400 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.projectText {
+  color: var(--color-text);
+}
+
+.meta {
+  margin-top: 4px;
+}
+
+.claim {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: var(--border);
+  border-radius: var(--radius-small);
+  font: 600 var(--type-label-size) / var(--type-label-line) var(--font-body);
+  color: var(--color-text);
+}
+
+.group {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.groupSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-small);
+}
+
+.groupSummary::-webkit-details-marker {
+  display: none;
+}
+
+.groupSummary:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.groupTitle {
+  font: 600 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+}
+
+.group[open] {
+  padding-bottom: 24px;
+}
+
+.group[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.groupNote {
+  margin-top: 0;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.unplaced {
+  padding: 0 8px;
+}
+
+.yearList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.yearList a {
+  display: inline-block;
+  padding: 4px 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  text-decoration: none;
+}

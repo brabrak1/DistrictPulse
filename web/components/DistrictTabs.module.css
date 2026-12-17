@@ -1,0 +1,54 @@
+/* Same segmented look as the chamber toggle; links, since each tab is its own page. */
+.tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.tab {
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-left: var(--border);
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.tab:first-child {
+  border-left: 0;
+}
+
+.tab:hover {
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+.tab[aria-current="page"] {
+  color: var(--color-card);
+  background: var(--color-accent);
+}
+
+.tab[aria-current="page"]:hover {
+  color: var(--color-card);
+  background: var(--color-accent-hover);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-text);
+  outline-offset: -4px;
+}
+
+@media (max-width: 480px) {
+  .tabs {
+    display: flex;
+    width: 100%;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+  }
+}

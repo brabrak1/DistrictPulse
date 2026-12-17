@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ChamberKey } from "@/lib/districts";
 import { initials, statusLine, TITLE, type Member } from "@/lib/legislators";
 import styles from "./Representative.module.css";
@@ -13,10 +14,13 @@ export function Representative({
   member,
   chamber,
   source,
+  projects,
 }: {
   member: Member | null;
   chamber: ChamberKey;
   source: string;
+  /** Link to the district's projects tab. */
+  projects?: { href: string; label: string };
 }) {
   if (!member) return null;
   const status = statusLine(member);
@@ -28,6 +32,11 @@ export function Representative({
         <div className={styles.body}>
           <p className="label">{TITLE[chamber]}</p>
           <p className={styles.name}>Vacant</p>
+          {projects ? (
+            <p className={`small ${styles.projects}`}>
+              <Link href={projects.href}>{projects.label}</Link>
+            </p>
+          ) : null}
           <p className={`small secondary ${styles.source}`}>Source: {source}</p>
         </div>
       ) : (
@@ -103,6 +112,11 @@ export function Representative({
                   Official website
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
+              </p>
+            ) : null}
+            {projects ? (
+              <p className={`small ${styles.projects}`}>
+                <Link href={projects.href}>{projects.label}</Link>
               </p>
             ) : null}
             <p className={`small secondary ${styles.source}`}>
