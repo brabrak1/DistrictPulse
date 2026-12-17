@@ -190,7 +190,7 @@ Portraits are linked from their source, not copied into this repository. A photo
 | Who | Source | Terms |
 | --- | --- | --- |
 | State senators | senate.ca.gov portrait files | No stated license. California government works aren't automatically public domain. Linked from the official site, credited as "California State Senate". |
-| Assemblymembers | assembly.ca.gov portrait files (the roster's `img src`) | The Assembly's terms say reuse of its content may need permission. **Open question:** the photos are linked from the Assembly's site, not copied, but permission hasn't been asked. To stop showing them, set `photo` to null in `parse_assembly_roster`. |
+| Assemblymembers | assembly.ca.gov portrait files (the roster's `img src`) | The Assembly's terms say reuse of its content may need permission. The photos are linked from the Assembly's site, not copied into this repository; the project owner chose to keep showing them (2026-12-16). To stop, set `photo` to null in `parse_assembly_roster`. |
 | U.S. House members | https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg, falling back to https://clerk.house.gov/images/members/{bioguide}.jpg | unitedstates/images: CC0 (GPO has told the project the photos are public domain). Clerk photos are federal works with no stated terms. New members-elect have no bioguide ID or official photo yet, so they show initials. |
 
 ## Address search (Phase 6)
