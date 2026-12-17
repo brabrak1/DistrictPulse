@@ -1,5 +1,6 @@
 /** Find legislators by name (server side: the roster is too big to ship to every page). */
 import { normalizeName } from "./city-index";
+import { stripTitle } from "./query";
 
 export interface MemberMatch {
   id: string;
@@ -15,7 +16,8 @@ const words = (s: string) =>
 
 /**
  * Members whose name contains every typed word as the start of one of its
- * words: "wiener", "scott wie", "Sanchez" (accents ignored). At most `limit`.
+ * words: "wiener", "scott wie", "Sanchez", "Senator Wiener" (titles and
+ * accents ignored). At most `limit`.
  */
 export function findMembers(
   query: string,
@@ -25,7 +27,7 @@ export function findMembers(
   >,
   limit = 6,
 ): MemberMatch[] {
-  const q = words(query);
+  const q = words(stripTitle(query));
   if (q.length === 0 || q.join("").length < 3 || /\d/.test(query)) return [];
   const out: MemberMatch[] = [];
   for (const [id, m] of Object.entries(members)) {

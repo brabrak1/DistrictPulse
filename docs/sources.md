@@ -197,7 +197,8 @@ Portraits are linked from their source, not copied into this repository. A photo
 
 | Service | URL | Terms and notes |
 | --- | --- | --- |
-| Census Geocoder | https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=…&benchmark=Public_AR_Current&format=json | Free, no key. Sends no CORS headers, so the site calls it from its own `/api/locate` route. Only the matched point is used: the geocoder knows the old U.S. House map, so districts are found by testing the point against our own boundaries (`web/data/lookup.json`, built by `districtpulse.lookup`). |
+| Census Geocoder | https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=…&benchmark=Public_AR_Current&format=json | Free, no key. Sends no CORS headers, so the site calls it from its own `/api/locate` route. Only the matched point is used: the geocoder knows the old U.S. House map, so districts are found by testing the point against our own boundaries (`web/data/lookup.json`, built by `districtpulse.lookup`). With no city, state or ZIP the geocoder finds nothing, so an address typed without a state is searched within California; when the same address exists in several cities, all of them are offered. |
+| Place and ZIP search | `web/data/places.json`, built by `districtpulse.lookup` from the 2020 block crosswalk and TIGER/Line 2026 place names | Every California city, town and census-designated place, and every ZIP code area, with the districts covering it and each one's share of its 2020 residents. No outside service. |
 
 ## City pages (Phase 6)
 

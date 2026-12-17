@@ -1,36 +1,64 @@
 import lookupRaw from "@/data/lookup.json";
+import placesRaw from "@/data/places.json";
 import { legislators } from "@/lib/legislators";
-import { districtsAt, type LocateResult, type LookupFile } from "@/lib/locate";
+import {
+  districtsAt,
+  type DistrictShares,
+  type LocateResult,
+  type LookupFile,
+  type PlaceMatch,
+} from "@/lib/locate";
 import { findMembers } from "@/lib/member-search";
+import { placeKey, withState, zipFrom } from "@/lib/query";
 
 const lookup = lookupRaw as unknown as LookupFile;
+const places = placesRaw as unknown as {
+  places: Record<string, PlaceMatch[]>;
+  zips: Record<string, DistrictShares>;
+};
 const GEOCODER =
   "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress";
+/** Most addresses to offer when a street exists in several cities. */
+const MAX_ADDRESSES = 5;
 
 interface GeocoderMatch {
   matchedAddress: string;
   coordinates: { x: number; y: number };
-  addressComponents?: { state?: string };
 }
 
+const json = (r: LocateResult, status = 200) => Response.json(r, { status });
+
 /**
- * GET /api/locate?q=... -> legislators with that name, or else the districts
- * at that address.
- * The Census Geocoder doesn't allow browser requests from other sites, so the
- * site asks it here, then finds the districts itself (the geocoder knows only
- * the older U.S. House map).
+ * GET /api/locate?q=... answers, in this order: a ZIP code, a California
+ * city, town or community, a legislator's name, or a street address.
+ *
+ * Addresses go to the Census Geocoder (it doesn't allow browser requests from
+ * other sites, so the site asks it here). Only its points are used: the
+ * districts come from our own boundaries, since the geocoder knows only the
+ * older U.S. House map.
  */
 export async function GET(request: Request) {
-  const address = new URL(request.url).searchParams.get("q")?.trim() ?? "";
-  if (address.length < 3 || address.length > 200) {
-    return Response.json({ kind: "not-found" } satisfies LocateResult);
+  const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
+  if (q.length < 2 || q.length > 200) return json({ kind: "not-found" });
+
+  const zip = zipFrom(q);
+  if (zip) {
+    const districts = places.zips[zip];
+    return json(
+      districts ? { kind: "zip", zip, districts } : { kind: "not-found" },
+    );
   }
-  const matches = findMembers(address, legislators.members);
-  if (matches.length > 0) {
-    return Response.json({ kind: "members", matches } satisfies LocateResult);
-  }
+
+  const placeMatches = places.places[placeKey(q)];
+  if (placeMatches) return json({ kind: "place", matches: placeMatches });
+
+  const members = findMembers(q, legislators.members);
+  if (members.length > 0) return json({ kind: "members", matches: members });
+
+  if (!/\d/.test(q)) return json({ kind: "not-found" }); // a street address starts with a number
+
   const url = `${GEOCODER}?${new URLSearchParams({
-    address,
+    address: withState(q),
     benchmark: "Public_AR_Current",
     format: "json",
   })}`;
@@ -41,16 +69,24 @@ export async function GET(request: Request) {
     const body = await res.json();
     found = body?.result?.addressMatches ?? [];
   } catch {
-    return Response.json({ kind: "unavailable" } satisfies LocateResult, {
-      status: 502,
+    return json({ kind: "unavailable" }, 502);
+  }
+  if (found.length === 0) return json({ kind: "not-found" });
+
+  const seen = new Set<string>();
+  const matches = found
+    .filter((m) => !seen.has(m.matchedAddress) && seen.add(m.matchedAddress))
+    .map((m) => ({
+      matchedAddress: m.matchedAddress,
+      districts: districtsAt(m.coordinates.x, m.coordinates.y, lookup),
+    }))
+    .filter((m) => Object.keys(m.districts).length > 0)
+    .slice(0, MAX_ADDRESSES);
+  if (matches.length === 0) {
+    return json({
+      kind: "outside-ca",
+      matchedAddress: found[0].matchedAddress,
     });
   }
-  const m = found[0];
-  if (!m) return Response.json({ kind: "not-found" } satisfies LocateResult);
-  const districts = districtsAt(m.coordinates.x, m.coordinates.y, lookup);
-  const result: LocateResult =
-    Object.keys(districts).length === 0
-      ? { kind: "outside-ca", matchedAddress: m.matchedAddress }
-      : { kind: "found", matchedAddress: m.matchedAddress, districts };
-  return Response.json(result);
+  return json({ kind: "found", matches });
 }

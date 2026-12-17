@@ -31,7 +31,7 @@ uv run python -m districtpulse.requests311  # 311 requests, 5 cities (first run 
 uv run python -m districtpulse.insurance    # CDI home insurance non-renewals by district
 uv run python -m districtpulse.housing      # HCD housing permits vs. state target by district
 uv run python -m districtpulse.cities       # the six city pages: districts, citywide figures, outlines
-uv run python -m districtpulse.lookup       # district shapes for address search (web/data/lookup.json)
+uv run python -m districtpulse.lookup       # district shapes, places and ZIPs for search (web/data/)
 uv run python -m districtpulse.legislators  # who represents each district, with portraits
 uv run python -m districtpulse.insights     # written insights from config/insight_rules.json
 uv run pytest

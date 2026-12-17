@@ -39,8 +39,8 @@ export function districtsAt(
   lon: number,
   lat: number,
   file: LookupFile,
-): Partial<Record<ChamberKey, string>> {
-  const out: Partial<Record<ChamberKey, string>> = {};
+): DistrictsAt {
+  const out: DistrictsAt = {};
   for (const chamber of Object.keys(file) as ChamberKey[]) {
     const hit = file[chamber].find((s) => inShape(lon, lat, s));
     if (hit) out[chamber] = hit.id;
@@ -48,12 +48,25 @@ export function districtsAt(
   return out;
 }
 
+export type DistrictsAt = Partial<Record<ChamberKey, string>>;
+/** Per chamber: [district id, share of the place's or ZIP's residents], largest first. */
+export type DistrictShares = Partial<Record<ChamberKey, [string, number][]>>;
+
+export interface PlaceMatch {
+  name: string;
+  /** city, town or CDP (census-designated place: a community with no city government). */
+  kind: string;
+  districts: DistrictShares;
+}
+
 export type LocateResult =
+  /** One or more addresses (several when the street exists in several cities). */
   | {
       kind: "found";
-      matchedAddress: string;
-      districts: Partial<Record<ChamberKey, string>>;
+      matches: { matchedAddress: string; districts: DistrictsAt }[];
     }
+  | { kind: "place"; matches: PlaceMatch[] }
+  | { kind: "zip"; zip: string; districts: DistrictShares }
   | { kind: "members"; matches: { id: string; name: string; status: string }[] }
   | { kind: "not-found" }
   | { kind: "outside-ca"; matchedAddress: string }
