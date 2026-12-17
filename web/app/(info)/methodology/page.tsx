@@ -233,6 +233,48 @@ export default function Methodology() {
         </p>
       </section>
 
+      <section id="legislators">
+        <h2 className="section-heading">Legislators</h2>
+        <p>
+          State senators and Assemblymembers come from the Senate&apos;s and
+          Assembly&apos;s own websites, checked every day. Until the new U.S.
+          House members are sworn in on Jan. 3, 2027, House districts show the
+          winners of the November 2026 election under the new map, from the
+          Secretary of State&apos;s certified results, marked
+          &ldquo;elect&rdquo;. After that, members come from the
+          congress-legislators project. Portraits are shown from their official
+          sources; members without one, including new House members who
+          don&apos;t have an official photo yet, show initials.
+        </p>
+      </section>
+
+      <section id="search">
+        <h2 className="section-heading">Address search</h2>
+        <p>
+          An address is matched by the U.S. Census Geocoder, which returns a
+          point. District Pulse then checks which district boundaries contain
+          that point. It doesn&apos;t use the geocoder&apos;s own district
+          answers, which follow the old U.S. House map. An address right on a
+          district line can land on either side.
+        </p>
+      </section>
+
+      <section id="cities">
+        <h2 className="section-heading">City pages</h2>
+        <p>
+          City pages list every district holding at least half a percent of the
+          city&apos;s 2020 Census population, with two shares: how much of the
+          city is in each district, and how much of each district is in the
+          city. Citywide figures use the same sources as district pages.
+          Unemployment is EDD&apos;s own city estimate. Rent and home insurance
+          weight each ZIP code by the share of its people living inside the
+          city. Housing permits are the city&apos;s own report to the state.
+          Poverty and income are estimated from the Census block groups in the
+          city. Long Beach doesn&apos;t publish 311 requests in a form District
+          Pulse can use, so its page has no 311 figures.
+        </p>
+      </section>
+
       <section id="census">
         <h2 className="section-heading">Census figures: poverty and income</h2>
         <p>

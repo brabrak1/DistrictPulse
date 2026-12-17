@@ -30,6 +30,9 @@ uv run python -m districtpulse.zips         # ZIP code map layer and ZIP figures
 uv run python -m districtpulse.requests311  # 311 requests, 5 cities (first run ~35 min; later runs fetch only changes)
 uv run python -m districtpulse.insurance    # CDI home insurance non-renewals by district
 uv run python -m districtpulse.housing      # HCD housing permits vs. state target by district
+uv run python -m districtpulse.cities       # the six city pages: districts, citywide figures, outlines
+uv run python -m districtpulse.lookup       # district shapes for address search (web/data/lookup.json)
+uv run python -m districtpulse.legislators  # who represents each district, with portraits
 uv run python -m districtpulse.insights     # written insights from config/insight_rules.json
 uv run pytest
 
@@ -46,8 +49,8 @@ The built data files in `web/public/data/` are committed, so the site runs witho
 
 Two GitHub Actions workflows keep the data current once the repo is on GitHub:
 
-- `.github/workflows/data-311.yml`: daily, fetches new and changed 311 requests (status changes included) and commits `web/public/data/311.json`, then refreshes the written insights.
-- `.github/workflows/data-monthly.yml`: on the 22nd, rebuilds EDD unemployment, Zillow rents, ACS and ZIP figures, insurance non-renewals, housing permits and the written insights, and commits any changes.
+- `.github/workflows/data-311.yml`: daily, fetches new and changed 311 requests (status changes included) and commits `web/public/data/311.json`, then refreshes legislators and the written insights.
+- `.github/workflows/data-monthly.yml`: on the 22nd, rebuilds EDD unemployment, Zillow rents, ACS and ZIP figures, insurance non-renewals, housing permits, the city pages and the written insights, and commits any changes.
 
 Both can also be run by hand from the Actions tab. An optional free Socrata app token (`SOCRATA_APP_TOKEN`, see `.env.example`) can be added as a repository secret. Once a year, when the Census Bureau publishes a new ACS 5-year release, bump `CURRENT` and `PREVIOUS` in `pipeline/districtpulse/acs.py`.
 
@@ -60,3 +63,4 @@ Built in phases; see the project spec.
 - Phase 3 (EDD unemployment and Zillow rents by district, monthly trend charts) is complete.
 - Phase 4 (311 requests for Los Angeles, San Francisco, San Jose, Oakland and Sacramento; ZIP code map layer and area selection; click-a-number trend panel) is complete.
 - Phase 5 (home insurance non-renewals from CDI, housing permits vs. state target from HCD, rule-based "What's happening" insights from `config/insight_rules.json`) is complete.
+- Phase 6 (legislators with portraits on district and city pages, U.S. House members-elect until Jan. 3, 2027; search by district, city, legislator or address; pages for Los Angeles, San Francisco, San Jose, Oakland, Sacramento and Long Beach; meta descriptions and social preview images) is complete.

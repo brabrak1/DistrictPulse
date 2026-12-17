@@ -48,6 +48,7 @@ const C = {
 
 const IN_SCOPE: ExpressionSpecification = ["==", ["get", "in_scope"], true];
 
+const CITIES = "city-outlines";
 const PADDING = { top: 32, bottom: 32, left: 32, right: 32 };
 
 function layerIds(c: ChamberKey) {
@@ -79,7 +80,7 @@ const ZIP_FILL: ExpressionSpecification = [
 
 export function DistrictMap() {
   const router = useRouter();
-  const { chamber, selected } = useChamber();
+  const { chamber, selected, city } = useChamber();
   const { metric, zip, setZip, data } = useDistrictView();
   // Map handlers are attached once, so they reach setZip through a ref.
   const setZipRef = useRef(setZip);
@@ -426,6 +427,24 @@ export function DistrictMap() {
             map.getCanvas().style.cursor = "pointer";
           });
         }
+
+        // The open city's outline (city pages only): a white halo under a dark line.
+        map.addSource(CITIES, {
+          type: "geojson",
+          data: "/data/city_outlines.geojson",
+        });
+        for (const [id, color, width] of [
+          ["city-halo", "#ffffff", 6],
+          ["city-line", C.text, 3],
+        ] as const) {
+          map.addLayer({
+            id,
+            type: "line",
+            source: CITIES,
+            filter: ["==", ["get", "slug"], ""],
+            paint: { "line-color": color, "line-width": width },
+          });
+        }
         setReady(true);
       });
     })().catch((err) => {
@@ -454,6 +473,17 @@ export function DistrictMap() {
     }
   }, [ready, chamber]);
 
+  // Outline the open city and zoom to it.
+  const citySlug = city?.slug ?? null;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    for (const id of ["city-halo", "city-line"])
+      map.setFilter(id, ["==", ["get", "slug"], citySlug ?? ""]);
+    if (city) map.fitBounds(city.bbox, { padding: PADDING, duration: 800 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, citySlug]);
+
   // Highlight and zoom to the selected district, or back to the full coverage area.
   const selectedId = selected?.id ?? null;
   useEffect(() => {
@@ -476,7 +506,7 @@ export function DistrictMap() {
         maxZoom: 13,
         duration: 800,
       });
-    } else {
+    } else if (!citySlug) {
       map.fitBounds(coverageBbox, { padding: PADDING, duration: 800 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -512,7 +542,9 @@ export function DistrictMap() {
 
   const regionLabel = selected
     ? `Map of ${selected.name}`
-    : `Map of ${CHAMBER_LABEL[chamber]} districts in Los Angeles County, the Bay Area and Sacramento County`;
+    : city
+      ? `Map of ${city.name} and its ${CHAMBER_LABEL[chamber]} districts`
+      : `Map of ${CHAMBER_LABEL[chamber]} districts in Los Angeles County, the Bay Area and Sacramento County`;
 
   return (
     <div className={styles.wrap} role="region" aria-label={regionLabel}>

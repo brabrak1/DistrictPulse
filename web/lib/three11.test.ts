@@ -5,8 +5,20 @@ vi.mock("@/public/data/311.json", () => ({
     generated: "2026-12-16",
     categories: [],
     cities: {
-      los_angeles: { name: "Los Angeles", asOf: "2026-12-16", response: 5, series: [], note: "" },
-      long_city: { name: "Elsewhere", asOf: "2026-11-29", response: 3, series: [], note: "No bulky pickups." },
+      los_angeles: {
+        name: "Los Angeles",
+        asOf: "2026-12-16",
+        response: 5,
+        series: [],
+        note: "",
+      },
+      long_city: {
+        name: "Elsewhere",
+        asOf: "2026-11-29",
+        response: 3,
+        series: [],
+        note: "No bulky pickups.",
+      },
     },
     districts: {},
     zips: {},
@@ -37,16 +49,26 @@ describe("311 response box", () => {
     const box = response311Box(base)!;
     expect(box.value).toBe("9 days");
     expect(box.comparison).toBe("9 days vs. 5 citywide in Los Angeles");
-    expect(box.source).toContain("1,234 requests closed in the 90 days to Dec 16, 2026");
+    expect(box.source).toContain(
+      "1,234 requests closed in the 90 days to Dec 16, 2026",
+    );
     expect(box.source).toContain("Los Angeles (78% of residents)");
   });
 
   it("treats slower responses as worsening", () => {
-    expect(response311Box(base)!.change).toMatchObject({ direction: "up", amount: "2 days", status: "worsening" });
+    expect(response311Box(base)!.change).toMatchObject({
+      direction: "up",
+      amount: "2 days",
+      status: "worsening",
+    });
   });
 
   it("calls small changes little change", () => {
-    const box = response311Box({ ...base, responseCapped: 6.3, responseCappedPrev: 6 })!;
+    const box = response311Box({
+      ...base,
+      responseCapped: 6.3,
+      responseCappedPrev: 6,
+    })!;
     expect(box.change?.status).toBe("no-clear-change");
   });
 
@@ -55,7 +77,13 @@ describe("311 response box", () => {
   });
 
   it("names each city's data date when they differ", () => {
-    const box = response311Box({ ...base, cities: [["los_angeles", 0.5], ["long_city", 0.2]] })!;
+    const box = response311Box({
+      ...base,
+      cities: [
+        ["los_angeles", 0.5],
+        ["long_city", 0.2],
+      ],
+    })!;
     expect(box.source).toContain("Nov 29, 2026 and Dec 16, 2026");
     expect(box.source).toMatch(/No bulky pickups\.$/);
   });
@@ -64,7 +92,10 @@ describe("311 response box", () => {
 describe("top 311 requests", () => {
   it("lists categories with share and change, skipping thin baselines", () => {
     const rows = top311(base);
-    expect(rows.map((r) => r.category)).toEqual(["Bulky item pickup", "Graffiti removal"]);
+    expect(rows.map((r) => r.category)).toEqual([
+      "Bulky item pickup",
+      "Graffiti removal",
+    ]);
     expect(rows[0]).toMatchObject({ count: 80, share: 0.4, change: 1 });
     expect(rows[1].change).toBeNull(); // only 5 the period before
   });

@@ -1,3 +1,4 @@
+import { findCity, type CityRef } from "./city-index";
 import {
   CHAMBER_SIZE,
   districtById,
@@ -10,7 +11,9 @@ import {
 export type SearchResult =
   | { kind: "district"; district: District }
   | { kind: "no-such-district"; label: string; max: number }
-  | { kind: "unsupported"; query: string }
+  | { kind: "city"; city: CityRef }
+  /** Not a district or city: ask the server (legislator name, then address). */
+  | { kind: "lookup"; query: string }
   | { kind: "empty" };
 
 // Words that name a chamber, mapped to its key. Matched as a prefix of the query.
@@ -44,10 +47,18 @@ export function parseDistrict(
   return null;
 }
 
-export function search(query: string, currentChamber: ChamberKey): SearchResult {
+export function search(
+  query: string,
+  currentChamber: ChamberKey,
+): SearchResult {
   if (!query.trim()) return { kind: "empty" };
   const parsed = parseDistrict(query, currentChamber);
-  if (!parsed) return { kind: "unsupported", query: query.trim() };
+  if (!parsed) {
+    const city = findCity(query);
+    return city
+      ? { kind: "city", city }
+      : { kind: "lookup", query: query.trim() };
+  }
 
   const { chamber, number } = parsed;
   const label = shortLabel(chamber, number);
@@ -55,6 +66,7 @@ export function search(query: string, currentChamber: ChamberKey): SearchResult 
     return { kind: "no-such-district", label, max: CHAMBER_SIZE[chamber] };
   }
   const district = districtById[districtId(chamber, number)];
-  if (!district) return { kind: "no-such-district", label, max: CHAMBER_SIZE[chamber] };
+  if (!district)
+    return { kind: "no-such-district", label, max: CHAMBER_SIZE[chamber] };
   return { kind: "district", district };
 }

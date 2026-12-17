@@ -49,18 +49,27 @@ export const data311 = raw as unknown as File311;
 export const RESPONSE_FLAT = 0.1;
 const MIN_PREV_FOR_CHANGE = 10;
 
-function days(v: number): string {
+export function days(v: number): string {
   const r = v < 10 ? v.toFixed(1).replace(/\.0$/, "") : String(Math.round(v));
   return `${r} ${r === "1" ? "day" : "days"}`;
 }
 
-function shortDate(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+export function shortDate(iso: string): string {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 /** "Los Angeles (78% of residents)" */
 export function coverageText(d: District311): string {
-  return joinNames(d.cities.map(([c, s]) => `${data311.cities[c]?.name ?? c} (${Math.round(s * 100)}% of residents)`));
+  return joinNames(
+    d.cities.map(
+      ([c, s]) =>
+        `${data311.cities[c]?.name ?? c} (${Math.round(s * 100)}% of residents)`,
+    ),
+  );
 }
 
 /** Caveats for the cities a district's figures come from. */
@@ -93,18 +102,27 @@ export function response311Box(d: District311): StatBoxProps | null {
     };
   }
   const asOf = joinNames(
-    [...new Set(d.cities.map(([c]) => data311.cities[c]?.asOf).filter(Boolean) as string[])].sort().map(shortDate),
+    [
+      ...new Set(
+        d.cities
+          .map(([c]) => data311.cities[c]?.asOf)
+          .filter(Boolean) as string[],
+      ),
+    ]
+      .sort()
+      .map(shortDate),
   );
   return {
     label: "311 response time",
     value: days(d.response),
     change,
     comparison,
-    source: `Median days to close, ${d.closed90.toLocaleString("en-US")} requests closed in the 90 days to ${asOf}. Covers the parts of this district in ${coverageText(d)}; requests closed within an hour of opening are left out. ${cityNotes(d)}`.trim(),
+    source:
+      `Median days to close, ${d.closed90.toLocaleString("en-US")} requests closed in the 90 days to ${asOf}. Covers the parts of this district in ${coverageText(d)}; requests closed within an hour of opening are left out. ${cityNotes(d)}`.trim(),
   };
 }
 
-export function top311(d: District311, n = 5): Top311Row[] {
+export function top311(d: Summary311, n = 5): Top311Row[] {
   return d.byCategory
     .filter(([, cur]) => cur > 0)
     .slice(0, n)

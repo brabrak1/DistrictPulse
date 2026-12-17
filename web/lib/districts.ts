@@ -11,7 +11,11 @@ export const CHAMBER_LABEL: Record<ChamberKey, string> = {
 };
 
 /** Number of districts statewide, used to tell "out of coverage" from "does not exist". */
-export const CHAMBER_SIZE: Record<ChamberKey, number> = { sd: 40, ad: 80, ca: 52 };
+export const CHAMBER_SIZE: Record<ChamberKey, number> = {
+  sd: 40,
+  ad: 80,
+  ca: 52,
+};
 
 export interface DistrictCounty {
   fips: string;

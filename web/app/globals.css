@@ -192,3 +192,13 @@ button {
   line-height: var(--type-body-line);
   padding: 16px 32px;
 }
+
+/* A wrapping row of plain links (city list). */
+.inline-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}

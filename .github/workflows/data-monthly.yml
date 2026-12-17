@@ -1,6 +1,7 @@
 # Monthly refresh: EDD unemployment, Zillow rents, the ZIP code figures,
-# insurance non-renewals, housing permits and the written insights
-# built from them. Commits any changed files in web/public/data.
+# insurance non-renewals, housing permits, the six city pages and the
+# written insights built from them. Legislators update daily, with 311.
+# Commits any changed files in web/public/data and web/data.
 #
 # Census ACS is yearly: when a new 5-year release comes out (usually
 # December), bump CURRENT and PREVIOUS in pipeline/districtpulse/acs.py and
@@ -57,6 +58,7 @@ jobs:
           if [ ! -f ../data/build/blocks.parquet ]; then
             uv run python -m districtpulse.boundaries
             uv run python -m districtpulse.crosswalk
+            uv run python -m districtpulse.lookup
           fi
 
       - run: uv run python -m districtpulse.acs
@@ -65,13 +67,14 @@ jobs:
       - run: uv run python -m districtpulse.zips
       - run: uv run python -m districtpulse.insurance
       - run: uv run python -m districtpulse.housing
+      - run: uv run python -m districtpulse.cities
       - run: uv run python -m districtpulse.insights
       - run: uv run pytest -q
 
       - name: Commit if changed
         working-directory: .
         run: |
-          git add web/public/data
+          git add web/public/data web/data
           if git diff --cached --quiet; then
             echo "No changes"
           else

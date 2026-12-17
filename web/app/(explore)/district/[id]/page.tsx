@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DistrictOverview } from "@/components/DistrictOverview";
 import { PublishDistrictView } from "@/components/DistrictView";
 import { Insights } from "@/components/Insights";
+import { Representative } from "@/components/Representative";
 import { StatBoxSkeleton } from "@/components/StatBox";
 import { acs, acsFor } from "@/lib/acs";
 import {
@@ -16,6 +17,7 @@ import {
 } from "@/lib/districts";
 import { formatDate, formatPercent, joinNames } from "@/lib/format";
 import { insights, insightsFor } from "@/lib/insights";
+import { legislators, memberFor } from "@/lib/legislators";
 import { buildOverview } from "@/lib/overview";
 import styles from "./page.module.css";
 
@@ -38,9 +40,15 @@ export async function generateMetadata({
   const d = districtById[id];
   if (!d) return { title: "District not found" };
   const where = joinNames(d.counties.map((c) => `${c.name} County`));
+  const m = memberFor(d.id);
+  const who = !m?.name
+    ? ""
+    : m.status === "elect"
+      ? ` ${m.name} was elected to this seat in November 2026 and takes office Jan. 3, 2027.`
+      : ` Represented by ${m.name}.`;
   return {
     title: `${d.name} (${d.label})`,
-    description: `How California's ${d.name} is doing: unemployment, rent, home insurance, poverty, income and more. Covers ${where}.`,
+    description: `How California's ${d.name} is doing: unemployment, rent, home insurance, poverty, income and more. Covers ${where}.${who}`,
   };
 }
 
@@ -112,6 +120,12 @@ async function DistrictContent({
             ACS {acs.release.current.label})
           </p>
         ) : null}
+
+        <Representative
+          member={memberFor(d.id)}
+          chamber={d.chamber}
+          source={legislators.sources[d.chamber]}
+        />
 
         <details className={styles.counties}>
           <summary className={styles.countiesSummary}>
@@ -244,6 +258,13 @@ async function DistrictContent({
                 <Link href={`/district/${r.id}`}>
                   {r.name} ({r.label})
                 </Link>
+                {memberFor(r.id)?.name ? (
+                  <span className="small secondary">
+                    {" "}
+                    · {memberFor(r.id)!.name}
+                    {memberFor(r.id)!.status === "elect" ? " (elect)" : ""}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>

@@ -54,3 +54,9 @@
   font: var(--type-small-size) / var(--type-small-line) var(--font-body);
   color: var(--color-text-secondary);
 }
+
+.city {
+  height: 0;
+  border-radius: 0;
+  border-top: 3px solid var(--color-text);
+}

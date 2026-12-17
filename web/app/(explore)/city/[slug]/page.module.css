@@ -1,0 +1,91 @@
+.title {
+  margin-top: 8px;
+}
+
+.subhead {
+  margin-top: 24px;
+}
+
+.tableWrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.tableTitle {
+  margin: 0;
+  font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
+}
+
+.table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  font-weight: 400;
+  padding: 8px 8px 8px 0;
+  border-bottom: var(--border);
+  vertical-align: top;
+}
+
+.table thead th {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.note {
+  margin-top: 16px;
+}
+
+.source {
+  margin-top: 16px;
+}
+
+.topList {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.topList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: var(--border);
+}
+.skelLabel {
+  width: 96px;
+  height: 16px;
+  border-radius: var(--radius-small);
+}
+
+.skelTitle {
+  width: 70%;
+  height: 40px;
+  margin-top: 8px;
+  border-radius: var(--radius-small);
+}
+
+.skelRow {
+  height: 24px;
+  margin-top: 16px;
+  border-radius: var(--radius-small);
+}

@@ -53,7 +53,7 @@ def load_zori(refresh: bool = False) -> pd.DataFrame:
 def renter_pieces(year: int = acs.CURRENT) -> pd.DataFrame:
     """Renter households in each (ZCTA, district) piece, every chamber.
 
-    Columns: zcta, sd, ad, ca, renters (one row per block)."""
+    Columns: zcta, sd, ad, ca, place, renters (one row per block)."""
     blocks = add_units(load_blocks())
     b25003 = acs.clean(acs.read_table("b25003", year))
     bg_renters = b25003["b25003_e003"]
@@ -64,7 +64,7 @@ def renter_pieces(year: int = acs.CURRENT) -> pd.DataFrame:
     housing_in_bg = blocks.groupby("bg")["housing"].transform("sum")
     share = np.where(housing_in_bg > 0, blocks["housing"] / housing_in_bg.where(housing_in_bg > 0, 1), 0)
     blocks["renters"] = blocks["bg"].map(bg_renters).fillna(0).to_numpy() * share
-    return blocks[["zcta", "sd", "ad", "ca", "renters"]]
+    return blocks[["zcta", "sd", "ad", "ca", "place", "renters"]]
 
 
 def chained_series(weights: pd.Series, zori: pd.DataFrame) -> tuple[pd.Series, float]:

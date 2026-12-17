@@ -135,16 +135,22 @@ def summarize(g: pd.DataFrame) -> dict:
     }
 
 
-def build() -> dict:
-    year = latest_report_year()
+def active_jurisdictions(hcd: pd.DataFrame, year: int) -> pd.DataFrame:
+    """Jurisdictions mid-cycle at the end of ``year``, with homes needed by then."""
     as_of = pd.Timestamp(year=year, month=12, day=31)
-    hcd = load()
     active = hcd[(hcd["start"] < as_of) & (hcd["end"] > as_of) & (hcd["rhna"] > 0)].copy()
-    skipped = sorted(set(hcd["name"]) - set(active["name"]))
     active["elapsed"] = [elapsed_share(s, e, as_of) for s, e in zip(active["start"], active["end"])]
     active["needed"] = active["rhna"] * active["elapsed"]
     active["needed_low_income"] = (active["rhna_veryLow"] + active["rhna_low"]) * active["elapsed"]
     active["ownPace"] = active["units"] / active["needed"]
+    return active
+
+
+def build() -> dict:
+    year = latest_report_year()
+    hcd = load()
+    active = active_jurisdictions(hcd, year)
+    skipped = sorted(set(hcd["name"]) - set(active["name"]))
 
     blocks, unmatched = block_jurisdictions(hcd)
     cols = ["units", "units_veryLow", "units_low", "needed", "needed_low_income", "rhna"]

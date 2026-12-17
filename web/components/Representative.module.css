@@ -1,0 +1,70 @@
+.rep {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: var(--border);
+}
+
+.photo,
+.initials {
+  flex: none;
+  width: 72px;
+  height: 90px;
+  border-radius: var(--radius);
+  border: var(--border);
+  object-fit: cover;
+  background: var(--color-page);
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  font: 600 var(--type-section-size) / 1 var(--font-heading);
+  color: var(--color-text-secondary);
+}
+
+.body {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.body p {
+  margin: 0;
+}
+
+.name {
+  font: 600 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+}
+
+.party {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.status {
+  justify-self: start;
+  padding: 0 8px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-small);
+  color: var(--color-accent);
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+}
+
+.offices {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.officeKind {
+  font-weight: 600;
+}
+
+.source {
+  margin-top: 4px;
+}

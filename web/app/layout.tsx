@@ -4,9 +4,22 @@ import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const publicSans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
+});
+
+// Absolute address for social preview images and links.
+const SITE_URL =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: { siteName: "District Pulse", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: "District Pulse: how California districts are doing",
     template: "%s · District Pulse",

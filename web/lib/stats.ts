@@ -23,7 +23,10 @@ export function money(n: number): string {
 }
 
 /** Arrow direction; changes that round to zero at display precision are flat. */
-function direction(change: number | null | undefined, precision: number): "up" | "down" | "flat" {
+function direction(
+  change: number | null | undefined,
+  precision: number,
+): "up" | "down" | "flat" {
   if (change == null || Math.abs(change) < precision / 2) return "flat";
   return change > 0 ? "up" : "down";
 }
@@ -38,11 +41,16 @@ export function rankPhrase(rank: number, chamber: ChamberKey): string {
 /** Comparison with the state for a rate, in points. */
 export function vsStatePhrase(value: number, state: number): string {
   const gap = value - state;
-  if (Math.abs(gap) < 0.005) return `About the same as the California average (${pct(state)})`;
+  if (Math.abs(gap) < 0.005)
+    return `About the same as the California average (${pct(state)})`;
   return `${points(gap)} ${gap > 0 ? "above" : "below"} the California average (${pct(state)})`;
 }
 
-function sourceLine(entry: AcsEntry, release: Release, moe: string | null): string {
+function sourceLine(
+  entry: AcsEntry,
+  release: Release,
+  moe: string | null,
+): string {
   const parts = [`Census ACS ${release.label}`];
   if (moe) parts.push(`±${moe}`);
   if (entry.method === "crosswalk") parts.push("estimated from block groups");
@@ -70,8 +78,14 @@ export function povertyBox(
           }
         : undefined,
     comparison:
-      state.poverty_rate.value != null ? vsStatePhrase(m.value, state.poverty_rate.value) : "",
-    source: sourceLine(entry, release.current, m.moe != null ? points(m.moe) : null),
+      state.poverty_rate.value != null
+        ? vsStatePhrase(m.value, state.poverty_rate.value)
+        : "",
+    source: sourceLine(
+      entry,
+      release.current,
+      m.moe != null ? points(m.moe) : null,
+    ),
   };
 }
 
@@ -85,7 +99,8 @@ export function incomeBox(
   if (m.value == null) return null;
   const parts: string[] = [];
   if (m.rank != null) parts.push(rankPhrase(m.rank, chamber));
-  if (state.median_income.value != null) parts.push(`California: ${money(state.median_income.value)}`);
+  if (state.median_income.value != null)
+    parts.push(`California: ${money(state.median_income.value)}`);
   return {
     label: "Median household income",
     value: m.value >= 250_000 ? "$250,000+" : money(m.value),
@@ -100,7 +115,11 @@ export function incomeBox(
           }
         : undefined,
     comparison: parts.join(". "),
-    source: sourceLine(entry, release.current, m.moe != null ? money(m.moe) : null),
+    source: sourceLine(
+      entry,
+      release.current,
+      m.moe != null ? money(m.moe) : null,
+    ),
   };
 }
 
@@ -163,7 +182,13 @@ export function rentBox(
   }
   const change = entry.change;
   const status =
-    change == null ? null : Math.abs(change) < RENT_FLAT ? "no-clear-change" : change > 0 ? "worsening" : "improving";
+    change == null
+      ? null
+      : Math.abs(change) < RENT_FLAT
+        ? "no-clear-change"
+        : change > 0
+          ? "worsening"
+          : "improving";
   const yearAgo = yearBefore(entry.month);
   return {
     label: "Typical monthly rent",

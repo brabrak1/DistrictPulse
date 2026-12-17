@@ -92,6 +92,32 @@
   display: none;
 }
 
+.message p {
+  margin: 0;
+}
+
+.matched {
+  font-weight: 600;
+}
+
+.results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.results a {
+  display: inline-block;
+  min-height: 24px;
+}
+
+.note {
+  margin-top: 8px !important;
+  color: var(--color-text-secondary);
+}
+
 @media (min-width: 1024px) {
   .message {
     position: absolute;

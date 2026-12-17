@@ -46,13 +46,16 @@ jobs:
           # Optional, free: raises Socrata rate limits. Settings > Secrets > Actions.
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
         run: uv run python -m districtpulse.requests311
+      - name: Update who represents each district
+        # Picks up swearing-ins and vacancies within a day; keeps the old file on failure.
+        run: uv run python -m districtpulse.legislators || echo "Legislator update failed; keeping the previous file"
       - name: Update the written insights
         run: uv run python -m districtpulse.insights
 
       - name: Commit if changed
         working-directory: .
         run: |
-          git add web/public/data/311.json web/public/data/insights.json docs/311_category_map.csv
+          git add web/public/data/311.json web/public/data/insights.json web/public/data/legislators.json docs/311_category_map.csv
           if git diff --cached --quiet; then
             echo "No changes"
           else

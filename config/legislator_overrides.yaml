@@ -1,0 +1,15 @@
+# Corrections for single seats, applied over the official rosters.
+# Each key is a district id; its fields replace the roster's. Remove an entry
+# once the official source is right.
+
+# The Assembly's roster lists AD 32 as vacant (checked 2026-12-16), but David
+# Couch (R) won the seat unopposed in November 2026 (Secretary of State
+# results: 86,162 votes, 100%). Shown as elected until the roster lists him.
+ad-32:
+  name: David Couch
+  party: Republican
+  status: elect
+  photo: null
+  website: null
+  offices: []
+  note: "Won this seat unopposed in November 2026. The Assembly's website still lists it as vacant."

@@ -168,6 +168,44 @@ Verified 2026-12-16.
 - **Method:** see `pipeline/districtpulse/housing.py`. Pace = permitted / (RHNA × share of the planning period elapsed at Dec. 31 of the latest report year). Each Census block is in one jurisdiction (its incorporated city, else its county's unincorporated area); jurisdictions are split among districts by 2020 population. Planning periods that ended before the latest report year (17 rural jurisdictions, now in their 7th cycle) are left out.
 - **Caveats:** permits, not homes finished; gross units (demolitions aren't netted); ADUs count fully (about a third of Los Angeles's permits). HCD counts whole calendar years, and for SCAG (planning period from Oct. 2021) 2021 permits aren't counted, so Los Angeles-area pace is slightly understated. A city that hasn't filed its latest report counts as fewer permits (in the coverage area, Azusa, Compton, Pomona and West Covina had no 2025 report as of December 2026). Income levels of non-deed-restricted homes are each city's own judgment.
 
+## Legislators (Phase 6)
+
+Checked 2026-12-16. Rebuilt daily by `districtpulse.legislators` (in the 311 job), so changes show up within a day.
+
+| Data | Source | Format | Terms and notes |
+| --- | --- | --- | --- |
+| State senators | https://www.senate.ca.gov/senators | HTML roster: one `div.page-members__member` per senator with district, party, name, portrait, homepage, and Capitol and district offices | Official site. Reflects the session that began Dec. 7, 2026. |
+| Assemblymembers | https://www.assembly.ca.gov/assemblymembers and each member's page, `/assemblymembers/{nn}` | HTML roster (`li.members-list__member`, name "Last, First") plus a page per member with offices and website | Official site. Shows AD 32 as vacant; see overrides below. |
+| U.S. House members-elect (until they're sworn in Jan. 3, 2027) | California Secretary of State, certified Statement of Vote for Nov. 3, 2026: https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx | XLSX, one block per district. Winners are copied into `config/house_members_elect.csv` with each returning member's bioguide ID | Certified results, public record. The SOS site states copyright but no data license; vote totals are facts. Two SOS files and the House Clerk's nominee list agree on all 52 winners. |
+| U.S. House members (from Jan. 3, 2027) | https://unitedstates.github.io/congress-legislators/legislators-current.json | JSON, one record per member, `terms[-1]` holds state, district, party, website, office | CC0. The site switches to it automatically once 40 or more California members with terms starting Jan. 3, 2027 appear; until then, members-elect from the CSV. The theunitedstates.io copy is gone (410); use the github.io address. |
+
+**Overrides.** `config/legislator_overrides.yaml` corrects what the official sites lag on. Today it has one entry: David Couch won AD 32 unopposed in November 2026, while the Assembly site still lists the seat vacant.
+
+**Not yet available.** Committee assignments for 2027–28 haven't been announced. OpenStates' California data still shows the 2025–26 Legislature (its update is unmerged), so it isn't used.
+
+## Portraits (Phase 6)
+
+Portraits are linked from their source, not copied into this repository. A photo that doesn't load is dropped and the card shows initials.
+
+| Who | Source | Terms |
+| --- | --- | --- |
+| State senators | senate.ca.gov portrait files | No stated license. California government works aren't automatically public domain. Linked from the official site, credited as "California State Senate". |
+| Assemblymembers | assembly.ca.gov portrait files (the roster's `img src`) | The Assembly's terms say reuse of its content may need permission. **Open question:** the photos are linked from the Assembly's site, not copied, but permission hasn't been asked. To stop showing them, set `photo` to null in `parse_assembly_roster`. |
+| U.S. House members | https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg, falling back to https://clerk.house.gov/images/members/{bioguide}.jpg | unitedstates/images: CC0 (GPO has told the project the photos are public domain). Clerk photos are federal works with no stated terms. New members-elect have no bioguide ID or official photo yet, so they show initials. |
+
+## Address search (Phase 6)
+
+| Service | URL | Terms and notes |
+| --- | --- | --- |
+| Census Geocoder | https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=…&benchmark=Public_AR_Current&format=json | Free, no key. Sends no CORS headers, so the site calls it from its own `/api/locate` route. Only the matched point is used: the geocoder knows the old U.S. House map, so districts are found by testing the point against our own boundaries (`web/data/lookup.json`, built by `districtpulse.lookup`). |
+
+## City pages (Phase 6)
+
+| Data | Source | Notes |
+| --- | --- | --- |
+| City limits | U.S. Census Bureau TIGER/Line 2026 places, https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip | Public domain. Clipped to the shoreline used for counties, so San Francisco's limits don't take in open water or zoom the map out to the Farallon Islands. |
+| Citywide figures | The same sources as district pages | Unemployment is EDD's own city estimate. Rent and insurance weight ZIP codes by the share of their people inside the city. Housing is the city's own report to HCD. Poverty and income come from block groups. |
+
 ## Basemap
 
 | Service | URL | Terms |
