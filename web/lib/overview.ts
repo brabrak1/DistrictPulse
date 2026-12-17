@@ -8,8 +8,20 @@ import { joinNames } from "./format";
 import type { MetricKey } from "./metric-info";
 import { ZIP_BREAKS, zipsForDistrict } from "./metrics";
 import { incomeBox, povertyBox, rentBox, unemploymentBox } from "./stats";
-import { cityNotes, coverageText, data311, response311Box, top311 } from "./three11";
-import { joinSeries, monthLabel, rents, unemployment, type ChartRow } from "./trends";
+import {
+  cityNotes,
+  coverageText,
+  data311,
+  response311Box,
+  top311,
+} from "./three11";
+import {
+  joinSeries,
+  monthLabel,
+  rents,
+  unemployment,
+  type ChartRow,
+} from "./trends";
 
 export interface Overview {
   boxes: OverviewBox[];
@@ -25,7 +37,11 @@ function acsRows(
   const prev = String(acs.release.previous.year);
   const cur = String(acs.release.current.year);
   return [
-    { month: prev, district: district[key].previous ?? null, state: acs.state[key].previous ?? null },
+    {
+      month: prev,
+      district: district[key].previous ?? null,
+      state: acs.state[key].previous ?? null,
+    },
     { month: cur, district: district[key].value, state: acs.state[key].value },
   ];
 }
@@ -45,10 +61,19 @@ export function buildOverview(d: District): Overview {
   if (jobless) {
     boxes.push({
       metric: "unemployment",
-      ...unemploymentBox(jobless, unemployment.state, d.chamber, unemployment.preliminary),
+      ...unemploymentBox(
+        jobless,
+        unemployment.state,
+        d.chamber,
+        unemployment.preliminary,
+      ),
+      districtValue: jobless.value,
+      zipSource: `Estimated from California EDD city and county figures, ${monthLabel(unemployment.latest)}, for the whole ZIP code.`,
     });
     const rows = joinSeries(jobless.series, unemployment.state.series);
-    const gaps = rows.filter((r) => r.district == null).map((r) => monthLabel(r.month));
+    const gaps = rows
+      .filter((r) => r.district == null)
+      .map((r) => monthLabel(r.month));
     charts.unemployment = {
       title: "Unemployment rate",
       districtLabel: d.label,
@@ -57,13 +82,20 @@ export function buildOverview(d: District): Overview {
       caption:
         `Monthly, not seasonally adjusted, so it rises and falls with the seasons. California EDD, through ${monthLabel(unemployment.latest)}` +
         `${unemployment.preliminary ? " (preliminary)" : ""}.` +
-        (gaps.length ? ` EDD has no figures for ${joinNames(gaps)}, shown as a gap.` : ""),
+        (gaps.length
+          ? ` EDD has no figures for ${joinNames(gaps)}, shown as a gap.`
+          : ""),
     };
   }
 
   const rb = rent ? rentBox(rent, rents.state, d.chamber) : null;
   if (rb && rent?.series) {
-    boxes.push({ metric: "rent", ...rb });
+    boxes.push({
+      metric: "rent",
+      ...rb,
+      districtValue: rent.value ?? undefined,
+      zipSource: `Zillow Observed Rent Index for this ZIP code, ${monthLabel(rents.latest)}. Data Provided by Zillow Group.`,
+    });
     charts.rent = {
       title: "Typical monthly rent",
       districtLabel: d.label,
@@ -76,7 +108,13 @@ export function buildOverview(d: District): Overview {
   const d311 = data311.districts[d.id];
   const b311 = d311 ? response311Box(d311) : null;
   if (d311 && b311) {
-    boxes.push({ metric: "response311", ...b311 });
+    boxes.push({
+      metric: "response311",
+      ...b311,
+      districtValue: d311.response ?? undefined,
+      zipSource:
+        "Median days to close, requests closed in the last 90 days in the part of this ZIP code inside a city with 311 data; requests closed within an hour of opening are left out.",
+    });
     const city = data311.cities[d311.primaryCity];
     charts.response311 = {
       title: "311 response time",
@@ -92,7 +130,12 @@ export function buildOverview(d: District): Overview {
 
   const pb = stats ? povertyBox(stats, acs.state, acs.release) : null;
   if (pb) {
-    boxes.push({ metric: "poverty", ...pb });
+    boxes.push({
+      metric: "poverty",
+      ...pb,
+      districtValue: stats!.poverty_rate.value ?? undefined,
+      zipSource: `Census ACS ${acs.release.current.label} for the ZIP Code Tabulation Area.`,
+    });
     charts.poverty = {
       title: "Poverty rate",
       districtLabel: d.label,
@@ -106,7 +149,12 @@ export function buildOverview(d: District): Overview {
 
   const ib = stats ? incomeBox(stats, acs.state, d.chamber, acs.release) : null;
   if (ib) {
-    boxes.push({ metric: "income", ...ib });
+    boxes.push({
+      metric: "income",
+      ...ib,
+      districtValue: stats!.median_income.value ?? undefined,
+      zipSource: `Census ACS ${acs.release.current.label} for the ZIP Code Tabulation Area.`,
+    });
     charts.income = {
       title: "Median household income",
       districtLabel: d.label,
@@ -123,6 +171,11 @@ export function buildOverview(d: District): Overview {
     zips: zipsForDistrict(d.id),
     breaks: ZIP_BREAKS,
     metrics: boxes.map((b) => b.metric),
+    districtValues: Object.fromEntries(
+      boxes
+        .filter((b) => b.districtValue != null)
+        .map((b) => [b.metric, b.districtValue]),
+    ),
     top311: d311 ? top311(d311) : null,
     top311Note: d311
       ? `${d311.requests14.toLocaleString("en-US")} requests in all. Covers the parts of ${d.label} in ${coverageText(d311)}; requests without a map location are left out. ${cityNotes(d311)}`.trim()

@@ -35,6 +35,8 @@ export interface DistrictViewData {
   breaks: Partial<Record<MetricKey, [number, number, number]>>;
   /** Metrics with a stat box, in box order (the map can shade these). */
   metrics: MetricKey[];
+  /** The district's own figure for each metric, for the map legend. */
+  districtValues: Partial<Record<MetricKey, number>>;
   top311: Top311Row[] | null;
   top311Note: string | null;
 }

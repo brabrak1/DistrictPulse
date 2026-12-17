@@ -12,6 +12,39 @@
   inset: 0;
 }
 
+/* Hover label for ZIP codes. The same facts are in the ZIP chips and stat
+   boxes, so it's hidden from screen readers. */
+.tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  max-width: 240px;
+  padding: 8px 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+.tip[hidden] {
+  display: none;
+}
+
+.tipTitle {
+  font-weight: 600;
+}
+
+.tipHint {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  color: var(--color-text-secondary);
+}
+
 .overlay {
   position: absolute;
   inset: 0;

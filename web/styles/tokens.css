@@ -44,6 +44,11 @@
   --color-map-2: #cfdff8;
   --color-map-3: #9dbdef;
   --color-map-4: #6497e2;
+  /* ZIP code shading scale (map and legend): one blue, light to dark. */
+  --color-scale-1: #dce8fb;
+  --color-scale-2: #a3c2f1;
+  --color-scale-3: #5e92e0;
+  --color-scale-4: #2257b5;
   --color-improve: #1c7a48;
   --color-worsen: #b3261e;
   --color-ca-line: #9aa1ad;

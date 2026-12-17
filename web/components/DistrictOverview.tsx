@@ -2,6 +2,7 @@
 
 import { Fragment, useId, useLayoutEffect, useRef, useState } from "react";
 import type { MetricKey } from "@/lib/metric-info";
+import { zipBox } from "@/lib/zip-box";
 import { useDistrictView } from "./DistrictView";
 import { StatBox, type StatBoxProps } from "./StatBox";
 import { TrendChart, type TrendChartProps } from "./TrendChart";
@@ -9,6 +10,10 @@ import styles from "./DistrictOverview.module.css";
 
 export interface OverviewBox extends StatBoxProps {
   metric: MetricKey;
+  /** The district's own figure, to compare a ZIP code with. */
+  districtValue?: number;
+  /** Source line when the box shows a ZIP code's figure. */
+  zipSource?: string;
 }
 
 /**
@@ -25,7 +30,8 @@ export function DistrictOverview({
   boxes: OverviewBox[];
   charts: Partial<Record<MetricKey, TrendChartProps>>;
 }) {
-  const { metric, setMetric } = useDistrictView();
+  const { metric, setMetric, zip, setZip, data } = useDistrictView();
+  const area = zip && data ? data.zips.find((z) => z.zip === zip) : undefined;
   const [open, setOpen] = useState(false);
   const panelId = useId();
   // Where the clicked box sat on screen, so it stays put when a chart above it
@@ -70,27 +76,70 @@ export function DistrictOverview({
         Select a number to open its trend chart and shade the map&apos;s ZIP
         codes by it. Select it again, or Close, to hide the chart.
       </p>
+      <div className={styles.areaBar} aria-live="polite">
+        {area && data ? (
+          <>
+            <p className={styles.areaText}>
+              Showing <strong>ZIP code {area.zip}</strong>, home to{" "}
+              {Math.round(area.share * 1000) / 10}% of {data.districtLabel}{" "}
+              residents. Each number is compared with the district overall.
+            </p>
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => setZip(null)}
+            >
+              Back to whole district
+            </button>
+          </>
+        ) : (
+          <p className={styles.areaText}>
+            Showing the <strong>whole district</strong>. Pick a ZIP code on the
+            map to see its numbers here.
+          </p>
+        )}
+      </div>
       <div className={styles.grid}>
-        {boxes.map(({ metric: m, ...box }) => (
-          <Fragment key={m}>
-            <StatBox
-              {...box}
-              selected={open && m === active}
-              controls={panelId}
-              onSelect={(e) => select(m, e.currentTarget)}
-            />
-            {m === active && chart ? (
-              <div
-                id={panelId}
-                className={styles.chartPanel}
-                role="region"
-                aria-label={`${chart.title} trend`}
-              >
-                <TrendChart key={active} {...chart} onClose={close} />
-              </div>
-            ) : null}
-          </Fragment>
-        ))}
+        {boxes.map(({ metric: m, districtValue, zipSource, ...box }) => {
+          const shown =
+            area && data
+              ? zipBox(
+                  m,
+                  box.label,
+                  area.figures,
+                  area.zip,
+                  data.districtLabel,
+                  districtValue,
+                  zipSource ?? "",
+                )
+              : box;
+          return (
+            <Fragment key={m}>
+              <StatBox
+                {...shown}
+                selected={open && m === active}
+                controls={panelId}
+                onSelect={(e) => select(m, e.currentTarget)}
+              />
+              {m === active && chart ? (
+                <div
+                  id={panelId}
+                  className={styles.chartPanel}
+                  role="region"
+                  aria-label={`${chart.title} trend`}
+                >
+                  {area ? (
+                    <p className={styles.chartNote}>
+                      This trend is for {data?.districtLabel} as a whole;
+                      there&apos;s no history for single ZIP codes.
+                    </p>
+                  ) : null}
+                  <TrendChart key={active} {...chart} onClose={close} />
+                </div>
+              ) : null}
+            </Fragment>
+          );
+        })}
       </div>
     </>
   );

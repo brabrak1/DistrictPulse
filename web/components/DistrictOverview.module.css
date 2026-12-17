@@ -2,6 +2,37 @@
   margin-top: 8px;
 }
 
+/* Which area the numbers describe: the whole district or one ZIP code. */
+.areaBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-page);
+}
+
+.areaBar:has(button) {
+  border-color: var(--color-accent);
+  background: var(--color-highlight);
+}
+
+.areaText {
+  flex: 1 1 240px;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+}
+
+.chartNote {
+  margin-bottom: 8px;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
 /* 3 x 2 on wide screens, 2 columns in between, 1 on phones. Dense packing
    lets the boxes after an open chart fill the rest of the chart's row. */
 .grid {

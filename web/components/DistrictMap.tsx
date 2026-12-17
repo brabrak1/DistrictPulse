@@ -1,11 +1,20 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { ExpressionSpecification, Map as MlMap, MapLayerMouseEvent } from "maplibre-gl";
+import type {
+  ExpressionSpecification,
+  Map as MlMap,
+  MapLayerMouseEvent,
+} from "maplibre-gl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CHAMBERS, CHAMBER_LABEL, coverageBbox, type ChamberKey } from "@/lib/districts";
-import { bucket } from "@/lib/metric-info";
+import {
+  CHAMBERS,
+  CHAMBER_LABEL,
+  coverageBbox,
+  type ChamberKey,
+} from "@/lib/districts";
+import { bucket, formatValue, METRIC_INFO } from "@/lib/metric-info";
 import { useChamber } from "./ChamberContext";
 import { useDistrictView } from "./DistrictView";
 import styles from "./DistrictMap.module.css";
@@ -24,6 +33,11 @@ const C = {
   map2: "#cfdff8",
   map3: "#9dbdef",
   map4: "#6497e2",
+  // ZIP code shading: four clearly separate steps of one blue, light to dark.
+  scale1: "#dce8fb",
+  scale2: "#a3c2f1",
+  scale3: "#5e92e0",
+  scale4: "#2257b5",
   county: "#9aa1ad",
   // Districts with no data yet: neutral gray instead of the blue scale.
   noData: "#f4f5f7",
@@ -52,10 +66,14 @@ function layerIds(c: ChamberKey) {
 const ZIP_FILL: ExpressionSpecification = [
   "match",
   ["coalesce", ["feature-state", "b"], -1],
-  0, C.map1,
-  1, C.map2,
-  2, C.map3,
-  3, C.map4,
+  0,
+  C.scale1,
+  1,
+  C.scale2,
+  2,
+  C.scale3,
+  3,
+  C.scale4,
   C.noData,
 ];
 
@@ -69,9 +87,46 @@ export function DistrictMap() {
     setZipRef.current = setZip;
   });
   const containerRef = useRef<HTMLDivElement>(null);
+  // Hover label for ZIP codes; updated directly so moving the mouse doesn't re-render.
+  const tipRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  // What the hover label needs, kept current for the map's handlers.
+  const shadeMetric =
+    data && !data.metrics.includes(metric) ? data.metrics[0] : metric;
+  const viewRef = useRef({ data, shadeMetric, zip });
+  useEffect(() => {
+    viewRef.current = { data, shadeMetric, zip };
+  });
+
+  function hideTip() {
+    if (tipRef.current) tipRef.current.hidden = true;
+  }
+
+  function showTip(zcta: unknown, point: { x: number; y: number }) {
+    const tip = tipRef.current;
+    const { data: d, shadeMetric: m, zip: current } = viewRef.current;
+    if (!tip || typeof zcta !== "string" || !d || !m) return hideTip();
+    const info = METRIC_INFO[m];
+    const v = d.zips.find((z) => z.zip === zcta)?.figures[m];
+    const [title, value, hint] = tip.children as unknown as HTMLElement[];
+    title.textContent = `ZIP code ${zcta}`;
+    value.textContent = `${info.label}: ${typeof v === "number" ? formatValue(v, info.format) : "no data"}`;
+    hint.textContent =
+      current === zcta
+        ? "Click to go back to the whole district"
+        : "Click to see its numbers";
+    tip.hidden = false;
+    // Keep the label inside the map, to the right of the pointer where it fits.
+    const box = tip.parentElement!.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    const x = point.x + 16 + w > box.width ? point.x - 16 - w : point.x + 16;
+    const y = Math.min(Math.max(point.y - h / 2, 8), box.height - h - 8);
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${y}px)`;
+  }
 
   // Create the map once.
   useEffect(() => {
@@ -107,7 +162,10 @@ export function DistrictMap() {
       if (process.env.NODE_ENV === "development") {
         (window as unknown as { __dpMap?: MlMap }).__dpMap = m;
       }
-      m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+      m.addControl(
+        new maplibregl.NavigationControl({ showCompass: false }),
+        "top-right",
+      );
 
       m.on("load", () => {
         const map = m;
@@ -115,7 +173,9 @@ export function DistrictMap() {
         m.getContainer()
           .querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
           ?.classList.remove("maplibregl-compact-show");
-        const firstSymbol = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+        const firstSymbol = map
+          .getStyle()
+          .layers.find((l) => l.type === "symbol")?.id;
 
         map.addSource(SOURCE, {
           type: "vector",
@@ -188,7 +248,11 @@ export function DistrictMap() {
               "source-layer": c,
               layout: { visibility: "none" },
               filter: ["!", IN_SCOPE],
-              paint: { "line-color": C.noDataLine, "line-width": 1, "line-dasharray": [2, 2] },
+              paint: {
+                "line-color": C.noDataLine,
+                "line-width": 1,
+                "line-dasharray": [2, 2],
+              },
             },
             firstSymbol,
           );
@@ -225,22 +289,35 @@ export function DistrictMap() {
             const f = e.features?.[0];
             if (!f || f.id === hoverId) return;
             if (hoverId !== undefined) {
-              map.setFeatureState({ source: SOURCE, sourceLayer: c, id: hoverId }, { hover: false });
+              map.setFeatureState(
+                { source: SOURCE, sourceLayer: c, id: hoverId },
+                { hover: false },
+              );
             }
             hoverId = f.id;
-            map.setFeatureState({ source: SOURCE, sourceLayer: c, id: hoverId! }, { hover: true });
+            map.setFeatureState(
+              { source: SOURCE, sourceLayer: c, id: hoverId! },
+              { hover: true },
+            );
             map.getCanvas().style.cursor = "pointer";
           });
           map.on("mouseleave", ids.fill, () => {
             if (hoverId !== undefined) {
-              map.setFeatureState({ source: SOURCE, sourceLayer: c, id: hoverId }, { hover: false });
+              map.setFeatureState(
+                { source: SOURCE, sourceLayer: c, id: hoverId },
+                { hover: false },
+              );
             }
             hoverId = undefined;
             map.getCanvas().style.cursor = "";
           });
           map.on("click", ids.fill, (e: MapLayerMouseEvent) => {
             // A click on a ZIP inside the open district selects the ZIP instead.
-            if (map.queryRenderedFeatures(e.point, { layers: [ids.zipFill] }).length) return;
+            if (
+              map.queryRenderedFeatures(e.point, { layers: [ids.zipFill] })
+                .length
+            )
+              return;
             const id = e.features?.[0]?.properties?.id;
             if (typeof id === "string") router.push(`/district/${id}`);
           });
@@ -254,7 +331,11 @@ export function DistrictMap() {
         });
         for (const c of CHAMBERS) {
           const ids = layerIds(c);
-          const none = ["==", ["get", "district"], ""] as ExpressionSpecification;
+          const none = [
+            "==",
+            ["get", "district"],
+            "",
+          ] as ExpressionSpecification;
           map.addLayer(
             {
               id: ids.zipFill,
@@ -275,7 +356,20 @@ export function DistrictMap() {
               "source-layer": `zip_${c}`,
               layout: { visibility: "none" },
               filter: none,
-              paint: { "line-color": "#ffffff", "line-width": 1 },
+              paint: {
+                "line-color": [
+                  "case",
+                  ["boolean", ["feature-state", "hover"], false],
+                  C.text,
+                  "#ffffff",
+                ],
+                "line-width": [
+                  "case",
+                  ["boolean", ["feature-state", "hover"], false],
+                  2,
+                  1,
+                ],
+              },
             },
             ids.selected,
           );
@@ -295,6 +389,38 @@ export function DistrictMap() {
             const z = e.features?.[0]?.properties?.zcta;
             if (typeof z !== "string") return;
             setZipRef.current((cur) => (cur === z ? null : z));
+          });
+          let zipHover: string | number | undefined;
+          const zipLayer = `zip_${c}`;
+          map.on("mousemove", ids.zipFill, (e: MapLayerMouseEvent) => {
+            const f = e.features?.[0];
+            if (!f) return;
+            if (f.id !== zipHover) {
+              if (zipHover !== undefined) {
+                map.setFeatureState(
+                  { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                  { hover: false },
+                );
+              }
+              zipHover = f.id;
+              if (zipHover !== undefined) {
+                map.setFeatureState(
+                  { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                  { hover: true },
+                );
+              }
+            }
+            showTip(f.properties?.zcta, e.point);
+          });
+          map.on("mouseleave", ids.zipFill, () => {
+            if (zipHover !== undefined) {
+              map.setFeatureState(
+                { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                { hover: false },
+              );
+            }
+            zipHover = undefined;
+            hideTip();
           });
           map.on("mouseenter", ids.zipFill, () => {
             map.getCanvas().style.cursor = "pointer";
@@ -323,7 +449,8 @@ export function DistrictMap() {
     if (!ready || !map) return;
     for (const c of CHAMBERS) {
       const vis = c === chamber ? "visible" : "none";
-      for (const id of Object.values(layerIds(c))) map.setLayoutProperty(id, "visibility", vis);
+      for (const id of Object.values(layerIds(c)))
+        map.setLayoutProperty(id, "visibility", vis);
     }
   }, [ready, chamber]);
 
@@ -344,7 +471,11 @@ export function DistrictMap() {
         { source: SOURCE, sourceLayer: selected.chamber, id: selected.id },
         { selected: true },
       );
-      map.fitBounds(selected.bbox, { padding: PADDING, maxZoom: 13, duration: 800 });
+      map.fitBounds(selected.bbox, {
+        padding: PADDING,
+        maxZoom: 13,
+        duration: 800,
+      });
     } else {
       map.fitBounds(coverageBbox, { padding: PADDING, duration: 800 });
     }
@@ -352,7 +483,6 @@ export function DistrictMap() {
   }, [ready, selectedId]);
 
   // Shade the open district's ZIP codes by the selected metric.
-  const shadeMetric = data && !data.metrics.includes(metric) ? data.metrics[0] : metric;
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || !data || !selected) return;
@@ -372,7 +502,11 @@ export function DistrictMap() {
     const map = mapRef.current;
     if (!ready || !map) return;
     for (const c of CHAMBERS) {
-      map.setFilter(layerIds(c).zipSelected, ["==", ["get", "id"], zip && selectedId ? `${selectedId}~${zip}` : ""]);
+      map.setFilter(layerIds(c).zipSelected, [
+        "==",
+        ["get", "id"],
+        zip && selectedId ? `${selectedId}~${zip}` : "",
+      ]);
     }
   }, [ready, zip, selectedId]);
 
@@ -384,10 +518,19 @@ export function DistrictMap() {
     <div className={styles.wrap} role="region" aria-label={regionLabel}>
       {/* MapLibre sets its own aria-label on the container, so the descriptive label lives on the wrapper. */}
       <div ref={containerRef} className={styles.map} />
-      {!ready && !failed ? <div className={`${styles.overlay} skeleton`} aria-hidden="true" /> : null}
+      <div ref={tipRef} className={styles.tip} hidden aria-hidden="true">
+        <span className={styles.tipTitle} />
+        <span />
+        <span className={styles.tipHint} />
+      </div>
+      {!ready && !failed ? (
+        <div className={`${styles.overlay} skeleton`} aria-hidden="true" />
+      ) : null}
       {failed ? (
         <div className={styles.overlay} role="alert">
-          <p className={styles.error}>The map couldn&apos;t load. Search and district pages still work.</p>
+          <p className={styles.error}>
+            The map couldn&apos;t load. Search and district pages still work.
+          </p>
         </div>
       ) : null}
     </div>

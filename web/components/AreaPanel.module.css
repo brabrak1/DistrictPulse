@@ -11,27 +11,92 @@
 }
 
 .scaleTitle {
-  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--font-body);
+  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line)
+    var(--font-body);
   letter-spacing: var(--type-label-tracking);
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
-.scaleList {
+/* The color key: four equal steps in one bar, rounded at the ends. */
+.scaleBar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  height: 16px;
+}
+
+.step {
+  flex: 1;
+  border: 1px solid var(--color-scale-2);
+  border-right-width: 0;
+}
+
+.step:first-child {
+  border-radius: var(--radius-small) 0 0 var(--radius-small);
+}
+
+.step:last-child {
+  border-right-width: 1px;
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+}
+
+/* The step the district or selected ZIP falls in: a dark outline, plus the
+   words under the bar, so it never relies on color alone. */
+.stepMarked {
+  position: relative;
+  outline: 2px solid var(--color-text);
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.ticks {
+  position: relative;
+  height: 16px;
+  font: var(--type-label-size) / 16px var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.tickEnd {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-text-secondary);
+}
+
+.tickEndRight {
+  left: auto;
+  right: 0;
+}
+
+.markerText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font: var(--type-label-size) / var(--type-label-line) var(--font-body);
   color: var(--color-text);
 }
 
-.scaleList li {
-  display: flex;
+.markerIcon {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-small);
+}
+
+.noDataKey {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  vertical-align: top;
 }
 
 .swatch {
@@ -42,11 +107,23 @@
   border-radius: var(--radius-small);
 }
 
-.s1 { background: var(--color-map-1); }
-.s2 { background: var(--color-map-2); }
-.s3 { background: var(--color-map-3); }
-.s4 { background: var(--color-map-4); }
-.none { background: var(--color-page); border-style: dashed; border-color: var(--color-ca-line); }
+.s1 {
+  background: var(--color-scale-1);
+}
+.s2 {
+  background: var(--color-scale-2);
+}
+.s3 {
+  background: var(--color-scale-3);
+}
+.s4 {
+  background: var(--color-scale-4);
+}
+.none {
+  background: var(--color-page);
+  border-style: dashed;
+  border-color: var(--color-ca-line);
+}
 
 .note {
   font: var(--type-label-size) / var(--type-label-line) var(--font-body);
@@ -105,27 +182,6 @@
 
 .zipTitle {
   font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
-}
-
-.figures {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
-.figure {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-top: var(--border);
-  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
-}
-
-.figure dd {
-  margin: 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .top311 {
