@@ -83,25 +83,35 @@ function ChartTooltip({
 }) {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload as ChartRow;
+  const lines = [
+    {
+      key: "district",
+      name: districtLabel,
+      value: row.district,
+      cls: styles.keyDistrict,
+    },
+    {
+      key: "state",
+      name: compareLabel,
+      value: row.state,
+      cls: styles.keyState,
+    },
+  ];
+  // The higher value goes on top, matching where the lines sit in the chart;
+  // a missing value goes last.
+  lines.sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity));
   return (
     <div className={styles.tooltip}>
       <p className={styles.tooltipMonth}>
         {periodName(String(label), periodLabels)}
       </p>
-      <p className={styles.tooltipRow}>
-        <span className={styles.keyDistrict} aria-hidden="true" />
-        {districtLabel}:{" "}
-        <strong>
-          {row.district != null ? fmt(row.district, format) : "No data"}
-        </strong>
-      </p>
-      <p className={styles.tooltipRow}>
-        <span className={styles.keyState} aria-hidden="true" />
-        {compareLabel}:{" "}
-        <strong>
-          {row.state != null ? fmt(row.state, format) : "No data"}
-        </strong>
-      </p>
+      {lines.map((l) => (
+        <p key={l.key} className={styles.tooltipRow}>
+          <span className={l.cls} aria-hidden="true" />
+          {l.name}:{" "}
+          <strong>{l.value != null ? fmt(l.value, format) : "No data"}</strong>
+        </p>
+      ))}
     </div>
   );
 }

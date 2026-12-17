@@ -113,43 +113,68 @@ async function DistrictContent({
           </p>
         ) : null}
 
-        <h2 className={`label ${styles.subhead}`}>Counties in this district</h2>
-        <table className={styles.table}>
-          <caption className="visually-hidden">
-            Counties in {d.name} and the share of the district&apos;s land area
-            in each
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">County</th>
-              <th scope="col" className={styles.num}>
-                Share of land area
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.counties.map((c) => (
-              <tr key={c.fips}>
-                <th scope="row">
-                  {c.name}
-                  {d.inScope && !c.inScope ? (
-                    <span className={styles.tag}>Outside coverage</span>
-                  ) : null}
+        <details className={styles.counties}>
+          <summary className={styles.countiesSummary}>
+            <span>
+              <span className="label">Counties in this district: </span>
+              <span className={styles.countiesNames}>
+                {joinNames(d.counties.map((c) => c.name))}
+              </span>
+            </span>
+            <svg
+              className={styles.chevron}
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </summary>
+          <table className={styles.table}>
+            <caption className="visually-hidden">
+              Counties in {d.name} and the share of the district&apos;s land
+              area in each
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">County</th>
+                <th scope="col" className={styles.num}>
+                  Share of land area
                 </th>
-                <td className={styles.num}>{formatPercent(c.areaShare)}</td>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {d.counties.map((c) => (
+                <tr key={c.fips}>
+                  <th scope="row">
+                    {c.name}
+                    {d.inScope && !c.inScope ? (
+                      <span className={styles.tag}>Outside coverage</span>
+                    ) : null}
+                  </th>
+                  <td className={styles.num}>{formatPercent(c.areaShare)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-        {d.inScope && outside.length > 0 ? (
-          <p className={`small secondary ${styles.note}`}>
-            This district also covers part of{" "}
-            {joinNames(outside.map((c) => `${c.name} County`))}. District Pulse
-            shows the whole district, but some local data covers only{" "}
-            {joinNames(inScope.map((c) => `${c.name} County`))}.
-          </p>
-        ) : null}
+          {d.inScope && outside.length > 0 ? (
+            <p className={`small secondary ${styles.note}`}>
+              This district also covers part of{" "}
+              {joinNames(outside.map((c) => `${c.name} County`))}. District
+              Pulse shows the whole district, but some local data covers only{" "}
+              {joinNames(inScope.map((c) => `${c.name} County`))}.
+            </p>
+          ) : null}
+        </details>
 
         <p className={`small secondary ${styles.source}`}>
           Boundaries: U.S. Census Bureau, TIGER/Line 2026. Data as of{" "}
