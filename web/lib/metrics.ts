@@ -1,4 +1,5 @@
 import zipsRaw from "@/public/data/zips.json";
+import { insurance } from "./insurance";
 import { data311 } from "./three11";
 import type { MetricKey, ZipFigures } from "./metric-info";
 
@@ -18,22 +19,46 @@ for (const [zip, v] of Object.entries(data311.zips)) {
   if (v.response311 != null) z.response311 = v.response311;
 }
 
+// Home insurance non-renewal rates (CDI, latest year).
+for (const [zip, rate] of Object.entries(insurance.zips)) {
+  (zipData.zips[zip] ??= {}).insurance = rate;
+}
+
 /** Quartile breaks of a metric across every California ZIP with a value. */
 function quartiles(values: number[]): [number, number, number] {
   const s = [...values].sort((a, b) => a - b);
-  const q = (p: number) => s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))];
+  const q = (p: number) =>
+    s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))];
   return [q(0.25), q(0.5), q(0.75)];
 }
 
 const allZips = Object.values(zipData.zips);
 
 /** Statewide breaks, so a color means the same thing in every district. */
-export const ZIP_BREAKS: Partial<Record<MetricKey, [number, number, number]>> = Object.fromEntries(
-  (["unemployment", "rent", "poverty", "income", "response311"] as const)
-    .map((k) => [k, allZips.map((z) => z[k]).filter((v): v is number => typeof v === "number")] as const)
-    .filter(([, vals]) => vals.length >= 8)
-    .map(([k, vals]) => [k, quartiles(vals)]),
-);
+export const ZIP_BREAKS: Partial<Record<MetricKey, [number, number, number]>> =
+  Object.fromEntries(
+    (
+      [
+        "unemployment",
+        "rent",
+        "poverty",
+        "income",
+        "response311",
+        "insurance",
+      ] as const
+    )
+      .map(
+        (k) =>
+          [
+            k,
+            allZips
+              .map((z) => z[k])
+              .filter((v): v is number => typeof v === "number"),
+          ] as const,
+      )
+      .filter(([, vals]) => vals.length >= 8)
+      .map(([k, vals]) => [k, quartiles(vals)]),
+  );
 
 export interface DistrictZip {
   zip: string;

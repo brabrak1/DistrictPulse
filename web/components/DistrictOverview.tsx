@@ -8,8 +8,11 @@ import { StatBox, type StatBoxProps } from "./StatBox";
 import { TrendChart, type TrendChartProps } from "./TrendChart";
 import styles from "./DistrictOverview.module.css";
 
+/** Boxes with ZIP code figures and a trend chart, plus city-level ones without. */
+export type BoxKey = MetricKey | "housing";
+
 export interface OverviewBox extends StatBoxProps {
-  metric: MetricKey;
+  metric: BoxKey;
   /** The district's own figure, to compare a ZIP code with. */
   districtValue?: number;
   /** Source line when the box shows a ZIP code's figure. */
@@ -38,9 +41,9 @@ export function DistrictOverview({
   // closes (Chrome anchors scrolling itself; Safari doesn't).
   const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
   // If the remembered metric has no box here (e.g. 311 outside cities), use the first one.
-  const active = boxes.some((b) => b.metric === metric)
+  const active: MetricKey | undefined = boxes.some((b) => b.metric === metric)
     ? metric
-    : boxes[0]?.metric;
+    : (Object.keys(charts) as MetricKey[])[0];
   const chart = open && active ? charts[active] : undefined;
 
   useLayoutEffect(() => {
@@ -101,25 +104,38 @@ export function DistrictOverview({
       </div>
       <div className={styles.grid}>
         {boxes.map(({ metric: m, districtValue, zipSource, ...box }) => {
+          const selectable = m !== "housing" && charts[m] != null;
           const shown =
-            area && data
-              ? zipBox(
-                  m,
-                  box.label,
-                  area.figures,
-                  area.zip,
-                  data.districtLabel,
-                  districtValue,
-                  zipSource ?? "",
-                )
-              : box;
+            m === "housing"
+              ? area && data
+                ? {
+                    ...box,
+                    comparison: `Reported by city, so this is the figure for all of ${data.districtLabel}. ${box.comparison}`,
+                  }
+                : box
+              : area && data
+                ? zipBox(
+                    m,
+                    box.label,
+                    area.figures,
+                    area.zip,
+                    data.districtLabel,
+                    districtValue,
+                    zipSource ?? "",
+                  )
+                : box;
           return (
             <Fragment key={m}>
               <StatBox
                 {...shown}
-                selected={open && m === active}
-                controls={panelId}
-                onSelect={(e) => select(m, e.currentTarget)}
+                {...(selectable
+                  ? {
+                      selected: open && m === active,
+                      controls: panelId,
+                      onSelect: (e: React.MouseEvent<HTMLButtonElement>) =>
+                        select(m, e.currentTarget),
+                    }
+                  : {})}
               />
               {m === active && chart ? (
                 <div

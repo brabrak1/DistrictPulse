@@ -140,6 +140,34 @@ Verified 2026-12-16. Pipeline: `pipeline/districtpulse/requests311.py`. Category
   - Unemployment estimated from EDD as for districts.
   - 311 by point-in-polygon.
 
+## Home insurance non-renewals: CDI (Phase 5)
+
+Verified 2026-12-16.
+
+| Item | URL | Notes |
+| --- | --- | --- |
+| Residential policies by ZIP, 2020–2023 | https://www.insurance.ca.gov/01-consumers/200-wrr/upload/Residential-Insurance-Voluntary-Market-New-Renew-NonRenew-by-ZIP-2020-2023.xlsx | 297 KB Excel file, one sheet (`New Renew Nonrenew`). Columns `County`, `ZIP Code`, `Year`, `New`, `Renewed`, `Non-Renewed`. Released Jan 13, 2025; 2023 is the latest year published. Landing page: https://www.insurance.ca.gov/01-consumers/200-wrr/DataAnalysisOnWildfiresAndInsurance.cfm |
+| Older file, 2015–2021 | https://www.insurance.ca.gov/01-consumers/200-wrr/upload/Residential-Property-Voluntary-Market-New-Renew-NonRenew-by-ZIP-2015-2021.xlsx | Not used: CDI changed what it counts in 2020, so its 2020–2021 figures don't match the newer file. It is the only one that splits insurer- from homeowner-initiated non-renewals. |
+
+- **What's counted:** voluntary (admitted) market only, insurers writing $5M+ in premium (about 98% of the market). Homeowners forms HO-2/3/5/8, dwelling fire, landlord policies on 1–4 units, mobile homes. **Not** renters (HO-4), condos (HO-6), FAIR Plan or surplus lines. No small-count suppression.
+- **Caveats shown on the site:** the count is every non-renewal, and CDI says 75–80% are started by the homeowner (a sale, a switch), so it moves with home sales. A move to the FAIR Plan shows up as fewer policies, not as non-renewals. One-year non-renewal moratoriums after declared wildfires (Ins. Code §675.1) can lower a ZIP's count for a year.
+- **Not available:** no 2024 or 2025 ZIP data has been published (checked the CDI page, 2025–2026 press releases and data.ca.gov). The monthly job picks up a new file only when this URL is updated in `pipeline/districtpulse/insurance.py`.
+- **Terms:** CDI's site policy treats content as public domain ("may be distributed or copied as permitted by law"); no CDI logos. Credit: "California Department of Insurance".
+- **Method:** see `pipeline/districtpulse/insurance.py`. Rate = non-renewed / (renewed + non-renewed). ZIP counts go to districts by the share of each ZIP's 2020 residents in the district (the ZIP crosswalk). ZIPs that drop out of a year are treated as zero; PO-box and retired ZIPs have no residents and drop out (under 0.1% of non-renewals).
+
+## Housing permits vs. state target: HCD (Phase 5)
+
+Verified 2026-12-16.
+
+| Item | URL | Notes |
+| --- | --- | --- |
+| 6th Cycle RHNA Progress Report | https://publish.data.ca.gov/dataset/ff082e96-72f7-4443-9747-8b8dadc15671/resource/1e80a9cf-724c-432d-8374-e9708a6a92dc/download/rhna_progress_6.csv | 48 KB, 539 rows (482 cities, 57 unincorporated county areas). Columns `Jurisdiction`, `Planning Period` ("10/15/2021 - 10/15/2029"), then `{VLI,LI,MOD,ABOVE MOD} UNITS`, `RHNA {…}`, `{…} %`. Dataset page: https://data.ca.gov/dataset/rhna-progress-report. Updated 2026-12-11, counting Annual Progress Reports through calendar 2025. |
+| APR Table A2 (building activity) | https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year | Not used yet (296 MB). It has permits by year and project; a permit counts only in the year it was issued (`YEAR(BP_ISSUE_DT1) == YEAR`). Would allow a by-year chart and a check for cities that haven't filed. |
+
+- **Terms:** "Other (Public Domain)" for the progress report; the APR package is CC0. Credit: "California Department of Housing and Community Development".
+- **Method:** see `pipeline/districtpulse/housing.py`. Pace = permitted / (RHNA × share of the planning period elapsed at Dec. 31 of the latest report year). Each Census block is in one jurisdiction (its incorporated city, else its county's unincorporated area); jurisdictions are split among districts by 2020 population. Planning periods that ended before the latest report year (17 rural jurisdictions, now in their 7th cycle) are left out.
+- **Caveats:** permits, not homes finished; gross units (demolitions aren't netted); ADUs count fully (about a third of Los Angeles's permits). HCD counts whole calendar years, and for SCAG (planning period from Oct. 2021) 2021 permits aren't counted, so Los Angeles-area pace is slightly understated. A city that hasn't filed its latest report counts as fewer permits (in the coverage area, Azusa, Compton, Pomona and West Covina had no 2025 report as of December 2026). Income levels of non-deed-restricted homes are each city's own judgment.
+
 ## Basemap
 
 | Service | URL | Terms |

@@ -1,0 +1,26 @@
+.list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.item {
+  padding: 16px 0;
+  border-top: var(--border);
+}
+
+.item:last-child {
+  border-bottom: var(--border);
+}
+
+.text {
+  margin: 0;
+}
+
+.source {
+  margin: 8px 0 0;
+}
+
+.note {
+  margin: 16px 0 0;
+}

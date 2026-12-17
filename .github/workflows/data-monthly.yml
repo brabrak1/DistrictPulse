@@ -1,4 +1,5 @@
-# Monthly refresh: EDD unemployment, Zillow rents, and the ZIP code figures
+# Monthly refresh: EDD unemployment, Zillow rents, the ZIP code figures,
+# insurance non-renewals, housing permits and the written insights
 # built from them. Commits any changed files in web/public/data.
 #
 # Census ACS is yearly: when a new 5-year release comes out (usually
@@ -62,6 +63,9 @@ jobs:
       - run: uv run python -m districtpulse.unemployment
       - run: uv run python -m districtpulse.rents
       - run: uv run python -m districtpulse.zips
+      - run: uv run python -m districtpulse.insurance
+      - run: uv run python -m districtpulse.housing
+      - run: uv run python -m districtpulse.insights
       - run: uv run pytest -q
 
       - name: Commit if changed

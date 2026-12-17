@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DistrictOverview } from "@/components/DistrictOverview";
 import { PublishDistrictView } from "@/components/DistrictView";
+import { Insights } from "@/components/Insights";
 import { StatBoxSkeleton } from "@/components/StatBox";
 import { acs, acsFor } from "@/lib/acs";
 import {
@@ -14,14 +15,11 @@ import {
   type District,
 } from "@/lib/districts";
 import { formatDate, formatPercent, joinNames } from "@/lib/format";
+import { insights, insightsFor } from "@/lib/insights";
 import { buildOverview } from "@/lib/overview";
 import styles from "./page.module.css";
 
-const COMING = [
-  "311 response time",
-  "insurance non-renewals",
-  "housing permits",
-];
+const COMING = ["311 response time"];
 
 export function generateStaticParams() {
   return districts.map((d) => ({ id: d.id }));
@@ -33,14 +31,16 @@ function getDistrict(id: string): District {
   return d;
 }
 
-export async function generateMetadata({ params }: PageProps<"/district/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/district/[id]">): Promise<Metadata> {
   const { id } = await params;
   const d = districtById[id];
   if (!d) return { title: "District not found" };
   const where = joinNames(d.counties.map((c) => `${c.name} County`));
   return {
     title: `${d.name} (${d.label})`,
-    description: `How California's ${d.name} is doing: unemployment, rent, poverty, income and more. Covers ${where}.`,
+    description: `How California's ${d.name} is doing: unemployment, rent, home insurance, poverty, income and more. Covers ${where}.`,
   };
 }
 
@@ -75,7 +75,11 @@ function DistrictSkeleton() {
   );
 }
 
-async function DistrictContent({ params }: { params: Promise<{ id: string }> }) {
+async function DistrictContent({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const d = getDistrict(id);
   const stats = acsFor(d.id);
@@ -87,7 +91,10 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
     .filter(Boolean);
 
   const { boxes, charts, view } = buildOverview(d);
-  const coming = COMING.filter((c) => !(c.startsWith("311") && boxes.some((b) => b.metric === "response311")));
+  const coming = COMING.filter(
+    (c) =>
+      !(c.startsWith("311") && boxes.some((b) => b.metric === "response311")),
+  );
   const population = stats?.population.value;
   return (
     <>
@@ -96,18 +103,21 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         <h1 id="district-title" className={`page-title ${styles.title}`}>
           {d.name}
         </h1>
-        {d.inScope ? null : <p className={styles.noDataBadge}>Statewide data only</p>}
+        {d.inScope ? null : (
+          <p className={styles.noDataBadge}>Statewide data only</p>
+        )}
         {population != null ? (
           <p className={`small secondary ${styles.population}`}>
-            Population {Math.round(population).toLocaleString("en-US")} (Census ACS{" "}
-            {acs.release.current.label})
+            Population {Math.round(population).toLocaleString("en-US")} (Census
+            ACS {acs.release.current.label})
           </p>
         ) : null}
 
         <h2 className={`label ${styles.subhead}`}>Counties in this district</h2>
         <table className={styles.table}>
           <caption className="visually-hidden">
-            Counties in {d.name} and the share of the district&apos;s land area in each
+            Counties in {d.name} and the share of the district&apos;s land area
+            in each
           </caption>
           <thead>
             <tr>
@@ -134,8 +144,9 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
 
         {d.inScope && outside.length > 0 ? (
           <p className={`small secondary ${styles.note}`}>
-            This district also covers part of {joinNames(outside.map((c) => `${c.name} County`))}.
-            District Pulse shows the whole district, but some local data covers only{" "}
+            This district also covers part of{" "}
+            {joinNames(outside.map((c) => `${c.name} County`))}. District Pulse
+            shows the whole district, but some local data covers only{" "}
             {joinNames(inScope.map((c) => `${c.name} County`))}.
           </p>
         ) : null}
@@ -156,29 +167,42 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         ) : (
           <p className={styles.noDataText}>No data yet.</p>
         )}
-        {d.inScope ? (
+        {coming.length === 0 ? null : d.inScope ? (
           <p className={`small secondary ${styles.note}`}>
-            Coming next: {joinNames(coming)}.
+            311 figures cover Los Angeles, San Francisco, San Jose, Oakland and
+            Sacramento; no part of this district is in those cities.
           </p>
         ) : (
           <p className={`small secondary ${styles.note}`}>
-            No data yet for {joinNames(coming)}. District Pulse adds local data first for Los
-            Angeles County, the nine Bay Area counties and Sacramento County, and for this district
-            when coverage expands statewide.
+            No data yet for {joinNames(coming)}. District Pulse adds local data
+            first for Los Angeles County, the nine Bay Area counties and
+            Sacramento County, and for this district when coverage expands
+            statewide.
           </p>
         )}
         <p className={`small secondary ${styles.source}`}>
-          Unemployment is estimated from EDD city and county figures; rent from Zillow ZIP code
-          rents. Census figures: American Community Survey {acs.release.current.label} 5-year
-          estimates (Census files dated {formatDate(acs.release.current.published)}); their changes
-          compare with {acs.release.previous.label} and count only when larger than the margin of
-          error.{" "}
+          Unemployment is estimated from EDD city and county figures; rent from
+          Zillow ZIP code rents; insurance from Department of Insurance ZIP code
+          counts; housing permits from city and county reports to the state.
+          Census figures: American Community Survey {acs.release.current.label}{" "}
+          5-year estimates (Census files dated{" "}
+          {formatDate(acs.release.current.published)}); their changes compare
+          with {acs.release.previous.label} and count only when larger than the
+          margin of error.{" "}
           {stats?.method === "crosswalk"
             ? "The Census Bureau doesn't publish figures for the 2026 U.S. House map yet, so these are estimated from block groups. "
             : null}
-          <Link href="/methodology#district-estimates">How these are calculated</Link>
+          <Link href="/methodology#district-estimates">
+            How these are calculated
+          </Link>
         </p>
       </section>
+
+      <Insights
+        items={insightsFor(d.id)}
+        districtLabel={d.label}
+        generated={insights.generated}
+      />
 
       {related.length > 0 ? (
         <section className="card" aria-labelledby="related-heading">
@@ -186,7 +210,8 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
             Overlapping districts
           </h2>
           <p className={`small secondary ${styles.note}`}>
-            The district in each other chamber that shares the most land with {d.label}.
+            The district in each other chamber that shares the most land with{" "}
+            {d.label}.
           </p>
           <ul className={styles.related}>
             {related.map((r) => (

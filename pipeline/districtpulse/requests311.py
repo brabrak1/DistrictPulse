@@ -498,6 +498,7 @@ def build(update: bool = True) -> dict:
             # Citywide figures use mapped requests only, like districts.
             **summarize_parts(placed, categories),
             "series": monthly_series(placed, as_of),
+            "responseByCategory": response_by_category(placed),
         }
         print(f"{city.name}: {len(df):,} requests since {df['created'].min():%Y-%m-%d}, "
               f"{len(placed) / max(len(df), 1):.0%} placed, data through {as_of:%Y-%m-%d}")
@@ -523,6 +524,9 @@ def build(update: bool = True) -> dict:
             "cities": shares,
             "primaryCity": primary,
             "series": monthly_series(prim, prim["as_of"].iloc[0]) if len(prim) else [],
+            # Per category, for the part of the district in its main city
+            # (compared with that city's own figures).
+            "responseByCategory": response_by_category(prim),
         }
 
     zips: dict[str, dict] = {}
@@ -559,6 +563,17 @@ def city_shares() -> dict[str, list]:
             shares = (city_pop[district] / pop[district]).sort_values(ascending=False)
             out[district] = [[c, round(float(v), 3)] for c, v in shares.items() if v > 0.001]
     return out
+
+
+def response_by_category(g: pd.DataFrame) -> list:
+    """[[category, median days to close, closed requests], ...] over the last
+    90 days, for categories with enough closed requests."""
+    if g.empty:
+        return []
+    w = windows(g, g["as_of"].iloc[0])["closed90"]
+    stats = w.groupby("category")["days"].agg(["median", "size"])
+    stats = stats[stats["size"] >= MIN_CLOSED].sort_values("size", ascending=False)
+    return [[c, round(float(r["median"]), 1), int(r["size"])] for c, r in stats.iterrows()]
 
 
 def summarize_parts(g: pd.DataFrame, categories: list[str]) -> dict:

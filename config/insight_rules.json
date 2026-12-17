@@ -1,0 +1,93 @@
+{
+  "about": "Rules for the written analysis on each district page ('What's happening in this district'). The pipeline (pipeline/districtpulse/insights.py) checks every rule against each district's numbers whenever the data updates. Each rule whose conditions all hold adds its message, with the district's numbers filled in. A page shows at most max_messages: rules marked always are kept, and the rest go largest score first. Conditions are [fact, operator, value]; operators are >=, >, <=, <, ==, !=. A condition on a fact the district doesn't have is false. Messages use Python format syntax: {unemployment.rate_pct:.1f}. Rules with for_each run once per item of a list (each item is item.*), up to max times. Score = the score fact times weight; weights are set so each rule's threshold scores about 20 (housing about 15, since most districts are behind). Keep wording neutral and factual.",
+  "max_messages": 5,
+  "rules": [
+    {
+      "id": "unemployment_high_rising",
+      "name": "Unemployment high and rising",
+      "when": [
+        ["unemployment.gap_pts", ">=", 1.0],
+        ["unemployment.change_pts", ">", 0.2]
+      ],
+      "message": "Unemployment is {unemployment.rate_pct:.1f}%, {unemployment.gap_pts:.1f} points above the state, and rising.",
+      "source": "California EDD, {unemployment.month_label}",
+      "score": "unemployment.gap_pts",
+      "weight": 20
+    },
+    {
+      "id": "job_growth",
+      "name": "Job growth",
+      "when": [["unemployment.drop_pts", ">=", 0.5]],
+      "message": "Unemployment fell {unemployment.drop_pts:.1f} points in the year to {unemployment.change_to_label}.",
+      "source": "California EDD, {unemployment.change_label}",
+      "score": "unemployment.drop_pts",
+      "weight": 40
+    },
+    {
+      "id": "rent_spike",
+      "name": "Rent spike",
+      "when": [["rent.change_pct", ">=", 5]],
+      "message": "Rents rose {rent.change_pct:.1f}% in the past year, faster than {rent.faster_than_pct:.0f}% of {chamber_plural}.",
+      "source": "Zillow Observed Rent Index, {rent.month_label}",
+      "score": "rent.change_pct",
+      "weight": 4
+    },
+    {
+      "id": "slow_city_response",
+      "name": "Slow city response",
+      "for_each": "requests311.by_category",
+      "max": 2,
+      "when": [
+        ["item.ratio", ">=", 1.5],
+        ["item.days", ">=", 2],
+        ["item.category", "!=", "Other"]
+      ],
+      "message": "{item.category} requests take a median {item.days:.1f} days to close here vs. {item.city_days:.1f} across {item.city}.",
+      "source": "311 requests closed in the 90 days to {requests311.as_of_label}",
+      "score": "item.ratio",
+      "weight": 13.3
+    },
+    {
+      "id": "311_spike",
+      "name": "311 spike",
+      "for_each": "requests311.categories",
+      "max": 2,
+      "when": [
+        ["item.count", ">=", 25],
+        ["item.prev", ">=", 1],
+        ["item.change_pct", ">=", 50],
+        ["item.category", "!=", "Other"]
+      ],
+      "message": "{item.category} requests jumped {item.change_pct:.0f}% in the last 14 days, to {item.count:,}, compared with the 14 days before.",
+      "source": "311 requests to {requests311.as_of_label}",
+      "score": "item.change_pct",
+      "weight": 0.4
+    },
+    {
+      "id": "insurance_pullback",
+      "name": "Insurance pullback",
+      "when": [["insurance.change_pct", ">=", 20]],
+      "message": "The share of home insurance policies not renewed rose from {insurance.base_rate_pct:.1f}% in {insurance.base_year} to {insurance.rate_pct:.1f}% in {insurance.year}, up {insurance.change_pct:.0f}%.",
+      "source": "California Department of Insurance, {insurance.base_year} to {insurance.year}; includes homeowners who switched or sold",
+      "score": "insurance.change_pct",
+      "weight": 1
+    },
+    {
+      "id": "housing_behind_target",
+      "name": "Housing behind target",
+      "when": [["housing.pace_pct", "<", 50]],
+      "message": "Local governments here have permitted {housing.pace_pct:.0f}% of the homes needed by now to stay on pace for their state housing goals (California: {housing.state_pace_pct:.0f}%).",
+      "source": "California HCD Annual Progress Reports, through {housing.year}",
+      "score": "housing.shortfall",
+      "weight": 0.3
+    },
+    {
+      "id": "what_people_call_about",
+      "name": "What people are calling about",
+      "always": true,
+      "when": [["requests311.top_count", ">=", 3]],
+      "message": "In the last 14 days, the most common 311 requests were {requests311.cat1} ({requests311.pct1:.0f}%), {requests311.cat2} ({requests311.pct2:.0f}%) and {requests311.cat3} ({requests311.pct3:.0f}%).",
+      "source": "311 requests to {requests311.as_of_label}"
+    }
+  ]
+}

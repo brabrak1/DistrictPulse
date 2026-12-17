@@ -6,6 +6,8 @@ import { acs, acsFor } from "./acs";
 import type { District } from "./districts";
 import { joinNames } from "./format";
 import type { MetricKey } from "./metric-info";
+import { housing, housingBox } from "./housing";
+import { insurance, insuranceBox, INSURANCE_CAVEAT } from "./insurance";
 import { ZIP_BREAKS, zipsForDistrict } from "./metrics";
 import { incomeBox, povertyBox, rentBox, unemploymentBox } from "./stats";
 import {
@@ -128,6 +130,34 @@ export function buildOverview(d: District): Overview {
     };
   }
 
+  const ins = insurance.districts[d.id];
+  const insBox = ins ? insuranceBox(ins, insurance, d.chamber) : null;
+  if (ins && insBox) {
+    boxes.push({
+      metric: "insurance",
+      ...insBox,
+      districtValue: ins.rate ?? undefined,
+      zipSource: `California Department of Insurance, ${insurance.latest}, for the whole ZIP code. ${INSURANCE_CAVEAT}`,
+    });
+    charts.insurance = {
+      title: "Home insurance non-renewals",
+      districtLabel: d.label,
+      format: "percent",
+      rows: ins.series.map(([year, v], i) => ({
+        month: year,
+        district: v,
+        state: insurance.state.series[i]?.[1] ?? null,
+      })),
+      caption:
+        `Share of home policies up for renewal that weren\u2019t renewed, by year. California Department of Insurance, ${insurance.base}\u2013${insurance.latest}; ` +
+        `${insurance.latest} is the latest year published. ${INSURANCE_CAVEAT}`,
+    };
+  }
+
+  const home = housing.districts[d.id];
+  const hb = home ? housingBox(home, housing) : null;
+  if (hb) boxes.push({ metric: "housing", ...hb });
+
   const pb = stats ? povertyBox(stats, acs.state, acs.release) : null;
   if (pb) {
     boxes.push({
@@ -170,7 +200,9 @@ export function buildOverview(d: District): Overview {
     districtLabel: d.label,
     zips: zipsForDistrict(d.id),
     breaks: ZIP_BREAKS,
-    metrics: boxes.map((b) => b.metric),
+    metrics: boxes
+      .map((b) => b.metric)
+      .filter((m): m is MetricKey => m !== "housing"),
     districtValues: Object.fromEntries(
       boxes
         .filter((b) => b.districtValue != null)
