@@ -77,6 +77,7 @@ jobs:
           else
             git -c user.name="district-pulse-bot" -c user.email="actions@users.noreply.github.com" \
               commit -m "Monthly data update"
-            git pull --rebase
+            # Data files are machine-written: on a clash, this run's fresh copy wins.
+            git pull --rebase -X theirs
             git push
           fi
