@@ -25,11 +25,27 @@
   background: var(--color-highlight);
 }
 
-.selectable[aria-pressed="true"] {
+.selectable[aria-expanded="true"] {
   border-color: var(--color-accent);
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
   background: var(--color-highlight);
+}
+
+.labelRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.selectable[aria-expanded="true"] .chevron {
+  color: var(--color-accent);
 }
 
 .value {

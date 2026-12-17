@@ -27,16 +27,33 @@ export interface TrendChartProps {
   compareLabel?: string;
   /** Rows keyed by year ("2024") instead of month: label each period. */
   periodLabels?: Record<string, string>;
+  /** When given, a Close button that hides the chart. */
+  onClose?: () => void;
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 const fmt = formatValue;
 
 function axisFmt(v: number, format: Format): string {
   if (format === "percent") return `${Math.round(v * 1000) / 10}%`;
   if (format === "days") return `${Math.round(v * 10) / 10}`;
-  return v >= 10_000 ? `$${Math.round(v / 1000)}K` : `$${v.toLocaleString("en-US")}`;
+  return v >= 10_000
+    ? `$${Math.round(v / 1000)}K`
+    : `$${v.toLocaleString("en-US")}`;
 }
 
 function periodName(m: string, labels?: Record<string, string>): string {
@@ -68,14 +85,22 @@ function ChartTooltip({
   const row = payload[0].payload as ChartRow;
   return (
     <div className={styles.tooltip}>
-      <p className={styles.tooltipMonth}>{periodName(String(label), periodLabels)}</p>
+      <p className={styles.tooltipMonth}>
+        {periodName(String(label), periodLabels)}
+      </p>
       <p className={styles.tooltipRow}>
         <span className={styles.keyDistrict} aria-hidden="true" />
-        {districtLabel}: <strong>{row.district != null ? fmt(row.district, format) : "No data"}</strong>
+        {districtLabel}:{" "}
+        <strong>
+          {row.district != null ? fmt(row.district, format) : "No data"}
+        </strong>
       </p>
       <p className={styles.tooltipRow}>
         <span className={styles.keyState} aria-hidden="true" />
-        {compareLabel}: <strong>{row.state != null ? fmt(row.state, format) : "No data"}</strong>
+        {compareLabel}:{" "}
+        <strong>
+          {row.state != null ? fmt(row.state, format) : "No data"}
+        </strong>
       </p>
     </div>
   );
@@ -89,12 +114,15 @@ export function TrendChart({
   format,
   compareLabel = "California",
   periodLabels,
+  onClose,
 }: TrendChartProps) {
   const [showTable, setShowTable] = useState(false);
   const tableId = useId();
   const headingId = useId();
   const yearly = rows.length > 0 && !rows[0].month.includes("-");
-  const years = yearly ? rows.map((r) => r.month) : rows.filter((r) => r.month.endsWith("-01")).map((r) => r.month);
+  const years = yearly
+    ? rows.map((r) => r.month)
+    : rows.filter((r) => r.month.endsWith("-01")).map((r) => r.month);
   const hasCompare = rows.some((r) => r.state != null);
   const last = [...rows].reverse().find((r) => r.district != null);
 
@@ -104,22 +132,35 @@ export function TrendChart({
         <h3 id={headingId} className={styles.title}>
           {title}
         </h3>
-        <button
-          type="button"
-          className="button button-secondary"
-          aria-expanded={showTable}
-          aria-controls={tableId}
-          onClick={() => setShowTable((s) => !s)}
-        >
-          {showTable ? "Show chart" : "Show table"}
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className="button button-secondary"
+            aria-expanded={showTable}
+            aria-controls={tableId}
+            onClick={() => setShowTable((s) => !s)}
+          >
+            {showTable ? "Show chart" : "Show table"}
+          </button>
+          {onClose ? (
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={onClose}
+            >
+              Close<span className="visually-hidden"> {title} chart</span>
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <ul className={styles.legend}>
         <li>
           <span className={styles.keyDistrict} aria-hidden="true" />
           {districtLabel}
-          {last?.district != null ? ` (${fmt(last.district, format)} in ${periodName(last.month, periodLabels)})` : null}
+          {last?.district != null
+            ? ` (${fmt(last.district, format)} in ${periodName(last.month, periodLabels)})`
+            : null}
         </li>
         {hasCompare ? (
           <li>
@@ -131,7 +172,13 @@ export function TrendChart({
       </ul>
 
       {showTable ? (
-        <div className={styles.tableWrap} id={tableId} tabIndex={0} role="region" aria-label={`${title}, table`}>
+        <div
+          className={styles.tableWrap}
+          id={tableId}
+          tabIndex={0}
+          role="region"
+          aria-label={`${title}, table`}
+        >
           <table className={styles.table}>
             <thead>
               <tr>
@@ -144,8 +191,14 @@ export function TrendChart({
               {[...rows].reverse().map((r) => (
                 <tr key={r.month}>
                   <th scope="row">{periodName(r.month, periodLabels)}</th>
-                  <td>{r.district != null ? fmt(r.district, format) : "No data"}</td>
-                  {hasCompare ? <td>{r.state != null ? fmt(r.state, format) : "No data"}</td> : null}
+                  <td>
+                    {r.district != null ? fmt(r.district, format) : "No data"}
+                  </td>
+                  {hasCompare ? (
+                    <td>
+                      {r.state != null ? fmt(r.state, format) : "No data"}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -154,12 +207,17 @@ export function TrendChart({
       ) : (
         <div className={styles.chart} id={tableId} aria-hidden="true">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
+            <LineChart
+              data={rows}
+              margin={{ top: 8, right: 16, bottom: 0, left: 0 }}
+            >
               <CartesianGrid stroke={GRID} strokeWidth={1} vertical={false} />
               <XAxis
                 dataKey="month"
                 ticks={years}
-                tickFormatter={(m: string) => (periodLabels?.[m] ? periodLabels[m] : m.slice(0, 4))}
+                tickFormatter={(m: string) =>
+                  periodLabels?.[m] ? periodLabels[m] : m.slice(0, 4)
+                }
                 tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
                 tickLine={false}
                 axisLine={{ stroke: GRID }}
@@ -183,7 +241,10 @@ export function TrendChart({
                     periodLabels={periodLabels}
                   />
                 )}
-                cursor={{ stroke: "var(--color-text-secondary)", strokeWidth: 1 }}
+                cursor={{
+                  stroke: "var(--color-text-secondary)",
+                  strokeWidth: 1,
+                }}
                 isAnimationActive={false}
               />
               <Line
@@ -192,8 +253,21 @@ export function TrendChart({
                 stroke={STATE}
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
-                dot={yearly ? { r: 4, fill: STATE, stroke: "var(--color-card)", strokeWidth: 2 } : false}
-                activeDot={{ r: 4, stroke: "var(--color-card)", strokeWidth: 2 }}
+                dot={
+                  yearly
+                    ? {
+                        r: 4,
+                        fill: STATE,
+                        stroke: "var(--color-card)",
+                        strokeWidth: 2,
+                      }
+                    : false
+                }
+                activeDot={{
+                  r: 4,
+                  stroke: "var(--color-card)",
+                  strokeWidth: 2,
+                }}
                 isAnimationActive={false}
               />
               <Line
@@ -203,8 +277,21 @@ export function TrendChart({
                 strokeWidth={2}
                 strokeLinejoin="round"
                 strokeLinecap="round"
-                dot={yearly ? { r: 4, fill: DISTRICT, stroke: "var(--color-card)", strokeWidth: 2 } : false}
-                activeDot={{ r: 4, stroke: "var(--color-card)", strokeWidth: 2 }}
+                dot={
+                  yearly
+                    ? {
+                        r: 4,
+                        fill: DISTRICT,
+                        stroke: "var(--color-card)",
+                        strokeWidth: 2,
+                      }
+                    : false
+                }
+                activeDot={{
+                  r: 4,
+                  stroke: "var(--color-card)",
+                  strokeWidth: 2,
+                }}
                 isAnimationActive={false}
               />
             </LineChart>
