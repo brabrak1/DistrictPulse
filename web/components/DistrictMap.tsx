@@ -320,7 +320,10 @@ export function DistrictMap() {
             )
               return;
             const id = e.features?.[0]?.properties?.id;
-            if (typeof id === "string") router.push(`/district/${id}`);
+            // Keep the reader where they are: the map stays in view beside
+            // the page, so switching districts shouldn't jump back to the top.
+            if (typeof id === "string")
+              router.push(`/district/${id}`, { scroll: false });
           });
         }
 
