@@ -2,6 +2,8 @@
 
 An interactive map of California legislative districts. Search for a State Senate, Assembly or U.S. House district and see how it is doing.
 
+Live at **https://districtpulse.vercel.app**. Vercel deploys every push to `main` (including the daily and monthly data updates); `vercel.json` points it at the Next.js app in `web/`.
+
 v1 covers Los Angeles County, the nine Bay Area counties and Sacramento County. Every district that touches those counties is shown in full.
 
 ## Repository layout
