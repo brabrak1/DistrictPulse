@@ -248,14 +248,14 @@ def build() -> None:
     print(f"Wrote {len(index)} districts to {WEB_DATA / 'districts.json'}")
 
 
-def build_pmtiles(layer_files: dict[str, str], out_path) -> None:
+def build_pmtiles(layer_files: dict[str, str], out_path, minimum_zoom: int = 2) -> None:
     if shutil.which("tippecanoe") is None:
         raise SystemExit("tippecanoe is required: brew install tippecanoe")
     cmd = [
         "tippecanoe",
         "-o", str(out_path),
         "--force",
-        "--minimum-zoom=2",
+        f"--minimum-zoom={minimum_zoom}",
         "--maximum-zoom=12",
         "--no-feature-limit",
         "--no-tile-size-limit",

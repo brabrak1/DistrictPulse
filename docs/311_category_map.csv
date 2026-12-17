@@ -1,0 +1,1089 @@
+city,raw,category,requests
+Los Angeles,Illegal Dumping Item Pickup,Illegal dumping,713953
+Los Angeles,Item Pickups,Bulky item pickup,699172
+Los Angeles,Graffiti Removal,Graffiti removal,310442
+Los Angeles,Homeless Encampment,Encampment,148152
+Los Angeles,Street Pavement Issues,Street and sidewalk repair,67179
+Los Angeles,Streetlight Repair Services,Streetlight out,61462
+Los Angeles,Dead Animal Removal,Trash and recycling,50685
+Los Angeles,Dockless Mobility Enforcement,Other,33902
+Los Angeles,Landscape Maintenance,Other,31710
+Los Angeles,Obstructions,Other,27598
+Los Angeles,Tree Emergency,Trees,20736
+Los Angeles,Traffic Safety,Traffic signs and signals,16723
+Los Angeles,Parking Issues,Parking,15907
+Los Angeles,Report a Sidewalk Problem,Street and sidewalk repair,14445
+Los Angeles,Street Sweeping,Trash and recycling,13742
+Los Angeles,Private Property Violation,Other,13620
+Los Angeles,Tree Obstruction,Trees,12906
+Los Angeles,Street Tree Inspection,Trees,12359
+Los Angeles,General Street Inspection,Street and sidewalk repair,10464
+Los Angeles,"Illegal Auto Repair or Construction, and Leaf Blower Violations",Other,9876
+Los Angeles,"Illegal Sign Removal, News Rack Issues",Graffiti removal,9164
+Los Angeles,Curb Issues,Street and sidewalk repair,9035
+Los Angeles,Traffic Sign Issues,Traffic signs and signals,8662
+Los Angeles,Other,Other,7822
+Los Angeles,Public Street Receptacles,Trash and recycling,7080
+Los Angeles,Flooding,Storm drains and sewers,6884
+Los Angeles,Barricade Removal,Other,6479
+Los Angeles,Sidewalk Repair Access Request Program,Street and sidewalk repair,6148
+Los Angeles,Watershed Protection Division (WPD) Enforcement,Storm drains and sewers,6068
+Los Angeles,Traffic Signal Issues,Traffic signs and signals,5544
+Los Angeles,Animal Complaint/Violation,Other,4406
+Los Angeles,Animal Loose,Other,4285
+Los Angeles,Bus Stop Furniture,Other,4095
+Los Angeles,"Park Cleanliness, Trash and Ground Maintenance",Trash and recycling,2524
+Los Angeles,Street Tree Violations,Trees,2315
+Los Angeles,Park Amenity and Facilities Repair,Other,1905
+Los Angeles,Animal Confined,Other,1828
+Los Angeles,Report Water Wasting,Other,1787
+Los Angeles,Illegal Activities (Non-Emergency),Other,1600
+Los Angeles,Bees or Beehive,Other,1271
+Los Angeles,LADOT Council & Interagency Support,Other,1182
+Los Angeles,Land/Mud Slide,Storm drains and sewers,974
+Los Angeles,Nuisance Barking Dogs,Other,974
+Los Angeles,Illegal Discharge of Water,Storm drains and sewers,883
+Los Angeles,Median Island Maintenance,Street and sidewalk repair,800
+Los Angeles,Streetlight Non-Repair Services,Other,749
+Los Angeles,Parking Meter Maintenance,Parking,582
+Los Angeles,Guard/Warning Rail Maintenance,Street and sidewalk repair,547
+Los Angeles,Streetlight ADA Repair Services,Streetlight out,495
+Los Angeles,Bus Stop Parking Sign & Markings,Traffic signs and signals,436
+Los Angeles,Sewer or Sidewalk Rebates,Street and sidewalk repair,434
+Los Angeles,Bicycle Facilities Issues,Other,176
+Los Angeles,Accessible Bus Stop Issues,Other,163
+Los Angeles,Trees or Pests in the Park,Other,161
+Los Angeles,Taxi Complaints,(excluded),145
+Los Angeles,Public Right-of-Way Cleanup,Other,19
+Los Angeles,Bus Pad/Landing,Other,18
+Los Angeles,Illegal Dumping Food Waste,Illegal dumping,16
+Los Angeles,Searchlight & Generator Permits,(excluded),16
+Oakland,Parking - Abandoned Vehicle,Abandoned vehicle,27777
+Oakland,"Illegal Dumping - debris, appliances, etc.",Illegal dumping,26206
+Oakland,Parking - Enforcement,Parking,7296
+Oakland,Illegal Dumping – mattress/boxspring,Illegal dumping,6738
+Oakland,Homeless Encampment,Encampment,4505
+Oakland,Parking - Meter Maintenance,Parking,4184
+Oakland,Streets - Potholes/Depression,Pothole,3316
+Oakland,"Graffiti on Street, Street Light, Traffic Signal,",Graffiti removal,2887
+Oakland,Code Enforcement,Other,2634
+Oakland,Street Light - Outage/Damaged,Streetlight out,2093
+Oakland,Volunteer - Community Bag Pick Up,(excluded),1667
+Oakland,City Bldg - Structural Issue,Other,1502
+Oakland,Litter - Street Litter Container - Broken,Trash and recycling,1357
+Oakland,Parking - 938 Suspend Enforcement,Parking,1323
+Oakland,Traffic Signal - Outage/Damaged,Traffic signs and signals,1196
+Oakland,Traffic - Repair Pavement Striping,Street and sidewalk repair,1097
+Oakland,City Bldg - Plumbing,Other,1075
+Oakland,Tree - Pruning,Trees,1072
+Oakland,Graffiti on OTHER,Graffiti removal,1013
+Oakland,TE - Traffic Safety (non-emergency),Traffic signs and signals,1005
+Oakland,Sidewalk - Damage,Street and sidewalk repair,982
+Oakland,Weed Abatement - Public Right of Way,Other,935
+Oakland,Illegal Dumping (Enforcement Potential),Illegal dumping,918
+Oakland,Litter in Parks,Trash and recycling,902
+Oakland,Miscellaneous,Other,897
+Oakland,City Bldg - Electrical Inside/Outside,Other,883
+Oakland,Tree - Limb Down,Trees,860
+Oakland,Animal and Insect Control,Other,854
+Oakland,Sewers - Blockage,Storm drains and sewers,821
+Oakland,Storm Drains - Clogged (Flooding),Storm drains and sewers,808
+Oakland,Street Cleaning,Trash and recycling,806
+Oakland,Traffic - Sign Missing,Traffic signs and signals,796
+Oakland,Litter - Street Litter Container - Overflowing/Mis,Trash and recycling,771
+Oakland,Storm Drains - Clogged (Not Flooding),Storm drains and sewers,679
+Oakland,Human Waste in Public-Right-of-Way,Other,673
+Oakland,Streets - Street Deterioration,Street and sidewalk repair,627
+Oakland,Traffic - Sign Damage,Traffic signs and signals,606
+Oakland,City Bldg - Clean / Custodial,Other,556
+Oakland,Hazardous Materials,Other,535
+Oakland,"Tree - Diseased, Dead, Dying, Leaning, or Split",Trees,530
+Oakland,City Bldg - Key / Lock Management,Other,501
+Oakland,Graffiti in a Park,Graffiti removal,484
+Oakland,Trash/Compost - Abandoned Container,Trash and recycling,482
+Oakland,Traffic - Sign Down,Traffic signs and signals,477
+Oakland,Parking - Refund,(excluded),448
+Oakland,Utility - Lid - Missing or Broken,Other,430
+Oakland,Sideshows - Sideshow Prevention,Other,426
+Oakland,Tree - Down,Trees,415
+Oakland,Pedestrian Signal - Broken/Damaged,Traffic signs and signals,402
+Oakland,"City Bldg - Heating, Ventilation, and Cooling",Other,389
+Oakland,City Bldg - Appliance Issue,Other,344
+Oakland,"Graffiti - Advertising (posters, signs, etc.)",Graffiti removal,324
+Oakland,TE - Traffic Signal Request (non-emergency),Traffic signs and signals,324
+Oakland,Graffiti on Traffic Sign(s),Graffiti removal,312
+Oakland,Parks - Irrigation,Other,304
+Oakland,Park - Landscape Maintenance,Other,292
+Oakland,EBMUD issue,(excluded),270
+Oakland,ROW - Inspectors - Other/Complex,Other,264
+Oakland,Trash - Bulky Services,Bulky item pickup,257
+Oakland,Illegal Dumping – green waste,Illegal dumping,250
+Oakland,Contractor Blocking Street/Sidewalk/Parking,Street and sidewalk repair,244
+Oakland,"Park - Tot Lots, Tables, Benches",Other,231
+Oakland,City Bldg - Other/Complex,Other,222
+Oakland,Parking (On Street),Parking,213
+Oakland,Tree - Broken/Hanging Limb,Trees,207
+Oakland,Recycling - Missed Pickup,Trash and recycling,205
+Oakland,Park - Lighting,Streetlight out,198
+Oakland,Graffiti on Street Litter Container,Graffiti removal,195
+Oakland,Park - Plumbing,Other,193
+Oakland,Traffic - Other/Complex,Traffic signs and signals,193
+Oakland,Construction Issue - Sidewalk Blocked,Street and sidewalk repair,190
+Oakland,Engineering - Other/Complex,Other,190
+Oakland,Parking - Blue Curb (Residential),Parking,184
+Oakland,Utility - Wire - Down,Other,184
+Oakland,Recycling - Repair/Replace Cart,Trash and recycling,176
+Oakland,Bus Bench or Bus Shelter Issue,Other,162
+Oakland,City Bldg - Pest,Other,153
+Oakland,"Graffiti on a City Building (Library, Rec Center)",Graffiti removal,153
+Oakland,CityBldg - Container Req (Cart/Bin from WMAC/CWS),Other,148
+Oakland,City Bldg - Painting,Other,141
+Oakland,Construction Issue - Parking Blocked,Parking,141
+Oakland,Traffic Engineering - Other/Complex,Traffic signs and signals,141
+Oakland,Streets/Sidewalks - Curb & Gutter Repair,Street and sidewalk repair,140
+Oakland,Trash - Missed Pickup,Trash and recycling,140
+Oakland,Recycle - Abandoned Cart,Trash and recycling,137
+Oakland,Trash - Cart Repair/Replace,Trash and recycling,136
+Oakland,Union Pacific issue,Other,134
+Oakland,Manhole Cover - Missing,Other,132
+Oakland,Trash - Schedule Bulky Pickup,Trash and recycling,128
+Oakland,Utility - Trench - Paving Issue,Other,128
+Oakland,Park - Fence,Other,125
+Oakland,Storm Drains - Other/Complex,Storm drains and sewers,125
+Oakland,City Bldg - Alarms,Other,118
+Oakland,Vector Control issue,Other,116
+Oakland,Sewers - General,Storm drains and sewers,114
+Oakland,City Bldg - Fence,Other,108
+Oakland,Electrical Curb Box - Damaged/Missing,Other,107
+Oakland,Illegal Dumping - Vehicle Cleanout for OPD,Illegal dumping,102
+Oakland,Trash Service Issue,Trash and recycling,101
+Oakland,Construction Issue - Street or Bike Lane Blocked,Other,100
+Oakland,Sewers - Bad Odor,Storm drains and sewers,100
+Oakland,Streets/Sidewalks - Other/Complex,Street and sidewalk repair,98
+Oakland,ROW - Streets and Sidewalks - Other/Complex,Street and sidewalk repair,97
+Oakland,Storm Inlet Grate - Damaged/Missing,Traffic signs and signals,96
+Oakland,Construction and Demolition Recycling,Trash and recycling,93
+Oakland,Streets/Sidewalks - Pooling Water,Street and sidewalk repair,90
+Oakland,Compost - Repair/Replace Cart,Trash and recycling,89
+Oakland,Park - Mowing,Other,86
+Oakland,Park - Sign,Other,82
+Oakland,Tree - Other/Complex,Trees,78
+Oakland,Inspections - Curb Ramps,Other,76
+Oakland,Parking - Abandoned Vehicle - Burned,Abandoned vehicle,76
+Oakland,Oakland Police Department,Other,75
+Oakland,Traffic Signal - Turned in Wrong Direction,Traffic signs and signals,75
+Oakland,Utility - Wire - Low-Hanging,Other,75
+Oakland,CityBldg - Missed Garbage Pickup from WMAC,Other,68
+Oakland,Storm Drains - Illicit Discharge,Storm drains and sewers,68
+Oakland,Street Light - Pole Down,Other,67
+Oakland,Tree - Stump Removal,Trees,67
+Oakland,City Bldg - Elevators,Other,66
+Oakland,PG&E,Other,64
+Oakland,Electrical Services - Other/Complex,Other,63
+Oakland,Compost - Missed Pickup,Trash and recycling,61
+Oakland,Traffic - Signals - Timing Change Request NON EMER,Traffic signs and signals,60
+Oakland,Tree - Illegal Tree Removal,Trees,60
+Oakland,City Bldg - Sign,Other,59
+Oakland,"Park - Pathways, Hardscape and Paving",Other,57
+Oakland,Tree - Permit - Waiver,Trees,55
+Oakland,Recycling Service Issues,Trash and recycling,53
+Oakland,Watershed and Creeks - Other/Complex,Other,48
+Oakland,Streets - Guardrail Repair,Street and sidewalk repair,46
+Oakland,Trash - Cart Request/New Service,Trash and recycling,46
+Oakland,Graffiti - Other/Complex Issue,Graffiti removal,44
+Oakland,Utility - Trench or Steel Plate - Cover Issue,Traffic signs and signals,42
+Oakland,Street Cleaning - Schedule,Trash and recycling,40
+Oakland,Tree - Request for Removal,Trees,40
+Oakland,City Parking Garage Issue,Parking,39
+Oakland,Streets - Mudslides/Landslides,Street and sidewalk repair,39
+Oakland,Graffiti on Traffic Paint,Graffiti removal,37
+Oakland,Street Medians (Landscaped),Other,37
+Oakland,AC Transit,Other,35
+Oakland,Recycling - Missed Pickup - Whole Block,Trash and recycling,33
+Oakland,Sewers - Other/Complex,Storm drains and sewers,33
+Oakland,Pedestrian Signal - Knocked Down,Traffic signs and signals,32
+Oakland,Streets/Sidewalks - Pathway Repair,Street and sidewalk repair,30
+Oakland,Traffic Signal - Knocked Down,Traffic signs and signals,29
+Oakland,Utility - Pole - Damaged or Leaning,Other,29
+Oakland,Board Up,Other,25
+Oakland,Illegal Dumping/Litter - Other/Complex,Illegal dumping,25
+Oakland,Street Light - Request for New/Upgrade,Other,25
+Oakland,Parks - Tennis Court Maintenance,Other,24
+Oakland,Park - Other/Complex,Other,23
+Oakland,Streets - Berm Repair or Install,Street and sidewalk repair,23
+Oakland,Tree - Mulch Request,Trees,22
+Oakland,Graffiti on Private Property,Graffiti removal,21
+Oakland,Streets - Speed Bump Repair,Street and sidewalk repair,21
+Oakland,CityBldg - Missed Recycling Pickup from CWS,Trash and recycling,20
+Oakland,Park - Ballfields,Other,20
+Oakland,Recycling Hotline - Miscellaneous,Trash and recycling,20
+Oakland,Utility - Wire - Shoe on Wire,Other,20
+Oakland,Parking - Residential Permit,Parking,19
+Oakland,Sidewalk - Damage - ADA Request,Street and sidewalk repair,19
+Oakland,Watershed - Illegal Dumping in a Creek,Illegal dumping,19
+Oakland,Recycling Service Issue (Residential),Trash and recycling,18
+Oakland,Cut & Clean - Other/Complex,Other,17
+Oakland,Parking - Blue Curb (Non-Residential),Parking,17
+Oakland,Trash - Bulky Missed Pickup,Trash and recycling,17
+Oakland,Watershed - Creek Vegetation Management Needed,Other,17
+Oakland,Parking - Other/Complex,Parking,15
+Oakland,Recycling - Cart Request,Trash and recycling,15
+Oakland,Litter - Street Litter Container - Cleaning Needed,Trash and recycling,14
+Oakland,Necklace of Lights Broken/Damaged,Other,14
+Oakland,Parking Meter - Other/Complex,Parking,14
+Oakland,Tree - Street Tree Planting,Trees,14
+Oakland,Homeless Encampment - Closure Needed,Encampment,13
+Oakland,Shrine Removal With OPD,Other,13
+Oakland,Trash - Cart Replaced Incorrectly,Trash and recycling,13
+Oakland,Park - Pests,Other,12
+Oakland,CityBldg - Missed Compost Pickup,Trash and recycling,11
+Oakland,Kudos and Compliments,Other,11
+Oakland,Tree - Restake,Trees,11
+Oakland,Compost - Food Pail Request,Trash and recycling,10
+Oakland,Recycling - Cart Replaced Incorrectly,Trash and recycling,10
+Oakland,Street Light - LED Installation Issue,Other,10
+Oakland,Traffic Signal - Pole Leaning/Damaged,Traffic signs and signals,10
+Oakland,Compost - Xmas Tree Recycling,Trash and recycling,9
+Oakland,Recycling - Missed Pickup - Backyard,Trash and recycling,9
+Oakland,Compost - Cart Request,Trash and recycling,8
+Oakland,Compost Service Issue,Trash and recycling,8
+Oakland,Other City Services (app/web request),Other,8
+Oakland,Streets/Sidewalks - Cross-Culvert Repair,Street and sidewalk repair,8
+Oakland,Trash - Missed Pickup - Whole Block,Trash and recycling,8
+Oakland,Port of Oakland Issue,Other,7
+Oakland,Street Light - Pole Leaning,Other,7
+Oakland,Compost - Cart Replaced Incorrectly,Trash and recycling,6
+Oakland,Inspections - Sewer Lateral,Storm drains and sewers,6
+Oakland,Street Median - Irrigation,Other,6
+Oakland,Cityworks Config Request - SR Template - Change,Traffic signs and signals,5
+Oakland,Trash - Temp Service Relief,Trash and recycling,5
+Oakland,Vegetation Mgmt - Complaints (Fire Hazard),Other,5
+Oakland,Fire - Blue Dots,Other,4
+Oakland,Recycling - Oil Kit Request,Trash and recycling,4
+Oakland,Trash - Missed Pickup - Backyard,Trash and recycling,4
+Oakland,City Bldg - Emergency Generators,Other,3
+Oakland,City Bldg - Roof Leak,Other,3
+Oakland,Homeless Encampment - Living in Vehicle,Encampment,3
+Oakland,Pothole (report from SeeClickFix),Other,3
+Oakland,Sidewalk - Damage - No-Cost Repair Request,Street and sidewalk repair,3
+Oakland,Trash - Temp Increase Service,Trash and recycling,3
+Oakland,Compost - Missed Pickup - Backyard,Trash and recycling,2
+Oakland,Compost - Missed Pickup - Whole Block,Trash and recycling,2
+Oakland,Curb Ramp - Install/Repair - ADA Request,Other,2
+Oakland,Homeless Encampment - Deep Cleaning Needed,Encampment,2
+Oakland,Litter - In Public Right of Way,Trash and recycling,2
+Oakland,Recycling - Oil Kit Not Replaced,Trash and recycling,2
+Oakland,"Spillage - Trash, Recycle, Compost Spillage",Trash and recycling,2
+Oakland,Storm Drains - Private Property,Storm drains and sewers,2
+Oakland,Street Light - Fixture Hanging By Wires,Other,2
+Oakland,Survey - Monument - Paved Over,Other,2
+Oakland,Trash - Pre-6am Residential Collection,Trash and recycling,2
+Oakland,Volunteer - Adopt-A-Spot Agreement,Other,2
+Oakland,Fence - Repair or Install Along Street,Other,1
+Oakland,Fire - Other/Complex,Other,1
+Oakland,Hazardous Materials Info,Other,1
+Oakland,Recycle - Missed Batteries,Trash and recycling,1
+Oakland,Recycling - Oil Kit Missed,Trash and recycling,1
+Oakland,Recycling Hotline - Misc - Property Damage,Trash and recycling,1
+Oakland,Storm Drains - Animal in Storm Drain,Storm drains and sewers,1
+Oakland,Streets - Slow Streets,Street and sidewalk repair,1
+Oakland,Trash - City Council Debris Box Request,Trash and recycling,1
+Oakland,Trash - Self Haul,Trash and recycling,1
+Oakland,Tree - Permit,Trees,1
+Oakland,Watershed - Illegal Creekside Vegetation Removal,Other,1
+Sacramento,Other / Information,(excluded),86308
+Sacramento,Solid Waste / Scheduled Services,Bulky item pickup,84180
+Sacramento,Other / Non City,(excluded),49118
+Sacramento,Solid Waste / General,Trash and recycling,48313
+Sacramento,Homeless Camp / Homeless Camp - Primary,Encampment,41475
+Sacramento,Solid Waste / Bin Maintenance,Trash and recycling,32434
+Sacramento,Homeless Camp - Primary / Homeless Camp-Trash,Encampment,29696
+Sacramento,Homeless Camp - Primary / Concern,Encampment,27608
+Sacramento,Code Enforcement / Vehicle On Street,Abandoned vehicle,26465
+Sacramento,Solid Waste / Missed Service,Trash and recycling,25147
+Sacramento,Homeless Camp - Primary / Camping - Tent or Structure,Encampment,20527
+Sacramento,Parking / Enforcement,Parking,18441
+Sacramento,Code Enforcement / General,Other,18436
+Sacramento,Building and Planning / General,Other,18054
+Sacramento,Homeless Camp - Primary / Homeless Encampment Blocking Sidewalk,Encampment,18044
+Sacramento,Animal Control / General - Other,Other,17394
+Sacramento,Solid Waste / Illegal Dumping,Illegal dumping,16263
+Sacramento,Homeless Camp - Primary / Occupied Vehicle,Encampment,14392
+Sacramento,Animal Control / AC Customer Service - Other,(excluded),13178
+Sacramento,Animal Control / Owned Animal Complaint,Other,11929
+Sacramento,Facilities / Repair,Other,11445
+Sacramento,Parking / General,Parking,10679
+Sacramento,Homeless Camp - Primary / Private Property,Encampment,9335
+Sacramento,Solid Waste / Escalations,Trash and recycling,9264
+Sacramento,Urban Forestry / Inspection,Trees,7957
+Sacramento,Homeless Camp - Primary / Park or Bike Trail,Encampment,6483
+Sacramento,Parking / Limited Enforcement,Parking,6093
+Sacramento,Shared Rideables / Lime,Other,5699
+Sacramento,Code Enforcement / Landscaping,Other,5207
+Sacramento,Homeless Camp - Primary / Critical Infrastructure - Population Sites and Gathering Areas,Encampment,4982
+Sacramento,Streets / Street Maintenance,Street and sidewalk repair,4866
+Sacramento,Homeless Camp - Primary / Focus Area,Encampment,4681
+Sacramento,Homeless Camp / Homeless Camp-Trash,Encampment,4482
+Sacramento,Streets / Relamp,Streetlight out,4168
+Sacramento,Solid Waste / Recycle Guide or Dump Coupon,(excluded),4118
+Sacramento,Streets / General,Street and sidewalk repair,3895
+Sacramento,Water / Water Conservation – Leak Letter Investigation,Other,3856
+Sacramento,Homeless Camp / Unhoused Self-Referral,Encampment,3780
+Sacramento,Park Rangers / 311,Other,3681
+Sacramento,Streets / Traffic Signals,Traffic signs and signals,3593
+Sacramento,Animal Control / Stray Animal - Loose,Other,3582
+Sacramento,Homeless Camp - Primary / Critical Infrastructure - Utilities and Public Works,Encampment,3437
+Sacramento,Parking / Broken Meter,Parking,3417
+Sacramento,Streets / Signs and Markings,Traffic signs and signals,3267
+Sacramento,Code Enforcement / Junk & Debris,Illegal dumping,3146
+Sacramento,Parking / Customer Service,(excluded),3138
+Sacramento,Code Enforcement / Housing - Complaint,Other,3079
+Sacramento,Animal Control / General,Other,2881
+Sacramento,Streets / Pothole,Pothole,2818
+Sacramento,Homeless Camp - Primary / Critical Infrastructure - Government Operations and Transportation,Encampment,2694
+Sacramento,Code Enforcement / Graffiti,Graffiti removal,2526
+Sacramento,Water / Leak,Other,2493
+Sacramento,Animal Control / Dead - Right of Way,Other,2358
+Sacramento,Water / General,Other,2339
+Sacramento,Homeless Camp - Primary / Homeless Encampment 500ft from School,Encampment,2328
+Sacramento,Animal Control / General - Duplicate Request,(excluded),2256
+Sacramento,Homeless Camp / Concern,Encampment,2163
+Sacramento,Parks / General,Other,2153
+Sacramento,Code Enforcement / Vehicle Off Street,Other,2065
+Sacramento,Water / Determine Responsibility,Other,2048
+Sacramento,Solid Waste / Code Enforcement Illegal Dumping,Illegal dumping,1997
+Sacramento,Drains / Rain Patrol,Storm drains and sewers,1857
+Sacramento,Parks / Other Work Order,Other,1836
+Sacramento,Homeless Camp / General,Encampment,1806
+Sacramento,Animal Control / General - After Hours Call,Other,1798
+Sacramento,Animal Control / AC Customer Service - Adoption,(excluded),1782
+Sacramento,Water / Water Use Complaint,Other,1770
+Sacramento,Animal Control / Stray Animal,Other,1702
+Sacramento,Homeless Camp / Homeless Encampment Blocking Sidewalk,Encampment,1694
+Sacramento,Animal Control / AC Customer Service - License,(excluded),1689
+Sacramento,Code Enforcement / Combo,Other,1667
+Sacramento,Water / Notify Supervisor,Other,1666
+Sacramento,Streets / Street Lighting,Streetlight out,1636
+Sacramento,Animal Control / Found Animal,Other,1613
+Sacramento,Streets / Sidewalk,Street and sidewalk repair,1588
+Sacramento,Urban Forestry / General,Trees,1542
+Sacramento,Streets / Traffic Investigation,Traffic signs and signals,1531
+Sacramento,Animal Control / AC Customer Service,(excluded),1524
+Sacramento,Animal Control / Complaint - Welfare,Other,1462
+Sacramento,Other / CCB Outage/Fictitious,Other,1414
+Sacramento,Animal Control / Stray Animal - Injured,Other,1387
+Sacramento,Animal Control / Dead,Other,1344
+Sacramento,Animal Control / General - Adoption,Other,1326
+Sacramento,Animal Control / Stray Animal - Welfare,Other,1317
+Sacramento,Sewer / Determine Responsibility,Storm drains and sewers,1298
+Sacramento,Sewer / Notify Supervisor,Storm drains and sewers,1263
+Sacramento,Solid Waste / Code Enforcement Receptacles - Residential,Trash and recycling,1199
+Sacramento,Code Enforcement / Noise Complaint,Other,1183
+Sacramento,Drains / Plugged Drain Inlet,Storm drains and sewers,1165
+Sacramento,Animal Control / Complaint - Barking,Other,1118
+Sacramento,Code Enforcement / Work Without a Permit,Other,1027
+Sacramento,Parks / Grounds Cleaning,Other,995
+Sacramento,Parks / Irrigation,Other,983
+Sacramento,Homeless Camp / Camping - Tent or Structure,Encampment,936
+Sacramento,Sewer / Back Up Inside,Storm drains and sewers,919
+Sacramento,Animal Control / Stray Animal - Confined,Other,902
+Sacramento,Homeless Camp - Primary / Critical Infrastructure - Healthcare and Public Safety,Encampment,860
+Sacramento,Code Enforcement / Business Compliance Vendor,Other,849
+Sacramento,Animal Control / Stray Animal - Sick,Other,843
+Sacramento,Water / Turn Water Off,Other,819
+Sacramento,Streets / Streetscapes,Other,774
+Sacramento,Homeless Camp / Occupied Vehicle,Encampment,763
+Sacramento,Homeless Camp / Homeless Encampment 500ft from School,Encampment,745
+Sacramento,Animal Control / Wildlife - Injured,Other,724
+Sacramento,Animal Control / Wildlife - Welfare,Other,692
+Sacramento,Water / Hydrant,Other,683
+Sacramento,Code Enforcement / Auto Repair,Other,639
+Sacramento,Sewer / Clean Out Overflow,Storm drains and sewers,634
+Sacramento,Homeless Camp / Park or Bike Trail,Encampment,632
+Sacramento,Code Enforcement / Business Compliance Shopping Cart,Other,614
+Sacramento,Animal Control / Stray Animal - Aggressive,Other,608
+Sacramento,Animal Control / Complaint - Loose,Other,604
+Sacramento,Shared Rideables / Bird,Other,578
+Sacramento,Animal Control / Owner Experiencing Homelessness - Welfare,Other,563
+Sacramento,Animal Control / Complaint - Livestock/Poultry,Other,560
+Sacramento,Water / Turn Water On,Other,560
+Sacramento,Drains / Notify Supervisor,Storm drains and sewers,534
+Sacramento,Code Enforcement / Pest,Other,532
+Sacramento,Animal Control / Vet,Other,508
+Sacramento,Animal Control / General - App/Email - additional info needed,Other,504
+Sacramento,Code Enforcement / Zoning - Fences,Other,502
+Sacramento,Animal Control / AC Customer Service - Investigation,(excluded),481
+Sacramento,Sewer / General,Storm drains and sewers,477
+Sacramento,Homeless Camp / SORT Outreach,Encampment,462
+Sacramento,Code Enforcement / Housing - Boardup,Other,456
+Sacramento,Animal Control / AC Customer Service - Spay/Neuter,(excluded),440
+Sacramento,Animal Control / Bite - In Past,Other,437
+Sacramento,Animal Control / Stray Animal - Tether,Other,424
+Sacramento,Parks / Mowing/Weeds,Other,407
+Sacramento,Animal Control / Abandoned,Other,396
+Sacramento,Code Enforcement / Signs,Other,392
+Sacramento,Facilities / General,Other,392
+Sacramento,Animal Control / Complaint - Aggressive Not Loose,Other,388
+Sacramento,Drains / Canal Trouble Order,Storm drains and sewers,383
+Sacramento,Animal Control / Wildlife - Dead - Public Right of Way,Other,381
+Sacramento,Animal Control / Stray Animal - Traffic Hazard,Other,371
+Sacramento,Drains / Determine Responsibility,Storm drains and sewers,366
+Sacramento,Animal Control / General - Spay/ Neuter,Other,362
+Sacramento,Parks / Restrooms,Other,362
+Sacramento,Code Enforcement / Basketball Hoop,Other,357
+Sacramento,Parks / Tree Work,Other,357
+Sacramento,Parks / Playgrounds,Other,352
+Sacramento,Animal Control / Owner Experiencing Homelessness - Sick,Other,351
+Sacramento,Facilities / Pests,Other,350
+Sacramento,Animal Control / General - Investigation,Other,338
+Sacramento,Sewer / Locate and Mark,Storm drains and sewers,337
+Sacramento,Streets / Curb/Gutter,Other,329
+Sacramento,Sewer / Exposed Line,Storm drains and sewers,321
+Sacramento,Code Enforcement / Business Compliance Weeds,Other,313
+Sacramento,Animal Control / General - License,Other,308
+Sacramento,Water / Locate and Mark,Other,301
+Sacramento,Solid Waste / Code Enforcement Receptacles - Commercial,Trash and recycling,297
+Sacramento,Parks / Fencing/Gate,Other,295
+Sacramento,Water / Verify Pressure,Other,295
+Sacramento,Animal Control / Owner Experiencing Homelessness - Injured,Other,286
+Sacramento,Animal Control / Complaint - Aggressive Loose Now,Other,285
+Sacramento,Sewer / Smart Cover,Storm drains and sewers,278
+Sacramento,Water / Water Quality Complaint,Other,265
+Sacramento,Code Enforcement / Zoning - Home Occupation,Other,262
+Sacramento,Solid Waste / Bag Service,Trash and recycling,255
+Sacramento,Animal Control / Owner Experiencing Homelessness - Tether,Other,252
+Sacramento,Animal Control / Owner Experiencing Homelessness - Aggressive,Other,245
+Sacramento,Animal Control / Owner Experiencing Homelessness,Other,243
+Sacramento,Animal Control / Complaint - Too Many,Other,233
+Sacramento,Animal Control / General - Found Animal,Other,233
+Sacramento,Water / Backflow,Other,216
+Sacramento,Code Enforcement / Occupied Trailer Off Street,Other,211
+Sacramento,Animal Control / Dead - Private Property,Other,210
+Sacramento,Animal Control / Complaint - Feces,Other,203
+Sacramento,Animal Control / General - Barking,Other,202
+Sacramento,Homeless Camp / Private Property,Encampment,202
+Sacramento,Drains / Drain Inlet Foreign Material,Storm drains and sewers,199
+Sacramento,Code Enforcement / Business Compliance Entertainment,Other,192
+Sacramento,Animal Control / Complaint - PDD,Other,189
+Sacramento,Animal Control / 597 Animal Cruelty - Cruelty In Past,Other,182
+Sacramento,Animal Control / Assist Police - Confined,Other,180
+Sacramento,Animal Control / Assist Police - Custody,Other,176
+Sacramento,Homeless Camp - Primary / Assessment,Encampment,176
+Sacramento,Streets / Alley Gate,Other,175
+Sacramento,Homeless Camp / Critical Infrastructure - Utilities and Public Works,Encampment,170
+Sacramento,Animal Control / Owner Experiencing Homelessness - Loose,Other,166
+Sacramento,Code Enforcement / Business Compliance Short Term Rental,Other,164
+Sacramento,Code Enforcement / Zoning - Detached Accessory Structure,Other,158
+Sacramento,Code Enforcement / Zoning - Land Use/ Paving,Other,158
+Sacramento,Code Enforcement / Business Compliance Taxi Cab,Other,157
+Sacramento,Animal Control / Wildlife - Sick,Other,146
+Sacramento,Drains / General,Storm drains and sewers,140
+Sacramento,Animal Control / Wildlife,Other,134
+Sacramento,Animal Control / Assist Police - Welfare,Other,120
+Sacramento,Code Enforcement / Stagnant Water,Other,119
+Sacramento,Animal Control / 597 Animal Cruelty - Animal In Hot Car,Other,117
+Sacramento,Streets / Bikeway Issues,Other,96
+Sacramento,Animal Control / Assist Police - Abandoned,Other,91
+Sacramento,Homeless Camp / Focus Area,Encampment,85
+Sacramento,Animal Control / Complaint - Tether,Other,84
+Sacramento,Animal Control / Assist Police,Other,80
+Sacramento,Homeless Camp / Homeless Camp-Trash DOU,Encampment,79
+Sacramento,Animal Control / Owner Experiencing Homelessness - Abandoned,Other,78
+Sacramento,Animal Control / Owner Experiencing Homelessness - Loose Now,Other,77
+Sacramento,Homeless Camp / Critical Infrastructure - Government Operations and Transportation,Encampment,65
+Sacramento,"Solid Waste / Recycling, Organics and Edible Food Complaints",Trash and recycling,65
+Sacramento,Animal Control / 597 Animal Cruelty - Cruelty In Progress,Other,62
+Sacramento,Animal Control / Owner Experiencing Homelessness - Cruelty,Other,58
+Sacramento,Animal Control / School - Loose,Other,57
+Sacramento,Animal Control / Assist Other - Confined,Other,55
+Sacramento,Animal Control / Assist Police - Aggressive,Other,53
+Sacramento,Code Enforcement / Yard Sale,Other,53
+Sacramento,Animal Control / Owner Experiencing Homelessness - Bite,Other,52
+Sacramento,Solid Waste / Noise Complaint - RSW,Trash and recycling,52
+Sacramento,Sewer / Manhole Repair,Storm drains and sewers,48
+Sacramento,Animal Control / School - Confined,Other,46
+Sacramento,Animal Control / Assist Fire - Confined,Other,45
+Sacramento,Animal Control / Assist Other - Welfare,Other,45
+Sacramento,Drains / Manhole Maintenance/Repair,Storm drains and sewers,45
+Sacramento,Homeless Camp / Homeless Camp-Trash SPD,Encampment,44
+Sacramento,Animal Control / Animal Cruelty,Other,41
+Sacramento,Code Enforcement / Cannabis Complaint,Other,39
+Sacramento, / ,Other,38
+Sacramento,Animal Control / Wildlife - Aggressive,Other,38
+Sacramento,Animal Control / Bite - In Progress,Other,36
+Sacramento,Code Enforcement / Emergency Housing Repair Program - Complaint,Other,36
+Sacramento,Animal Control / Assist Fire - Welfare,Other,35
+Sacramento,Animal Control / Owner Experiencing Homelessness - Barking,Other,35
+Sacramento,Animal Control / Bite,Other,34
+Sacramento,Animal Control / Owner Experiencing Homelessness - Sick Confined,Other,32
+Sacramento,Homeless Camp / Assessment,Encampment,32
+Sacramento,Code Enforcement / Pool Fence,Other,27
+Sacramento,Sewer / Manhole Overflowing,Storm drains and sewers,27
+Sacramento,Animal Control / Assist Fire,Other,26
+Sacramento,Code Enforcement / Business Compliance Food Trucks,Other,24
+Sacramento,Homeless Services / Shelter Referral,Other,23
+Sacramento,Animal Control / Assist Fire - Bite,Other,21
+Sacramento,Animal Control / Owner Experiencing Homelessness - Injured Confined,Other,21
+Sacramento,Animal Control / Owner Experiencing Homelessness - PDD,Other,21
+Sacramento,Homeless Camp / Critical Infrastructure - Population Sites and Gathering Areas,Encampment,21
+Sacramento,Animal Control / Assist Other,Other,20
+Sacramento,Animal Control / Assist Other - Abandoned,Other,20
+Sacramento,Code Enforcement / Housing - Shelter,Other,20
+Sacramento,Animal Control / Assist Police - Loose,Other,19
+Sacramento,Animal Control / Owner Experiencing Homelessness - Confined,Other,18
+Sacramento,Animal Control / Assist Fire - Aggressive,Other,16
+Sacramento,Animal Control / Assist Police - Cruelty,Other,16
+Sacramento,Water / Teichert Water Meter Concern,Other,15
+Sacramento,Code Enforcement / Business Compliance Massage Parlor,Other,14
+Sacramento,Measure O notice and Demand / Measure O notice and Demand,Other,14
+Sacramento,Park Rangers / Self-Initiated/On-View,Other,14
+Sacramento,Animal Control / Assist Police - Bite,Other,13
+Sacramento,Animal Control / Bite - Animal Loose,Other,13
+Sacramento,Parks / Wifi Issues,Other,13
+Sacramento,Streets / Bike Rack Issues,Other,12
+Sacramento,Animal Control / Assist Other - Custody,Other,11
+Sacramento,Animal Control / School - Injured,Other,11
+Sacramento,Animal Control / Owner Experiencing Homelessness - Traffic Hazard,Other,10
+Sacramento,Code Enforcement / Business Compliance Pedicabs,Other,10
+Sacramento,Water / Exposed Line,Other,10
+Sacramento,Animal Control / Assist Other - Aggressive,Other,9
+Sacramento,Animal Control / Owner Experiencing Homelessness - In Hot Car,Other,9
+Sacramento,Code Enforcement / Air Quality Index,Other,9
+Sacramento,Animal Control / Assist Police - Traffic Hazard,Other,8
+Sacramento,Code Enforcement / Business Compliance Tobacco,Other,8
+Sacramento,Drains / Equipment,Storm drains and sewers,8
+Sacramento,Animal Control / Assist Police - Injured,Other,7
+Sacramento,Homeless Camp - Primary / Homeless Camp-Trash SPD,Encampment,7
+Sacramento,Animal Control / Assist Fire - Abandoned,Other,6
+Sacramento,Animal Control / Assist Other - Traffic Hazard,Other,6
+Sacramento,Animal Control / Owner Experiencing Homelessness - Too Many,Other,6
+Sacramento,Drains / Notify Superintendent,Storm drains and sewers,6
+Sacramento,Water / Notify Superintendent,Other,6
+Sacramento,Animal Control / Assist Other - Bite,Other,5
+Sacramento,Animal Control / Owner Experiencing Homelessness - Feces,Other,5
+Sacramento,Animal Control / School,Other,5
+Sacramento,Animal Control / Assist Fire - Cruelty,Other,4
+Sacramento,Animal Control / Assist Fire - In Hot Car,Other,4
+Sacramento,Animal Control / Assist Fire - Loose,Other,4
+Sacramento,Animal Control / Assist Other - Loose,Other,4
+Sacramento,Animal Control / Assist Police - Sick,Other,4
+Sacramento,Animal Control / Complaint - Exotic,Other,4
+Sacramento,Animal Control / School - Aggressive,Other,4
+Sacramento,Animal Control / School - Sick,Other,4
+Sacramento,Homeless Camp / Proactive Response,Encampment,4
+Sacramento,Homeless Camp / Referral from Code,Encampment,4
+Sacramento, / Concern,Other,3
+Sacramento,Animal Control / Assist Fire - Injured,Other,3
+Sacramento,Animal Control / Assist Other - In Hot Car,Other,3
+Sacramento,Animal Control / Assist Other - Injured,Other,3
+Sacramento,Drains / Hazmat,Storm drains and sewers,3
+Sacramento,Homeless Camp / Critical Infrastructure - Healthcare and Public Safety,Encampment,3
+Sacramento,Homeless Services / Shelter Complaint,Other,3
+Sacramento,Sewer / Notify Superintendent,Storm drains and sewers,3
+Sacramento,Animal Control / Assist Fire - Custody,Other,2
+Sacramento,Homeless Camp - Primary / Homeless Camp-Trash DOU,Encampment,2
+Sacramento,Homeless Camp / General Information,Encampment,2
+Sacramento,Park Rangers / Administrative,Other,2
+Sacramento,Animal Control / Assist Fire - Livestock,Other,1
+Sacramento,Animal Control / Assist Fire - Sick,Other,1
+Sacramento,Animal Control / Assist Other - Cruelty,Other,1
+Sacramento,Animal Control / Assist Other - Livestock,Other,1
+Sacramento,Animal Control / Assist Other - Sick,Other,1
+Sacramento,Animal Control / Assist Police - In Hot Car,Other,1
+Sacramento,Animal Control / Assist Police - Livestock,Other,1
+Sacramento,Water / Water Conservation ? Leak Letter Investigation,Other,1
+San Francisco,Street and Sidewalk Cleaning / garbage_and_debris,Illegal dumping,482062
+San Francisco,Graffiti Public / not_offensive,Graffiti removal,100071
+San Francisco,Parking Enforcement / other_illegal_parking,Parking,88475
+San Francisco,Parking Enforcement / parking_on_sidewalk,Parking,58850
+San Francisco,Parking Enforcement / blocking_driveway_cite_only,Parking,55188
+San Francisco,Encampment / encampment,Encampment,51629
+San Francisco,General Request / homelessness_and_supportive_housing,Other,40381
+San Francisco,Graffiti Private / not_offensive,Graffiti removal,34799
+San Francisco,Parking Enforcement / abandoned_vehicle,Abandoned vehicle,32622
+San Francisco,Parking Enforcement / blocking_driveway_cite_tow,Parking,30422
+San Francisco,Blocked Street and Sidewalk / blocked_sidewalk,Street and sidewalk repair,29310
+San Francisco,General Request / public_works,Other,21600
+San Francisco,General Request / municipal_transportation_agency,Other,15213
+San Francisco,Noise / other_excessive_noise,Other,14715
+San Francisco,Graffiti Public / offensive,Graffiti removal,8633
+San Francisco,RPD General / structural_maintenance,Other,7806
+San Francisco,Sewer / sewage_back-up_discharge,Storm drains and sewers,7671
+San Francisco,Tree Maintenance / overgrown_tree,Trees,7592
+San Francisco,Tree Maintenance / damaged_tree,Trees,7459
+San Francisco,Street Defect / sidewalk_defect,Street and sidewalk repair,6868
+San Francisco,Sidewalk and Curb / sidewalk_defect,Street and sidewalk repair,6767
+San Francisco,RPD General / park_services_area,Other,6345
+San Francisco,Tree Maintenance / landscaping,Trees,6078
+San Francisco,RPD General / park_patrol,Other,6021
+San Francisco,Streetlights / light,Streetlight out,5795
+San Francisco,MTA Parking Traffic Signs Normal Priority / other,Traffic signs and signals,5162
+San Francisco,Litter Receptacle Maintenance / other_including_abandoned_toter,Trash and recycling,5042
+San Francisco,Street Defect / pavement_defect,Pothole,4613
+San Francisco,Encampment / ,Encampment,4426
+San Francisco,General Request / public_health,Other,4256
+San Francisco,Litter Receptacle Maintenance / toters_left_out_24x7,Trash and recycling,4072
+San Francisco,Muni Employee Feedback / complaint_pass_ups_denial_inattention,(excluded),3980
+San Francisco,Graffiti Private / offensive,Graffiti removal,3851
+San Francisco,Sewer / water_leak,Storm drains and sewers,3773
+San Francisco,Sidewalk and Curb / pavement_defect,Pothole,3769
+San Francisco,Damage Property / parking_meter,Other,3589
+San Francisco,Muni Service Feedback / complaint_frequency_reliability,(excluded),3580
+San Francisco,Illegal Postings / affixed_improperly,Graffiti removal,3538
+San Francisco,Sewer / flooding,Storm drains and sewers,3472
+San Francisco,Parking Enforcement / large_vehicle,Parking,3406
+San Francisco,General Request / public_utilities_commission,Other,3371
+San Francisco,Damage Property / traffic_signal,Traffic signs and signals,3253
+San Francisco,Tree Maintenance / damaging_property,Trees,3142
+San Francisco,Information Reports / sfpd,(excluded),3068
+San Francisco,Noise / amplified_sound_electronics,Other,2549
+San Francisco,Parking Enforcement / double_parking,Parking,2529
+San Francisco,Muni Employee Feedback / complaint_discourteous_unprofessional,(excluded),2325
+San Francisco,Noise / entertainment,Other,2223
+San Francisco,Damage Property / transit_shelter_platform,Other,2183
+San Francisco,Parking Enforcement / blocking_bicycle_lane,Parking,2044
+San Francisco,Muni Service Feedback / complaint_maintenance_repair,(excluded),1979
+San Francisco,Sidewalk and Curb / curb_or_curb_ramp_defect,Street and sidewalk repair,1942
+San Francisco,General Request / building_inspection,Other,1828
+San Francisco,Sidewalk and Curb / other,Street and sidewalk repair,1614
+San Francisco,General Request / animal_care_and_control,Other,1514
+San Francisco,Damage Property / other,Other,1503
+San Francisco,Muni Employee Feedback / complaint_unsafe_operation,(excluded),1463
+San Francisco,Litter Receptacle Maintenance / door_lock_issue,Trash and recycling,1451
+San Francisco,Street Defect / other,Street and sidewalk repair,1417
+San Francisco,Street Defect / curb_or_curb_ramp_defect,Street and sidewalk repair,1380
+San Francisco,MTA Parking Traffic Signs Normal Priority / street_cleaning,Traffic signs and signals,1369
+San Francisco,Sewer / catch_basin,Storm drains and sewers,1348
+San Francisco,General Request / rent_board,Other,1340
+San Francisco,Street Defect / missing_side_sewer_vent_cover,Street and sidewalk repair,1319
+San Francisco,Noise / construction_private_property,Other,1318
+San Francisco,MTA Parking Traffic Signs Normal Priority / stop,Traffic signs and signals,1317
+San Francisco,Sewer / other,Storm drains and sewers,1303
+San Francisco,Muni Employee Feedback / praise_employee,(excluded),1296
+San Francisco,Noise / major_event_venue,Other,1266
+San Francisco,Blocked Street and Sidewalk / blocked_parking_space_or_strip,Street and sidewalk repair,1258
+San Francisco,General Request / board_of_supervisors,Other,1219
+San Francisco,Streetlights / pole,Streetlight out,1173
+San Francisco,Residential Building / infestation_rodent_insect,Other,1171
+San Francisco,Muni Service Feedback / complaint_information_systems,(excluded),1118
+San Francisco,Litter Receptacle Maintenance / other_garbage_can_repair,Trash and recycling,1092
+San Francisco,Sidewalk and Curb / missing_side_sewer_vent_cover,Street and sidewalk repair,1092
+San Francisco,Muni Service Feedback / complaint_safety_security,(excluded),1050
+San Francisco,Noise / construction_public,Other,1018
+San Francisco,Litter Receptacle Maintenance / liner_issue_damaged_missing,Trash and recycling,1013
+San Francisco,Muni Service Feedback / other_misc_feedback_requests,(excluded),968
+San Francisco,Illegal Postings / posted_on_traffic_light,Graffiti removal,955
+San Francisco,Sewer / sewer_odor,Storm drains and sewers,945
+San Francisco,Litter Receptacle Maintenance / remove_garbage_can,Trash and recycling,925
+San Francisco,MTA Parking Traffic Signs Normal Priority / no_parking,Traffic signs and signals,909
+San Francisco,MTA Parking Traffic Signs High Priority / other,Traffic signs and signals,899
+San Francisco,Litter Receptacle Maintenance / add_garbage_can,Trash and recycling,897
+San Francisco,Autonomous Vehicle Complaints / incident_report,Other,896
+San Francisco,Illegal Postings / multiple_postings,Graffiti removal,871
+San Francisco,Residential Building / general_maintenance_not_in_list_above,Other,870
+San Francisco,MTA Parking Traffic Signs Normal Priority / other_parking_type,Traffic signs and signals,815
+San Francisco,MTA Parking Traffic Signs Normal Priority / warning,Traffic signs and signals,784
+San Francisco,Muni Service Feedback / complaint_signs_maps,(excluded),756
+San Francisco,Residential Building / mold_and_mildew,Other,751
+San Francisco,Streetlights / other,Streetlight out,723
+San Francisco,Litter Receptacle Maintenance / transit_shelter_platform,Trash and recycling,709
+San Francisco,Noise / mechanical_equipment,Other,690
+San Francisco,Taxi Complaint / taxi_complaint,Other,677
+San Francisco,MTA Parking Traffic Signs Normal Priority / permit_parking,Traffic signs and signals,639
+San Francisco,MTA Parking Traffic Signs Normal Priority / street_name,Traffic signs and signals,619
+San Francisco,Noise / garbage_recycling_collection,Other,616
+San Francisco,Sidewalk and Curb / damaged_side_sewer_vent_cover,Street and sidewalk repair,615
+San Francisco,Illegal Postings / no_posting_date,Graffiti removal,599
+San Francisco,"Shared Spaces Request / ""sidewalk""",Other,596
+San Francisco,Parking Enforcement / abandoned_vehicle_callback,Abandoned vehicle,485
+San Francisco,Street Defect / manhole_cover_off,Street and sidewalk repair,464
+San Francisco,Litter Receptacle Maintenance / tipped_over,Trash and recycling,458
+San Francisco,Damage Property / benches_on_sidewalk,Other,438
+San Francisco,RPD General / urban_forestry,Other,438
+San Francisco,Residential Building / plumbing_broken_leaking,Other,409
+San Francisco,Residential Building / inadequately_maintained_building_exterior,Other,402
+San Francisco,Noise / traffic,Other,386
+San Francisco,Water Quality / discolored,Other,382
+San Francisco,Damage Property / transit_shelter_platform_hazardous,Other,374
+San Francisco,MTA Parking Traffic Signs High Priority / street_cleaning,Traffic signs and signals,367
+San Francisco,Residential Building / heat_lack_of_heat,Other,367
+San Francisco,Muni Service Feedback / comment_question_suggestion_service,(excluded),347
+San Francisco,Noise / other_reallocate,Other,340
+San Francisco,Sidewalk and Curb / manhole_cover_off,Street and sidewalk repair,338
+San Francisco,Residential Building / illegal_construction_no_permit_exceeds_permit_scope,Other,325
+San Francisco,MTA Parking Traffic Signs Normal Priority / tow_away,Traffic signs and signals,315
+San Francisco,Street and Sidewalk Cleaning / public_works,Illegal dumping,301
+San Francisco,Temporary Sign Applications / moving_residential_property,(excluded),299
+San Francisco,Noise / sirens,Other,298
+San Francisco,Residential Building / elevators_everthing_else,Other,290
+San Francisco,General Request / recreation_and_park_department,Other,289
+San Francisco,Damage Property / bike_rack,Other,282
+San Francisco,MTA Parking Traffic Signs High Priority / no_parking,Traffic signs and signals,282
+San Francisco,MTA Parking Traffic Signs High Priority / stop,Traffic signs and signals,281
+San Francisco,Residential Building / hot_water_lack_of_hot_water,Other,273
+San Francisco,Damage Property / fire_police_callbox,Other,261
+San Francisco,Muni Employee Feedback / comment_question_suggestion_employee,(excluded),259
+San Francisco,Tree Maintenance / other_enter_additional_details_below,Trees,257
+San Francisco,Streetlights / pullbox,Streetlight out,249
+San Francisco,Muni Service Feedback / complaint_fare_payment_methods,(excluded),239
+San Francisco,Noise / delivery_service_vehicle,Other,232
+San Francisco,Damage Property / kiosk_public_toilet,Other,229
+San Francisco,Citations Questions Comments / citations_questions_comments,(excluded),227
+San Francisco,MTA Parking Traffic Signs Normal Priority / no_left_turn,Traffic signs and signals,221
+San Francisco,Residential Building / paint_peeling,Other,213
+San Francisco,MTA Parking Traffic Signs High Priority / other_parking_type,Traffic signs and signals,210
+San Francisco,Residential Building / infestation_bed_bugs,Other,206
+San Francisco,Sidewalk and Curb / utility_excavation,Street and sidewalk repair,206
+San Francisco,Residential Building / doors_windows_broken_defective,Other,202
+San Francisco,Sidewalk and Curb / public_stairway_defect,Street and sidewalk repair,192
+San Francisco,Street Defect / damaged_side_sewer_vent_cover,Street and sidewalk repair,192
+San Francisco,Residential Building / elevators_no_working_elevator_7_or_more_stories,Other,189
+San Francisco,Autonomous Vehicle Complaints / other,Other,188
+San Francisco,Street Defect / construction_plate_shifted,Street and sidewalk repair,188
+San Francisco,General Request / planning,Other,175
+San Francisco,General Request / fire_department,Other,168
+San Francisco,"Shared Spaces Request / ""parking_lane""",Other,168
+San Francisco,Noise / vehicle_car_alarm,Other,162
+San Francisco,MTA Parking Traffic Signs Normal Priority / do_not_enter,Traffic signs and signals,160
+San Francisco,MTA Parking Traffic Signs Normal Priority / one_way,Traffic signs and signals,157
+San Francisco,Illegal Postings / posting_too_large_in_size,Graffiti removal,149
+San Francisco,Residential Building / electrical_hazardous_condition,Other,148
+San Francisco,Litter Receptacle Maintenance / debris_box_maintenance_overflowing,Trash and recycling,143
+San Francisco,MTA Parking Traffic Signs High Priority / street_name,Traffic signs and signals,139
+San Francisco,"Shared Spaces Request / ""roadway""",Other,139
+San Francisco,Illegal Postings / posted_over_70_days,Graffiti removal,134
+San Francisco,Residential Building / ventilation_inadequate_or_none,Other,132
+San Francisco,Residential Building / fire_hazard,Other,129
+San Francisco,Residential Building / electrical_non_hazard,Other,127
+San Francisco,Residential Building / garbage_receptacles,Other,126
+San Francisco,Muni Service Feedback / complaint_construction,(excluded),120
+San Francisco,Noise / home_improvement_maintenance,Other,120
+San Francisco,Residential Building / bathroom,Other,119
+San Francisco,Residential Building / fire_alarm_system,Other,119
+San Francisco,MTA Parking Traffic Signs High Priority / warning,Traffic signs and signals,117
+San Francisco,MTA Parking Traffic Signs Normal Priority / freeway_signs_on_street,Traffic signs and signals,117
+San Francisco,MTA Parking Traffic Signs Normal Priority / speed_limit,Traffic signs and signals,116
+San Francisco,Citations Protest Status / citations_protest_status,(excluded),111
+San Francisco,MTA Parking Traffic Signs High Priority / permit_parking,Traffic signs and signals,109
+San Francisco,Residential Building / clutter_hoarder_unit_interior_storage,Other,108
+San Francisco,OOC Feedback / complaint,(excluded),107
+San Francisco,Water Quality / dirty_water,Other,107
+San Francisco,Damage Property / news_rack,Other,106
+San Francisco,Illegal Postings / posted_on_directional_sign,Graffiti removal,104
+San Francisco,Waste of Water / leaks,Other,104
+San Francisco,Citations Payment Status / citations_payment_status,(excluded),101
+San Francisco,Noise / delivery_service_business,Other,98
+San Francisco,Residential Building / blocked_exit_common_areas,Other,94
+San Francisco,Sidewalk and Curb / construction_plate_shifted,Street and sidewalk repair,91
+San Francisco,"Shared Spaces Request / ""private_lot""",Other,89
+San Francisco,Muni Service Feedback / comment_question_suggestion,(excluded),88
+San Francisco,Volunteer Programs / public_works,(excluded),86
+San Francisco,General Request / human_services_agency,Other,85
+San Francisco,Street Defect / public_stairway_defect,Street and sidewalk repair,85
+San Francisco,General Request / port_authority,Other,80
+San Francisco,Noise / mobile_food_facility,Other,79
+San Francisco,Street Defect / utility_excavation,Street and sidewalk repair,70
+San Francisco,MTA Parking Traffic Signs High Priority / tow_away,Traffic signs and signals,67
+San Francisco,Water Quality / other,Other,65
+San Francisco,Muni Service Feedback / praise_service,(excluded),64
+San Francisco,Muni Service Feedback / complaint_special_events,(excluded),63
+San Francisco,RPP Application Status / rpp_application_status,(excluded),63
+San Francisco,General Request / technology,Other,62
+San Francisco,Noise / emergency_equipment,Other,60
+San Francisco,Residential Building / security_inadequately_secured_perimeter,Other,60
+San Francisco,Graffiti Private / post_abatement_inspection,Graffiti removal,54
+San Francisco,Illegal Postings / posting_too_high_on_pole,Graffiti removal,53
+San Francisco,Water Quality / cloudy_milky_appearance,Other,52
+San Francisco,Noise / hospital,Other,51
+San Francisco,MTA Parking Traffic Signs High Priority / do_not_enter,Traffic signs and signals,48
+San Francisco,Residential Building / deck_stairs_handrails,Other,48
+San Francisco,Residential Building / paint_lead_violating_safe_practices,Other,48
+San Francisco,MTA Parking Traffic Signs High Priority / one_way,Traffic signs and signals,47
+San Francisco,MTA Parking Traffic Signs High Priority / speed_limit,Traffic signs and signals,47
+San Francisco,Noise / protest_speech_bullhorns,Other,47
+San Francisco,Water Quality / bad_taste,Other,47
+San Francisco,Water Quality / black_particles,Other,47
+San Francisco,Encampment / Encampment,Encampment,45
+San Francisco,General Request / entertainment_commission,Other,42
+San Francisco,General Request / environment,Other,40
+San Francisco,Residential Building / noise_caused_by_building_systems,Other,40
+San Francisco,Illegal Postings / posted_on_historic_street_light,Graffiti removal,39
+San Francisco,Water Quality / odor_water,Other,39
+San Francisco,General Request / city_hall,Other,37
+San Francisco,Noise / public_speech,Other,34
+San Francisco,Residential Building / mail_service_delivery_problem,Other,34
+San Francisco,Waste of Water / runoff_from_irrigation,Other,34
+San Francisco,MTA Parking Traffic Signs High Priority / no_left_turn,Traffic signs and signals,33
+San Francisco,RPP Questions Comments / rpp_questions_comments,(excluded),33
+San Francisco,General Request / art_commission,Other,32
+San Francisco,Residential Building / illegal_guest_room_conversions,Other,32
+San Francisco,"Shared Spaces Request / ""parking_lane"",""roadway""",Other,32
+San Francisco,Waste of Water / other,Other,31
+San Francisco,Encampment / large_vehicle,Encampment,29
+San Francisco,General Request / city_attorney,Other,28
+San Francisco,Muni Service Feedback / complaint_communications_advertising_marketing,(excluded),28
+San Francisco,"Shared Spaces Request / ""roadway"",""sidewalk""",Other,27
+San Francisco,General Request / department_not_found,Other,26
+San Francisco,Residential Building / visitor_policy_violations,Other,25
+San Francisco,Waste of Water / runoff_from_outdoor_washing,Other,25
+San Francisco,Taxi Compliment / taxi_compliment,(excluded),24
+San Francisco,Autonomous Vehicle Complaints / general_complaint,Other,23
+San Francisco,General Request / central_shops,Other,23
+San Francisco,"Shared Spaces Request / ""parking_lane"",""sidewalk""",Other,23
+San Francisco,General Request / controller,Other,22
+San Francisco,General Request / mayors_office_of_housing,Other,22
+San Francisco,Noise / vehicle_repair,Other,22
+San Francisco,Temporary Sign Applications / corporate_events,(excluded),22
+San Francisco,Noise / rv_oversize_vehicle,Other,21
+San Francisco,Temporary Sign Applications / other_event_type,(excluded),21
+San Francisco,311 Complaints / structural_maintenance,Other,20
+San Francisco,General Request / mayors_office_for_victim_rights,Other,20
+San Francisco,Residential Building / kitchen_community,Other,20
+San Francisco,Residential Building / smoke_detectors_missing_broken_unit_interior,Other,20
+San Francisco,General Request / police_accountability,Other,18
+San Francisco,Charging Station Site Nomination / ev_site_nomination,(excluded),17
+San Francisco,"Shared Spaces Request / ""parking_lane"",""roadway"",""sidewalk""",Other,17
+San Francisco,General Request / elections,Other,16
+San Francisco,General Request / short_term_rentals,Other,15
+San Francisco,Noise / delivery_service_construction,Other,15
+San Francisco,Temporary Sign Applications / moving_commercial_property,(excluded),15
+San Francisco,General Request / human_resources,Other,14
+San Francisco,MTA Parking Traffic Signs High Priority / freeway_signs_on_street,Traffic signs and signals,14
+San Francisco,General Request / county_clerk,Other,13
+San Francisco,311 Complaints / city_hall,Other,12
+San Francisco,General Request / assessor-recorder,Other,12
+San Francisco,General Request / small_business,Other,12
+San Francisco,General Request / treasure_island_development_authority,Other,12
+San Francisco,Noise / tour_bus,Other,12
+San Francisco,Parking Enforcement / mv_large_vehicle,Parking,12
+San Francisco,311 Complaints / park_patrol,Other,11
+San Francisco,Residential Building / light_wells_dirty_flooded,Other,11
+San Francisco,Water Quality / oily_greasy_water,Other,10
+San Francisco,311 Complaints / labor_standards_enforcement,Other,9
+San Francisco,Blocked Street and Sidewalk / parking_on_sidewalk,Street and sidewalk repair,9
+San Francisco,Residential Building / fire_extinguishers_missing_expired,Other,9
+San Francisco,311 Complaints / public_health,Other,8
+San Francisco,General Request / city_administrator_general_services_agency,Other,8
+San Francisco,General Request / real_estate_department,Other,8
+San Francisco,Noise / construction_emergency,Other,8
+San Francisco,OOC Feedback / thoughts,(excluded),8
+San Francisco,Residential Building / fire_sprinkler_system,Other,8
+San Francisco,Temporary Sign Applications / tour_buses,(excluded),8
+San Francisco,Water Quality / sand_in_water,Other,8
+San Francisco,311 Complaints / park_services_area,Other,7
+San Francisco,Water Quality / gastrointestinal_illness,Other,7
+San Francisco,311 Complaints / garbage_and_debris,Other,6
+San Francisco,General Request / film_commission,Other,6
+San Francisco,Water Quality / skin_rash,Other,6
+San Francisco,Water Quality / white_particles,Other,6
+San Francisco,311 Complaints / board_of_supervisors,Other,5
+San Francisco,311 Complaints / not_offensive,Other,5
+San Francisco,311 Complaints / recreation_and_park_department,Other,5
+San Francisco,General Request / contract_administration,Other,5
+San Francisco,General Request / sheriff,Other,5
+San Francisco,OOC Feedback / question,(excluded),5
+San Francisco,Residential Building / smoke_detectors_missing_broken_common_areas,Other,5
+San Francisco,"Shared Spaces Request / ""sidewalk"",""roadway""",Other,5
+San Francisco,311 Complaints / sidewalk_defect,Other,4
+San Francisco,General Request / adult_probation,Other,4
+San Francisco,General Request / library,Other,4
+San Francisco,General Request / mayors_office_of_community_development,Other,4
+San Francisco,General Request / medical_examiner,Other,4
+San Francisco,311 Complaints / human_services_agency,Other,3
+San Francisco,311 Complaints / light,Other,3
+San Francisco,311 Complaints / other_garbage_can_repair,Other,3
+San Francisco,311 Complaints / other_illegal_parking,Other,3
+San Francisco,311 Complaints / water_leak,Other,3
+San Francisco,General Request / child_support_services,Other,3
+San Francisco,General Request / economic_and_workforce_development,Other,3
+San Francisco,General Request / labor_standards_enforcement,Other,3
+San Francisco,Illegal Postings / not_offensive,Graffiti removal,3
+San Francisco,Service Request Copy / city_hall,Other,3
+San Francisco,Waste of Water / hose_without_shut_off,Other,3
+San Francisco,Water Quality / organism,Other,3
+San Francisco,311 Complaints / curb_or_curb_ramp_defect,Other,2
+San Francisco,311 Complaints / library,Other,2
+San Francisco,311 Complaints / municipal_transportation_agency,Other,2
+San Francisco,311 Complaints / other,Other,2
+San Francisco,311 Complaints / public_utilities_commission,Other,2
+San Francisco,311 Complaints / public_works,Other,2
+San Francisco,311 Complaints / transit_shelter_platform,Other,2
+San Francisco,Blocked Street and Sidewalk / other_illegal_parking,Street and sidewalk repair,2
+San Francisco,Encampment / garbage_and_debris,Encampment,2
+San Francisco,General Request / airport,Other,2
+San Francisco,General Request / district_attorney,Other,2
+San Francisco,Muni Employee Feedback / complaint_frequency_reliability,(excluded),2
+San Francisco,Service Request Copy / human_services_agency,Other,2
+San Francisco,"Shared Spaces Request / ""parking_lane"",""private_lot""",Other,2
+San Francisco,"Shared Spaces Request / ""private_lot"",""sidewalk""",Other,2
+San Francisco,"Shared Spaces Request / ""sidewalk"",""private_lot""",Other,2
+San Francisco,Street Defect / ,Street and sidewalk repair,2
+San Francisco,Street and Sidewalk Cleaning / ,Illegal dumping,2
+San Francisco,Water Quality / seepage,Other,2
+San Francisco,311 Complaints / add_garbage_can,Other,1
+San Francisco,311 Complaints / affixed_improperly,Other,1
+San Francisco,311 Complaints / airport,Other,1
+San Francisco,311 Complaints / benches_on_sidewalk,Other,1
+San Francisco,311 Complaints / construction_private_property,Other,1
+San Francisco,311 Complaints / environment,Other,1
+San Francisco,311 Complaints / kiosk_public_toilet,Other,1
+San Francisco,311 Complaints / major_event_venue,Other,1
+San Francisco,311 Complaints / news_rack,Other,1
+San Francisco,311 Complaints / parking_on_sidewalk,Other,1
+San Francisco,Blocked Street and Sidewalk / double_parking,Street and sidewalk repair,1
+San Francisco,Blocked Street and Sidewalk / encampment,Encampment,1
+San Francisco,Blocked Street and Sidewalk / large_vehicle,Street and sidewalk repair,1
+San Francisco,Blocked Street and Sidewalk / public_works,Street and sidewalk repair,1
+San Francisco,Damage Property / ,Other,1
+San Francisco,Encampment / public_works,Encampment,1
+San Francisco,General Request / board_of_appeals,Other,1
+San Francisco,General Request / children_youth_families,Other,1
+San Francisco,General Request / convention_facilities,Other,1
+San Francisco,General Request / encampment,Encampment,1
+San Francisco,General Request / general_maintenance_not_in_list_above,Other,1
+San Francisco,General Request / illegal_construction_no_permit_exceeds_permit_scope,Other,1
+San Francisco,General Request / sidewalk_defect,Other,1
+San Francisco,General Request / treasurer_tax_collector,Other,1
+San Francisco,General Request / war_memorial,Other,1
+San Francisco,Graffiti Public / multiple_postings,Graffiti removal,1
+San Francisco,Graffiti Public / post_abatement_inspection,Graffiti removal,1
+San Francisco,Illegal Postings / offensive,Graffiti removal,1
+San Francisco,Internal SR / public_works,(excluded),1
+San Francisco,Litter Receptacle Maintenance / public_works,Trash and recycling,1
+San Francisco,MTA Parking Traffic Signs Normal Priority / ,Traffic signs and signals,1
+San Francisco,Muni Employee Feedback / complaint_signs_maps,(excluded),1
+San Francisco,Parking Enforcement / ,Parking,1
+San Francisco,Parking Enforcement / blocked_parking_space_or_strip,Parking,1
+San Francisco,Parking Enforcement / encampment,Encampment,1
+San Francisco,Parking Enforcement / permit_parking,Parking,1
+San Francisco,RPD General / street_name,Other,1
+San Francisco,Records Request / board_of_supervisors,(excluded),1
+San Francisco,Records Request / library,(excluded),1
+San Francisco,Records Request / public_works,(excluded),1
+San Francisco,Service Request Copy / mayors_office_of_housing,Other,1
+San Francisco,Sewer / port_authority,Storm drains and sewers,1
+San Francisco,Sewer / public_works,Storm drains and sewers,1
+San Francisco,"Shared Spaces Request / ""parking_lane"",""private_lot"",""roadway""",Other,1
+San Francisco,"Shared Spaces Request / ""parking_lane"",""private_lot"",""roadway"",""sidewalk""",Other,1
+San Francisco,"Shared Spaces Request / ""parking_lane"",""sidewalk"",""roadway""",Other,1
+San Francisco,"Shared Spaces Request / ""parking_lane"",""sidewalk"",""roadway"",""private_lot""",Other,1
+San Francisco,"Shared Spaces Request / ""private_lot"",""parking_lane""",Other,1
+San Francisco,"Shared Spaces Request / ""private_lot"",""roadway""",Other,1
+San Francisco,"Shared Spaces Request / ""private_lot"",""roadway"",""sidewalk""",Other,1
+San Francisco,"Shared Spaces Request / ""sidewalk"",""parking_lane""",Other,1
+San Francisco,"Shared Spaces Request / ""sidewalk"",""roadway"",""private_lot""",Other,1
+San Francisco,Street Defect / public_works,Street and sidewalk repair,1
+San Francisco,Street and Sidewalk Cleaning / board_of_supervisors,Illegal dumping,1
+San Francisco,Street and Sidewalk Cleaning / municipal_transportation_agency,Illegal dumping,1
+San Francisco,Street and Sidewalk Cleaning / other_including_abandoned_toter,Illegal dumping,1
+San Francisco,Street and Sidewalk Cleaning / overgrown_tree,Illegal dumping,1
+San Francisco,Streetlights / ,Streetlight out,1
+San Francisco,TTX General / library,Other,1
+San Francisco,TTX General / treasurer_tax_collector,Other,1
+San Francisco,Taxi Compliment / taxi_complaint,(excluded),1
+San Francisco,Temporary Sign Applications / funerals,(excluded),1
+San Francisco,Tree Maintenance / city_attorney,Trees,1
+San Francisco,Tree Maintenance / public_works,Trees,1
+San Francisco,Waitlist Request / garbage_and_debris,(excluded),1
+San Francisco,Waste of Water / commercial_turf_irrigation,Other,1
+San Francisco,Waste of Water / cooling_fountain_carwash_no_reuse,Other,1
+San Francisco,Water Quality / public_health,Other,1
+San Jose,Junk pickup / ,Bulky item pickup,135336
+San Jose,Vehicle Concerns / ,Abandoned vehicle,56313
+San Jose,Illegal Dumping / ,Illegal dumping,46925
+San Jose,Other Issues / Other,Other,34486
+San Jose,Container Issues / ,Trash and recycling,30474
+San Jose,RGR?CCC / Junk Item Pick-Up - Recycle,Trash and recycling,22677
+San Jose,Graffiti / Other,Graffiti removal,22401
+San Jose, / ,Other,11638
+San Jose,Other Issues / ,Other,11250
+San Jose,Graffiti / Light Pole,Graffiti removal,10660
+San Jose,Streetlight Outage / ,Streetlight out,10637
+San Jose,Graffiti / Painted Wall,Graffiti removal,10070
+San Jose,RGR?CCC / Container Inquiry - Garbage,Trash and recycling,9073
+San Jose,Encampment Concerns / ,Encampment,8975
+San Jose,Missed Collection / ,Trash and recycling,8034
+San Jose,Graffiti / Utility Box,Graffiti removal,6835
+San Jose,Other Issues / Vehicle complaint,Other,6789
+San Jose,Other Issues / Validation,Other,6307
+San Jose,Other Issues / Streets Dispatch,Other,5155
+San Jose,Other Issues / External,Other,4365
+San Jose,Graffiti / Sidewalk,Graffiti removal,3175
+San Jose,Other Issues / Non-emergency police,Other,2976
+San Jose,Graffiti / Wood Fence,Graffiti removal,2709
+San Jose,Other Issues / City Hall info,Other,2676
+San Jose,Pothole / ,Pothole,2674
+San Jose,RGR?CCC / Container Inquiry - Recycle,Trash and recycling,2619
+San Jose,RGR?CCC / Missed Collection - Garbage,Trash and recycling,2386
+San Jose,Water / Billing,Other,2200
+San Jose,Other Issues / Business Tax,Other,2114
+San Jose,Other Issues / Homeless concerns,Other,1871
+San Jose,Illegal Fireworks / ,Other,1803
+San Jose,Water / Inquiry,Other,1723
+San Jose,Other Issues / Building permit,Other,1716
+San Jose,RGR?CCC / Missed Collection - Recycle,Trash and recycling,1621
+San Jose,Other Issues / Code Inquiry,Other,1497
+San Jose,Other Issues / SewerSanitation/WasteWater,Other,1441
+San Jose,Water / Services,Other,1441
+San Jose,Graffiti / Unpainted Wall,Graffiti removal,1438
+San Jose,RGR?CCC / Billing - Garbage and Recycle,Trash and recycling,984
+San Jose,Other Issues / County info,Other,953
+San Jose,Water / Payment,Other,893
+San Jose,Water / Service Change,Other,884
+San Jose,RGR?CCC / Container Inquiry - Yard Trimming,Trash and recycling,753
+San Jose,RGR?CCC / Other - Garbage,Trash and recycling,728
+San Jose,RGR?CCC / Garbage,Trash and recycling,727
+San Jose,Start New Services / ,(excluded),533
+San Jose,Graffiti / Park Picnic Table,Graffiti removal,452
+San Jose,RGR?CCC / Other - Recycle,Trash and recycling,432
+San Jose,RGR?CCC / Property Tax Billing - SFD,Trash and recycling,408
+San Jose,Street Sweeping Service / ,Trash and recycling,388
+San Jose,Graffiti / Chain Link Fence,Graffiti removal,377
+San Jose,Water / Payment Plan,Other,347
+San Jose,Graffiti / Tree,Graffiti removal,345
+San Jose,RGR?CCC / Other - SFD,Trash and recycling,265
+San Jose,Water / Residential-Other,Other,264
+San Jose,Graffiti / Park Restroom Building,Graffiti removal,263
+San Jose,RGR?CCC / Missed Collection - Yard Trimming,Trash and recycling,262
+San Jose,RGR?CCC / Other - Yard Trimming,Trash and recycling,254
+San Jose,RGR?CCC / Other - MFD,Trash and recycling,250
+San Jose,RGR?CCC / Recycle,Trash and recycling,220
+San Jose,Community WiFi / ,(excluded),178
+San Jose,Water / Residential,Other,172
+San Jose,Water / Meter Services,Other,140
+San Jose,Water / E-Bill Express-Other,Other,137
+San Jose,Water / Auto Pay,Other,132
+San Jose,RGR?CCC / SFD,Trash and recycling,107
+San Jose,Eviction Prevention / ,(excluded),84
+San Jose,Storm/Sewer Water / ,Storm drains and sewers,72
+San Jose,Water / Commercial-Other,Other,64
+San Jose,RGR?CCC / Payment - SFD,Trash and recycling,53
+San Jose,Water / Login Assistant,Other,53
+San Jose,RGR?CCC / MFD,Trash and recycling,51
+San Jose,RGR?CCC / Yard Trimming,Trash and recycling,51
+San Jose,RGR?CCC / Other - Street Sweeping,Trash and recycling,45
+San Jose,RGR?CCC / Other E-Bill Express - MFD,Trash and recycling,37
+San Jose,Other Issues / Parking permit,Other,34
+San Jose,RGR?CCC / Liens - SFD,Trash and recycling,32
+San Jose,RGR?CCC / Payment - MFD,Trash and recycling,32
+San Jose,RGR?CCC / NIS - SFD,Trash and recycling,29
+San Jose,Water / E-Bill Express,Other,28
+San Jose,RGR?CCC / Missed Street - Street Sweeping,Trash and recycling,21
+San Jose,RGR?CCC / Auto Pay - MFD,Trash and recycling,20
+San Jose,Water / Commercial,Other,19
+San Jose,RGR?CCC / Login Assistance - MFD,Trash and recycling,12
+San Jose,Graffiti / ,Graffiti removal,10
+San Jose,Water / ,Other,9
+San Jose,RGR?CCC / E-Bill Express Technical Issues - MFD,Trash and recycling,8
+San Jose,Other Issues / Junk Item Pick-Up - Recycle,Other,5
+San Jose,Garbage and Recycling / ,Trash and recycling,4
+San Jose,Abandoned Vehicle / ,Abandoned vehicle,3
+San Jose,RGR?CCC / Street Sweeping,Trash and recycling,3
+San Jose,Other Issues / Billing - Garbage and Recycle,Other,2
+San Jose,Illegal Dumping / Streets Dispatch,Illegal dumping,1
+San Jose,Other Issues / Billing,Other,1
+San Jose,Other Issues / Garbage,Other,1
+San Jose,Other Issues / Light Pole,Other,1
+San Jose,RGR?CCC / ,Trash and recycling,1
+San Jose,RGR?CCC / Liens - MFD,Trash and recycling,1
+San Jose,Storm/Sewer Water / Billing,Storm drains and sewers,1

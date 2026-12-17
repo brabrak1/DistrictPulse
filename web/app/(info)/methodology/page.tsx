@@ -87,6 +87,56 @@ export default function Methodology() {
         </p>
       </section>
 
+      <section id="requests-311">
+        <h2 className="section-heading">311 requests</h2>
+        <p>
+          311 data comes from the open data portals of Los Angeles, San Francisco, San Jose, Oakland
+          and Sacramento, refreshed daily. Each request is placed on the map by its location, so
+          figures cover only the parts of a district inside those cities; the stat box says how
+          much of the district that is. Requests without a map location are left out (San Jose
+          doesn&apos;t publish locations for about half of its requests, including every bulky item
+          pickup and about half of garbage and recycling requests, so San Jose figures leave those
+          out).
+        </p>
+        <p>
+          Each city names its request types differently, so District Pulse maps them to a shared
+          list (bulky item pickup, illegal dumping, graffiti, encampments, potholes and so on).
+          Calls that aren&apos;t requests for service, such as information-only calls and
+          internal follow-ups, are left out, as are test records, duplicates and cancelled
+          requests.
+        </p>
+        <p>
+          <strong>Response time</strong> is the median number of days from opening to closing,
+          for requests closed in the last 90 days. Requests closed within an hour of opening are
+          left out: those were closed on intake (referred elsewhere, duplicates, or no action
+          needed) and say nothing about how long work takes. It&apos;s compared with the same figure for the
+          whole city. The change compares the same 90 days a year earlier; for that comparison
+          both periods leave out requests that took more than 180 days, because the downloaded
+          history doesn&apos;t reach far enough back to see all of them last year. Lower is shown
+          as improving; changes under 10% (or half a day) are shown as little change. San Jose
+          doesn&apos;t publish a closing date, so a closed request&apos;s last update is used.
+        </p>
+        <p>
+          <strong>Top requests</strong> count the last 14 days, compared with the 14 days before.
+          The 14 days end on each city&apos;s latest day of data: Oakland now publishes weekly and
+          runs about two weeks behind the others.
+        </p>
+      </section>
+
+      <section id="zip-codes">
+        <h2 className="section-heading">ZIP codes on the map</h2>
+        <p>
+          Picking a number shades the district&apos;s ZIP codes by it, on a four-step scale where
+          each step holds a quarter of all California ZIP codes, so a color means the same thing
+          in every district. ZIP code figures are for the whole ZIP code, including any part
+          outside the district: Zillow rent as published; Census poverty and income as published
+          for ZIP Code Tabulation Areas (shown only when the margin of error is reasonable);
+          unemployment estimated the same way as for districts. ZIP codes are the Census
+          Bureau&apos;s ZIP Code Tabulation Areas, which match postal ZIP codes for nearly every
+          home.
+        </p>
+      </section>
+
       <section id="census">
         <h2 className="section-heading">Census figures: poverty and income</h2>
         <p>
@@ -155,6 +205,14 @@ export default function Methodology() {
           <li>
             Rent: Zillow Observed Rent Index (ZORI), ZIP codes, all homes plus multifamily,
             smoothed. Data Provided by Zillow Group.
+          </li>
+          <li>
+            311 requests: City of Los Angeles (MyLA311, CC0), San Francisco 311 (PDDL), City of San
+            Jose (CC0), City of Oakland (public domain) and City of Sacramento open data portals.
+          </li>
+          <li>
+            ZIP code boundaries: U.S. Census Bureau, 2020 ZIP Code Tabulation Areas (cartographic
+            boundary file).
           </li>
           <li>
             ZIP codes and places: U.S. Census Bureau, 2020 ZCTA-to-block relationship file and 2020

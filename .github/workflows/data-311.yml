@@ -1,0 +1,61 @@
+# Daily 311 refresh: download requests changed since the last run (status
+# changes included), rebuild web/public/data/311.json, and commit it.
+name: Daily 311 data
+
+on:
+  schedule:
+    - cron: "30 13 * * *" # 5:30 a.m. Pacific (6:30 in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-311
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      # The request store (data/311) and downloaded boundary files persist
+      # between runs in the Actions cache. On a cache miss the job downloads
+      # the full history again (about 15 minutes).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/311
+            data/raw
+          key: data-311-${{ github.run_id }}
+          restore-keys: data-311-
+
+      - run: uv sync --frozen
+
+      - name: Update 311 data
+        env:
+          # Optional, free: raises Socrata rate limits. Settings > Secrets > Actions.
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: uv run python -m districtpulse.requests311
+
+      - name: Commit if changed
+        working-directory: .
+        run: |
+          git add web/public/data/311.json docs/311_category_map.csv
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git -c user.name="district-pulse-bot" -c user.email="actions@users.noreply.github.com" \
+              commit -m "Daily 311 data update"
+            git pull --rebase
+            git push
+          fi

@@ -62,6 +62,8 @@ GEO_PATTERNS = {
     "sd": re.compile(r"^610U\d{3}US06(\d{3})$"),
     "ad": re.compile(r"^620L\d{3}US06(\d{3})$"),
     "bg": re.compile(r"^1500000US(06\d{10})$"),
+    # ZCTAs aren't nested in states; California's run 90001-96162.
+    "zcta": re.compile(r"^860Z200US(9[0-6]\d{3})$"),
 }
 
 
@@ -76,7 +78,7 @@ def read_table(table: str, year: int) -> pd.DataFrame:
     with open(path, encoding="utf-8") as f:
         header = f.readline().rstrip("\n").split("|")
         for line in f:
-            if "US06" not in line[:16]:
+            if "US06" not in line[:16] and not line.startswith("860Z200US9"):
                 continue
             geo, rest = line.split("|", 1)
             key = geo_key(geo)
@@ -95,7 +97,7 @@ def geo_key(geo_id: str) -> str | None:
         if m:
             if kind == "state":
                 return "state"
-            if kind == "bg":
+            if kind in ("bg", "zcta"):
                 return m.group(1)
             return f"{kind}-{int(m.group(1))}"
     return None

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { StatBox, StatBoxSkeleton } from "@/components/StatBox";
+import { DistrictOverview } from "@/components/DistrictOverview";
+import { PublishDistrictView } from "@/components/DistrictView";
+import { StatBoxSkeleton } from "@/components/StatBox";
 import { acs, acsFor } from "@/lib/acs";
 import {
   CHAMBER_LABEL,
@@ -12,9 +14,7 @@ import {
   type District,
 } from "@/lib/districts";
 import { formatDate, formatPercent, joinNames } from "@/lib/format";
-import { incomeBox, povertyBox, rentBox, unemploymentBox } from "@/lib/stats";
-import { joinSeries, monthLabel, rents, unemployment } from "@/lib/trends";
-import { TrendChart } from "@/components/TrendChart";
+import { buildOverview } from "@/lib/overview";
 import styles from "./page.module.css";
 
 const COMING = [
@@ -86,18 +86,9 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
     .map((c) => districtById[d.overlaps![c]!])
     .filter(Boolean);
 
-  const jobless = unemployment.districts[d.id];
-  const rent = rents.districts[d.id];
-  const boxes = [
-    jobless ? unemploymentBox(jobless, unemployment.state, d.chamber, unemployment.preliminary) : null,
-    rent ? rentBox(rent, rents.state, d.chamber) : null,
-    stats ? povertyBox(stats, acs.state, acs.release) : null,
-    stats ? incomeBox(stats, acs.state, d.chamber, acs.release) : null,
-  ].filter((b) => b !== null);
+  const { boxes, charts, view } = buildOverview(d);
+  const coming = COMING.filter((c) => !(c.startsWith("311") && boxes.some((b) => b.metric === "response311")));
   const population = stats?.population.value;
-  const joblessRows = jobless ? joinSeries(jobless.series, unemployment.state.series) : [];
-  const joblessGaps = joblessRows.filter((r) => r.district == null).map((r) => r.month);
-
   return (
     <>
       <section className="card" aria-labelledby="district-title">
@@ -159,22 +150,19 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
         <h2 id="snapshot-heading" className="section-heading">
           District snapshot
         </h2>
+        <PublishDistrictView data={view} />
         {boxes.length > 0 ? (
-          <div className={styles.statGrid}>
-            {boxes.map((b) => (
-              <StatBox key={b.label} {...b} />
-            ))}
-          </div>
+          <DistrictOverview boxes={boxes} charts={charts} />
         ) : (
           <p className={styles.noDataText}>No data yet.</p>
         )}
         {d.inScope ? (
           <p className={`small secondary ${styles.note}`}>
-            Coming next: {joinNames(COMING)}.
+            Coming next: {joinNames(coming)}.
           </p>
         ) : (
           <p className={`small secondary ${styles.note}`}>
-            No data yet for {joinNames(COMING)}. District Pulse adds local data first for Los
+            No data yet for {joinNames(coming)}. District Pulse adds local data first for Los
             Angeles County, the nine Bay Area counties and Sacramento County, and for this district
             when coverage expands statewide.
           </p>
@@ -191,32 +179,6 @@ async function DistrictContent({ params }: { params: Promise<{ id: string }> }) 
           <Link href="/methodology#district-estimates">How these are calculated</Link>
         </p>
       </section>
-
-      {jobless || rent?.series ? (
-        <section className="card" aria-labelledby="trends-heading">
-          <h2 id="trends-heading" className="section-heading">
-            Trends
-          </h2>
-          {jobless ? (
-            <TrendChart
-              title="Unemployment rate"
-              districtLabel={d.label}
-              format="percent"
-              rows={joblessRows}
-              caption={`Monthly, not seasonally adjusted, so it rises and falls with the seasons. California EDD, through ${monthLabel(unemployment.latest)}${unemployment.preliminary ? " (preliminary)" : ""}.${joblessGaps.length ? ` EDD has no figures for ${joinNames(joblessGaps.map((m) => monthLabel(m)))}, shown as a gap.` : ""}`}
-            />
-          ) : null}
-          {rent?.series ? (
-            <TrendChart
-              title="Typical monthly rent"
-              districtLabel={d.label}
-              format="dollars"
-              rows={joinSeries(rent.series, rents.state.series ?? [])}
-              caption={`Monthly asking rent for all home types, through ${monthLabel(rents.latest)}. Zillow Observed Rent Index; Data Provided by Zillow Group.`}
-            />
-          ) : null}
-        </section>
-      ) : null}
 
       {related.length > 0 ? (
         <section className="card" aria-labelledby="related-heading">

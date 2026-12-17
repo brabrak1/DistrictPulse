@@ -14,7 +14,7 @@ import {
 import type { ChartRow } from "@/lib/trends";
 import styles from "./TrendChart.module.css";
 
-type Format = "percent" | "dollars";
+import { formatValue, type Format } from "@/lib/metric-info";
 
 export interface TrendChartProps {
   title: string;
@@ -23,23 +23,26 @@ export interface TrendChartProps {
   districtLabel: string;
   rows: ChartRow[];
   format: Format;
+  /** Name of the dashed comparison line. */
+  compareLabel?: string;
+  /** Rows keyed by year ("2024") instead of month: label each period. */
+  periodLabels?: Record<string, string>;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function fmt(v: number, format: Format): string {
-  if (format === "percent") return `${(v * 100).toFixed(1)}%`;
-  return `$${Math.round(v).toLocaleString("en-US")}`;
-}
+const fmt = formatValue;
 
 function axisFmt(v: number, format: Format): string {
   if (format === "percent") return `${Math.round(v * 1000) / 10}%`;
+  if (format === "days") return `${Math.round(v * 10) / 10}`;
   return v >= 10_000 ? `$${Math.round(v / 1000)}K` : `$${v.toLocaleString("en-US")}`;
 }
 
-function monthName(m: string): string {
+function periodName(m: string, labels?: Record<string, string>): string {
+  if (labels?.[m]) return labels[m];
   const [y, mm] = m.split("-");
-  return `${MONTHS[Number(mm) - 1]} ${y}`;
+  return mm ? `${MONTHS[Number(mm) - 1]} ${y}` : y;
 }
 
 /** Colors come from the design tokens; read in CSS so they stay in one place. */
@@ -53,29 +56,46 @@ function ChartTooltip({
   label,
   format,
   districtLabel,
-}: TooltipContentProps<number, string> & { format: Format; districtLabel: string }) {
+  compareLabel,
+  periodLabels,
+}: TooltipContentProps<number, string> & {
+  format: Format;
+  districtLabel: string;
+  compareLabel: string;
+  periodLabels?: Record<string, string>;
+}) {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload as ChartRow;
   return (
     <div className={styles.tooltip}>
-      <p className={styles.tooltipMonth}>{monthName(String(label))}</p>
+      <p className={styles.tooltipMonth}>{periodName(String(label), periodLabels)}</p>
       <p className={styles.tooltipRow}>
         <span className={styles.keyDistrict} aria-hidden="true" />
         {districtLabel}: <strong>{row.district != null ? fmt(row.district, format) : "No data"}</strong>
       </p>
       <p className={styles.tooltipRow}>
         <span className={styles.keyState} aria-hidden="true" />
-        California: <strong>{row.state != null ? fmt(row.state, format) : "No data"}</strong>
+        {compareLabel}: <strong>{row.state != null ? fmt(row.state, format) : "No data"}</strong>
       </p>
     </div>
   );
 }
 
-export function TrendChart({ title, caption, districtLabel, rows, format }: TrendChartProps) {
+export function TrendChart({
+  title,
+  caption,
+  districtLabel,
+  rows,
+  format,
+  compareLabel = "California",
+  periodLabels,
+}: TrendChartProps) {
   const [showTable, setShowTable] = useState(false);
   const tableId = useId();
   const headingId = useId();
-  const years = rows.filter((r) => r.month.endsWith("-01")).map((r) => r.month);
+  const yearly = rows.length > 0 && !rows[0].month.includes("-");
+  const years = yearly ? rows.map((r) => r.month) : rows.filter((r) => r.month.endsWith("-01")).map((r) => r.month);
+  const hasCompare = rows.some((r) => r.state != null);
   const last = [...rows].reverse().find((r) => r.district != null);
 
   return (
@@ -99,13 +119,15 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
         <li>
           <span className={styles.keyDistrict} aria-hidden="true" />
           {districtLabel}
-          {last?.district != null ? ` (${fmt(last.district, format)} in ${monthName(last.month)})` : null}
+          {last?.district != null ? ` (${fmt(last.district, format)} in ${periodName(last.month, periodLabels)})` : null}
         </li>
-        <li>
-          <span className={styles.keyState} aria-hidden="true" />
-          California
-          {last?.state != null ? ` (${fmt(last.state, format)})` : null}
-        </li>
+        {hasCompare ? (
+          <li>
+            <span className={styles.keyState} aria-hidden="true" />
+            {compareLabel}
+            {last?.state != null ? ` (${fmt(last.state, format)})` : null}
+          </li>
+        ) : null}
       </ul>
 
       {showTable ? (
@@ -115,15 +137,15 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
               <tr>
                 <th scope="col">Month</th>
                 <th scope="col">{districtLabel}</th>
-                <th scope="col">California</th>
+                {hasCompare ? <th scope="col">{compareLabel}</th> : null}
               </tr>
             </thead>
             <tbody>
               {[...rows].reverse().map((r) => (
                 <tr key={r.month}>
-                  <th scope="row">{monthName(r.month)}</th>
+                  <th scope="row">{periodName(r.month, periodLabels)}</th>
                   <td>{r.district != null ? fmt(r.district, format) : "No data"}</td>
-                  <td>{r.state != null ? fmt(r.state, format) : "No data"}</td>
+                  {hasCompare ? <td>{r.state != null ? fmt(r.state, format) : "No data"}</td> : null}
                 </tr>
               ))}
             </tbody>
@@ -137,7 +159,7 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
               <XAxis
                 dataKey="month"
                 ticks={years}
-                tickFormatter={(m: string) => m.slice(0, 4)}
+                tickFormatter={(m: string) => (periodLabels?.[m] ? periodLabels[m] : m.slice(0, 4))}
                 tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
                 tickLine={false}
                 axisLine={{ stroke: GRID }}
@@ -149,7 +171,7 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
                 tickLine={false}
                 axisLine={false}
                 width={56}
-                domain={format === "percent" ? [0, "auto"] : ["auto", "auto"]}
+                domain={format === "dollars" ? ["auto", "auto"] : [0, "auto"]}
               />
               <Tooltip
                 content={(props) => (
@@ -157,6 +179,8 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
                     {...(props as TooltipContentProps<number, string>)}
                     format={format}
                     districtLabel={districtLabel}
+                    compareLabel={compareLabel}
+                    periodLabels={periodLabels}
                   />
                 )}
                 cursor={{ stroke: "var(--color-text-secondary)", strokeWidth: 1 }}
@@ -168,7 +192,7 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
                 stroke={STATE}
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
-                dot={false}
+                dot={yearly ? { r: 4, fill: STATE, stroke: "var(--color-card)", strokeWidth: 2 } : false}
                 activeDot={{ r: 4, stroke: "var(--color-card)", strokeWidth: 2 }}
                 isAnimationActive={false}
               />
@@ -179,7 +203,7 @@ export function TrendChart({ title, caption, districtLabel, rows, format }: Tren
                 strokeWidth={2}
                 strokeLinejoin="round"
                 strokeLinecap="round"
-                dot={false}
+                dot={yearly ? { r: 4, fill: DISTRICT, stroke: "var(--color-card)", strokeWidth: 2 } : false}
                 activeDot={{ r: 4, stroke: "var(--color-card)", strokeWidth: 2 }}
                 isAnimationActive={false}
               />

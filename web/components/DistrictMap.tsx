@@ -5,12 +5,15 @@ import type { ExpressionSpecification, Map as MlMap, MapLayerMouseEvent } from "
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CHAMBERS, CHAMBER_LABEL, coverageBbox, type ChamberKey } from "@/lib/districts";
+import { bucket } from "@/lib/metric-info";
 import { useChamber } from "./ChamberContext";
+import { useDistrictView } from "./DistrictView";
 import styles from "./DistrictMap.module.css";
 
 // Free, no-key basemap (OpenFreeMap, OpenStreetMap data). See docs/sources.md.
 const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const SOURCE = "boundaries";
+const ZIPS = "zips";
 
 // Design-system colors (mirrors styles/tokens.css; MapLibre needs literal values).
 const C = {
@@ -40,12 +43,31 @@ function layerIds(c: ChamberKey) {
     lineNoData: `${c}-line-nodata`,
     selected: `${c}-selected`,
     label: `${c}-label`,
+    zipFill: `zip-${c}-fill`,
+    zipLine: `zip-${c}-line`,
+    zipSelected: `zip-${c}-selected`,
   };
 }
+
+const ZIP_FILL: ExpressionSpecification = [
+  "match",
+  ["coalesce", ["feature-state", "b"], -1],
+  0, C.map1,
+  1, C.map2,
+  2, C.map3,
+  3, C.map4,
+  C.noData,
+];
 
 export function DistrictMap() {
   const router = useRouter();
   const { chamber, selected } = useChamber();
+  const { metric, zip, setZip, data } = useDistrictView();
+  // Map handlers are attached once, so they reach setZip through a ref.
+  const setZipRef = useRef(setZip);
+  useEffect(() => {
+    setZipRef.current = setZip;
+  });
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -137,7 +159,7 @@ export function DistrictMap() {
                 "fill-opacity": [
                   "case",
                   ["boolean", ["feature-state", "selected"], false],
-                  0.6,
+                  0,
                   0.85,
                 ],
               },
@@ -217,8 +239,65 @@ export function DistrictMap() {
             map.getCanvas().style.cursor = "";
           });
           map.on("click", ids.fill, (e: MapLayerMouseEvent) => {
+            // A click on a ZIP inside the open district selects the ZIP instead.
+            if (map.queryRenderedFeatures(e.point, { layers: [ids.zipFill] }).length) return;
             const id = e.features?.[0]?.properties?.id;
             if (typeof id === "string") router.push(`/district/${id}`);
+          });
+        }
+
+        // ZIP code pieces of the open district, shaded by the selected metric.
+        map.addSource(ZIPS, {
+          type: "vector",
+          url: `pmtiles://${window.location.origin}/data/zips.pmtiles`,
+          promoteId: "id",
+        });
+        for (const c of CHAMBERS) {
+          const ids = layerIds(c);
+          const none = ["==", ["get", "district"], ""] as ExpressionSpecification;
+          map.addLayer(
+            {
+              id: ids.zipFill,
+              type: "fill",
+              source: ZIPS,
+              "source-layer": `zip_${c}`,
+              layout: { visibility: "none" },
+              filter: none,
+              paint: { "fill-color": ZIP_FILL, "fill-opacity": 0.85 },
+            },
+            ids.selected,
+          );
+          map.addLayer(
+            {
+              id: ids.zipLine,
+              type: "line",
+              source: ZIPS,
+              "source-layer": `zip_${c}`,
+              layout: { visibility: "none" },
+              filter: none,
+              paint: { "line-color": "#ffffff", "line-width": 1 },
+            },
+            ids.selected,
+          );
+          map.addLayer(
+            {
+              id: ids.zipSelected,
+              type: "line",
+              source: ZIPS,
+              "source-layer": `zip_${c}`,
+              layout: { visibility: "none", "line-join": "round" },
+              filter: none,
+              paint: { "line-color": C.text, "line-width": 2.5 },
+            },
+            ids.label,
+          );
+          map.on("click", ids.zipFill, (e: MapLayerMouseEvent) => {
+            const z = e.features?.[0]?.properties?.zcta;
+            if (typeof z !== "string") return;
+            setZipRef.current((cur) => (cur === z ? null : z));
+          });
+          map.on("mouseenter", ids.zipFill, () => {
+            map.getCanvas().style.cursor = "pointer";
           });
         }
         setReady(true);
@@ -254,7 +333,10 @@ export function DistrictMap() {
     const map = mapRef.current;
     if (!ready || !map) return;
     for (const c of CHAMBERS) {
-      map.setFilter(layerIds(c).selected, ["==", ["get", "id"], selectedId ?? ""]);
+      const ids = layerIds(c);
+      map.setFilter(ids.selected, ["==", ["get", "id"], selectedId ?? ""]);
+      map.setFilter(ids.zipFill, ["==", ["get", "district"], selectedId ?? ""]);
+      map.setFilter(ids.zipLine, ["==", ["get", "district"], selectedId ?? ""]);
       map.removeFeatureState({ source: SOURCE, sourceLayer: c });
     }
     if (selected) {
@@ -268,6 +350,31 @@ export function DistrictMap() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, selectedId]);
+
+  // Shade the open district's ZIP codes by the selected metric.
+  const shadeMetric = data && !data.metrics.includes(metric) ? data.metrics[0] : metric;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !data || !selected) return;
+    const layer = `zip_${selected.chamber}`;
+    map.removeFeatureState({ source: ZIPS, sourceLayer: layer });
+    for (const z of data.zips) {
+      map.setFeatureState(
+        { source: ZIPS, sourceLayer: layer, id: `${data.districtId}~${z.zip}` },
+        { b: bucket(z.figures[shadeMetric], data.breaks[shadeMetric]) },
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, data, shadeMetric]);
+
+  // Outline the selected ZIP, and zoom to it.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    for (const c of CHAMBERS) {
+      map.setFilter(layerIds(c).zipSelected, ["==", ["get", "id"], zip && selectedId ? `${selectedId}~${zip}` : ""]);
+    }
+  }, [ready, zip, selectedId]);
 
   const regionLabel = selected
     ? `Map of ${selected.name}`

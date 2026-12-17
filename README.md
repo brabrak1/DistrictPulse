@@ -26,6 +26,8 @@ uv run python -m districtpulse.crosswalk    # 2020 blocks -> block group, ZIP an
 uv run python -m districtpulse.acs          # ACS poverty, income, rent burden (~400 MB download)
 uv run python -m districtpulse.unemployment # EDD monthly unemployment by district
 uv run python -m districtpulse.rents        # Zillow ZIP rents by district
+uv run python -m districtpulse.zips         # ZIP code map layer and ZIP figures
+uv run python -m districtpulse.requests311  # 311 requests, 5 cities (first run ~35 min; later runs fetch only changes)
 uv run pytest
 
 # 2. Run the site
@@ -35,7 +37,16 @@ npm run dev     # http://localhost:3000
 npm test
 ```
 
-The built boundary files in `web/public/data/` are committed, so the site runs without step 1.
+The built data files in `web/public/data/` are committed, so the site runs without step 1.
+
+## Automatic updates
+
+Two GitHub Actions workflows keep the data current once the repo is on GitHub:
+
+- `.github/workflows/data-311.yml`: daily, fetches new and changed 311 requests (status changes included) and commits `web/public/data/311.json`.
+- `.github/workflows/data-monthly.yml`: on the 22nd, rebuilds EDD unemployment, Zillow rents, ACS and ZIP figures and commits any changes.
+
+Both can also be run by hand from the Actions tab. An optional free Socrata app token (`SOCRATA_APP_TOKEN`, see `.env.example`) can be added as a repository secret. Once a year, when the Census Bureau publishes a new ACS 5-year release, bump `CURRENT` and `PREVIOUS` in `pipeline/districtpulse/acs.py`.
 
 ## Status
 
@@ -44,3 +55,4 @@ Built in phases; see the project spec.
 - Phase 1 (scaffold, boundaries, map, district search, chamber toggle) is complete.
 - Phase 2 (Census ACS baseline, population-weighted crosswalks, poverty and income stat boxes) is complete.
 - Phase 3 (EDD unemployment and Zillow rents by district, monthly trend charts) is complete.
+- Phase 4 (311 requests for Los Angeles, San Francisco, San Jose, Oakland and Sacramento; ZIP code map layer and area selection; click-a-number trend panel) is complete.

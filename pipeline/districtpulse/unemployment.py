@@ -128,8 +128,10 @@ def match_places(laus: pd.DataFrame) -> pd.DataFrame:
     return matched[~dup].drop(columns="latest").reset_index(drop=True)
 
 
-def build() -> dict:
-    laus = load_laus()
+def unit_counts(laus: pd.DataFrame):
+    """Blocks with a ``unit`` column (listed place or county remainder), and
+    monthly labor force and unemployed per unit. Returns (blocks, lf, un,
+    months, unmatched place names)."""
     blocks = add_units(load_blocks())
     blocks["county"] = blocks["block"].str[:5]
 
@@ -172,18 +174,34 @@ def build() -> dict:
     lf = pd.concat([plc_lf, bal_lf.set_axis("bal-" + bal_lf.index)]).fillna(0)
     un = pd.concat([plc_un, bal_un.set_axis("bal-" + bal_un.index)]).fillna(0)
 
+    return blocks, lf, un, months, unmatched
+
+
+def aggregate(blocks: pd.DataFrame, key: str, lf: pd.DataFrame, un: pd.DataFrame):
+    """Labor force and unemployed by ``key`` (a district or ``zcta`` column of
+    blocks), splitting each unit by 2020 population."""
+    months = list(lf.columns)
+    pieces = blocks.dropna(subset=[key]).groupby(["unit", key])["pop"].sum().reset_index()
+    pieces["w"] = pieces["pop"] / blocks.groupby("unit")["pop"].sum().reindex(pieces["unit"]).to_numpy()
+    pieces = pieces[pieces["w"] > 0]
+    d_lf = lf.reindex(pieces["unit"]).to_numpy() * pieces["w"].to_numpy()[:, None]
+    d_un = un.reindex(pieces["unit"]).to_numpy() * pieces["w"].to_numpy()[:, None]
+    group = pieces[key].to_numpy()
+    d_lf = pd.DataFrame(np.nan_to_num(d_lf), columns=months).groupby(group).sum()
+    d_un = pd.DataFrame(np.nan_to_num(d_un), columns=months).groupby(group).sum()
+    return d_lf, d_un
+
+
+def build() -> dict:
+    laus = load_laus()
+    blocks, lf, un, months, unmatched = unit_counts(laus)
+
     state = laus[laus["type"] == "State"].set_index("month").sort_index()
     state_rate = (state["unemp"] / state["lf"]).reindex(months)
 
     districts: dict[str, dict] = {}
     for ch in CHAMBERS:
-        pieces = blocks.groupby(["unit", ch.key])["pop"].sum().reset_index()
-        pieces["w"] = pieces["pop"] / pieces.groupby("unit")["pop"].transform("sum")
-        pieces = pieces[pieces["w"] > 0]
-        d_lf = (lf.reindex(pieces["unit"]).to_numpy() * pieces["w"].to_numpy()[:, None])
-        d_un = (un.reindex(pieces["unit"]).to_numpy() * pieces["w"].to_numpy()[:, None])
-        d_lf = pd.DataFrame(np.nan_to_num(d_lf), columns=months).groupby(pieces[ch.key].to_numpy()).sum()
-        d_un = pd.DataFrame(np.nan_to_num(d_un), columns=months).groupby(pieces[ch.key].to_numpy()).sum()
+        d_lf, d_un = aggregate(blocks, ch.key, lf, un)
         rate = d_un / d_lf
         for district in rate.index:
             districts[district] = summarize(rate.loc[district], d_lf.loc[district])

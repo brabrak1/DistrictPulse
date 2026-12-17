@@ -90,6 +90,56 @@ Verified 2026-12-16.
   - The rent is shown only when ZIPs with data hold at least 50% of the district's renters.
   - The series is chain-linked month to month over matched ZIPs and anchored to the latest month.
 
+## 311 service requests (Phase 4)
+
+Verified 2026-12-16. Pipeline: `pipeline/districtpulse/requests311.py`. Category mapping: `config/311_categories.yaml`. Every raw type seen, and what it mapped to: `docs/311_category_map.csv`.
+
+| City | Source | Fields used | Update | Terms |
+| --- | --- | --- | --- | --- |
+| Los Angeles | data.lacity.org, "MyLA311 Cases 2026" (`2cy6-i7zn`) and "MyLA311 Cases March 2025 to December 2025" (`73a2-6ar5`) | `casenumber`, `createddate`, `closeddate`, `systemmodstamp`, `status`, `type`, `geolocation__latitude__s/longitude__s` | about every 20 minutes | CC0. Credit: City of Los Angeles (MyLA311) |
+| San Francisco | data.sf.gov (formerly data.sfgov.org), "311 Cases" (`vw6y-z8j6`) | `service_request_id`, `requested_datetime`, `closed_date`, `updated_datetime`, `status_description`, `status_notes`, `service_name`, `service_subtype`, `lat`, `long`, `source` | nightly | PDDL. Credit: San Francisco 311 |
+| San Jose | data.sanjoseca.gov, "311 Service Request Data", one resource per year (CKAN `datastore_search`) | `Incident_ID`, `Date Created`, `Date Last Updated`, `Status`, `Service Type`, `Category`, `Latitude`, `Longitude` | daily | CC0 |
+| Oakland | data.oaklandca.gov, "OAK 311" (`quth-gb8e`) | `requestid`, `datetimeinit`, `datetimeclosed`, `status`, `reqcategory`, `description`, `srx`, `sry` | weekly since Sept. 2026, about 2 weeks behind | Public domain. Credit: City of Oakland |
+| Sacramento | ArcGIS FeatureServer `SalesForce311_View/FeatureServer/0` (services5.arcgis.com) | `ReferenceNumber`, `DateCreated`, `DateClosed`, `DateUpdated`, `PublicStatus`, `CategoryLevel1/2`, geometry (`outSR=4326`) | real time | **No license stated.** The portal disclaimer says data is provided as is. Credited to the City of Sacramento. Confirm reuse with sacgis@cityofsacramento.org before a wide launch. |
+
+- **Daily updates:** after the first full download (about 18 months of history), each run fetches only changed rows and upserts them by id, so status changes are captured.
+  - LA, SF and Oakland use Socrata's `:updated_at`.
+  - Sacramento uses `DateUpdated`.
+  - San Jose can't filter by date on the server, so its current year is re-downloaded in full. Its earlier years are frozen after year end.
+  - The schedule is `.github/workflows/data-311.yml`, which runs once the repo is on GitHub. EDD, Zillow, ACS and ZIP figures refresh monthly via `.github/workflows/data-monthly.yml`.
+  - A free Socrata app token (`SOCRATA_APP_TOKEN`) is optional.
+- **Excluded:**
+  - LA: Information-Only, Feedback, Program Research, Service Not Complete (follow-ups), cancelled, duplicates.
+  - SF: test records, duplicates (`status_notes` starting `case_is_a_duplicate`), feedback and information types.
+  - Sacramento: Information, Non City, Review, Escalation, Web Form, Utility Billing and customer-service queues.
+  - Oakland: cancelled.
+- **Quirks handled:**
+  - SF `closed_date` runs an hour past `updated_datetime` on about half of daylight-time closures; the last update is used instead.
+  - LA "Reported" encampment cases carry a closed date while open, so status decides whether a request is closed.
+  - San Jose has no closed date, so the last update of a closed request is used.
+  - San Jose publishes no location for about half of its requests (mostly bulky pickups and bins). Those requests can't be placed and are left out.
+- **Response time:**
+  - Requests closed within an hour of opening are left out. They were closed on intake: referred, duplicate, or no action.
+  - In the 90 days to Dec. 16, 2026, that was 45% of San Jose's closed requests, 19% of San Francisco's, 14% of Sacramento's, 7% of LA's and 1% of Oakland's.
+  - Leaving them out moved citywide medians from 0.6 to 2.0 days in San Jose (located requests only), 0.5 to 0.8 in San Francisco, and 2.9 to 4.9 in Sacramento.
+- **San Jose coverage:**
+  - Bulky item pickups have no location at all (0 of 135,000), and about half of garbage and recycling requests lack one. These are among the city's largest and slowest request types (bulky pickup median 12.7 days).
+  - San Jose district and citywide figures therefore leave them out, and the site says so wherever San Jose figures appear.
+- **Placement:**
+  - Each request's point is matched to the district it falls in (point-in-polygon, unclipped TIGER 2026 districts) and its 2020 ZCTA.
+  - Only points inside the city (TIGER 2025 places, `tl_2025_06_place.zip`, with 100 m of slack) count.
+
+## ZIP code areas (Phase 4)
+
+- **Boundaries:** https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip (66 MB, public domain).
+  - Each ZIP is intersected with each district to make `web/public/data/zips.pmtiles`.
+  - Slivers smaller than 0.25 km² that have no 2020 residents are dropped.
+- **ZIP figures** (`web/public/data/zips.json`):
+  - ACS 2020–2024 ZCTA rows from the same summary files as Phase 2. Poverty is shown only when its MOE is at most 10 points.
+  - Zillow ZORI as published.
+  - Unemployment estimated from EDD as for districts.
+  - 311 by point-in-polygon.
+
 ## Basemap
 
 | Service | URL | Terms |

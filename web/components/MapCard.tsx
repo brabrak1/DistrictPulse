@@ -1,6 +1,7 @@
 "use client";
 
 import { CHAMBER_LABEL } from "@/lib/districts";
+import { AreaPanel } from "./AreaPanel";
 import { useChamber } from "./ChamberContext";
 import { DistrictMap } from "./DistrictMap";
 import styles from "./MapCard.module.css";
@@ -33,7 +34,12 @@ export function MapCard() {
           County line
         </li>
       </ul>
-      <p className={styles.hint}>Click a district on the map to open it.</p>
+      <p className={styles.hint}>
+        {selected
+          ? "Pick a ZIP code on the map or below to see its numbers. Click another district to open it."
+          : "Click a district on the map to open it."}
+      </p>
+      {selected ? <AreaPanel /> : null}
     </section>
   );
 }

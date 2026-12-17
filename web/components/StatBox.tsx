@@ -20,6 +20,12 @@ export interface StatBoxProps {
   source: string;
 }
 
+interface SelectableProps {
+  /** When given, the box is a toggle button that selects its metric. */
+  onSelect?: () => void;
+  selected?: boolean;
+}
+
 const STATUS_TEXT: Record<ChangeStatus, string> = {
   improving: "improving",
   worsening: "worsening",
@@ -44,26 +50,41 @@ function Arrow({ direction }: { direction: "up" | "down" | "flat" }) {
   );
 }
 
-export function StatBox({ label, value, change, comparison, source }: StatBoxProps) {
-  return (
-    <article className={styles.box}>
-      <h3 className="label">{label}</h3>
-      <p className={styles.value}>{value}</p>
+export function StatBox({ label, value, change, comparison, source, onSelect, selected }: StatBoxProps & SelectableProps) {
+  const body = (
+    <>
+      {onSelect ? <span className="label">{label}</span> : <h3 className="label">{label}</h3>}
+      <span className={styles.value}>{value}</span>
       {change ? (
-        <p className={`${styles.change} ${styles[change.status]}`}>
+        <span className={`${styles.change} ${styles[change.status]}`}>
           <Arrow direction={change.direction} />
           <span>
             {change.direction === "up" ? "Up" : change.direction === "down" ? "Down" : "No change"}{" "}
             {change.direction === "flat" ? null : change.amount} {change.since}
             {change.status === "no-clear-change" && change.note ? `, ${change.note}` : null}
           </span>
-          <span className="visually-hidden">, {STATUS_TEXT[change.status]}</span>
-        </p>
+          {change.status === "no-clear-change" && change.note ? null : (
+            <span className="visually-hidden">, {STATUS_TEXT[change.status]}</span>
+          )}
+        </span>
       ) : null}
-      <p className={styles.comparison}>{comparison}</p>
-      <p className={styles.source}>{source}</p>
-    </article>
+      <span className={styles.comparison}>{comparison}</span>
+      <span className={styles.source}>{source}</span>
+    </>
   );
+  if (onSelect) {
+    return (
+      <button
+        type="button"
+        className={`${styles.box} ${styles.selectable}`}
+        aria-pressed={selected}
+        onClick={onSelect}
+      >
+        {body}
+      </button>
+    );
+  }
+  return <article className={styles.box}>{body}</article>;
 }
 
 export function StatBoxSkeleton() {

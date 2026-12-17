@@ -1,0 +1,78 @@
+# Monthly refresh: EDD unemployment, Zillow rents, and the ZIP code figures
+# built from them. Commits any changed files in web/public/data.
+#
+# Census ACS is yearly: when a new 5-year release comes out (usually
+# December), bump CURRENT and PREVIOUS in pipeline/districtpulse/acs.py and
+# run this workflow by hand; it rebuilds ACS every time.
+name: Monthly data
+
+on:
+  schedule:
+    - cron: "0 16 22 * *" # the 22nd, after EDD's local-area release and Zillow's mid-month update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-monthly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install tippecanoe
+        working-directory: .
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential libsqlite3-dev zlib1g-dev
+          git clone --depth 1 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
+          make -C /tmp/tippecanoe -j"$(nproc)" && sudo make -C /tmp/tippecanoe install
+
+      # Downloads and the 2020 block crosswalk (about 1.1 GB) persist in the
+      # Actions cache. On a cache miss they're rebuilt (about 30 minutes).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/raw
+            data/build
+          key: data-monthly-${{ github.run_id }}
+          restore-keys: data-monthly-
+
+      - run: uv sync --frozen
+
+      - name: Boundaries and crosswalk (only when not cached)
+        run: |
+          if [ ! -f ../data/build/blocks.parquet ]; then
+            uv run python -m districtpulse.boundaries
+            uv run python -m districtpulse.crosswalk
+          fi
+
+      - run: uv run python -m districtpulse.acs
+      - run: uv run python -m districtpulse.unemployment
+      - run: uv run python -m districtpulse.rents
+      - run: uv run python -m districtpulse.zips
+      - run: uv run pytest -q
+
+      - name: Commit if changed
+        working-directory: .
+        run: |
+          git add web/public/data
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git -c user.name="district-pulse-bot" -c user.email="actions@users.noreply.github.com" \
+              commit -m "Monthly data update"
+            git pull --rebase
+            git push
+          fi

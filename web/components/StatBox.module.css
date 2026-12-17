@@ -9,6 +9,29 @@
   background: var(--color-card);
 }
 
+.selectable {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.selectable:hover {
+  border-color: var(--color-map-4);
+}
+
+.selectable:active {
+  background: var(--color-highlight);
+}
+
+.selectable[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  background: var(--color-highlight);
+}
+
 .value {
   font: 700 var(--type-stat-size) / var(--type-stat-line) var(--font-heading);
   color: var(--color-text);

@@ -1,0 +1,145 @@
+# 311 request categories shared across cities.
+#
+# Each city names its request types differently. Every raw type is matched
+# against that city's rules below, top to bottom; the first rule with a
+# matching keyword wins. Keywords are case-insensitive substrings of the
+# city's raw type text (the "raw" field described per city). Anything that
+# matches no rule is "Other".
+#
+# `exclude` drops calls that aren't service requests (information calls,
+# referrals to other agencies, internal review queues), so they don't count
+# toward request volume or response times.
+#
+# The pipeline writes every raw type it has seen, with the category it was
+# mapped to, to docs/311_category_map.csv. Check that file after editing.
+
+categories:
+  - Bulky item pickup
+  - Illegal dumping
+  - Graffiti removal
+  - Encampment
+  - Abandoned vehicle
+  - Streetlight out
+  - Pothole
+  - Street and sidewalk repair
+  - Trash and recycling
+  - Trees
+  - Storm drains and sewers
+  - Traffic signs and signals
+  - Parking
+  - Other
+
+cities:
+  san_jose:
+    raw: "Service Type / Category"
+    exclude: ["Community WiFi", "Start New Services", "Eviction Prevention"]
+    rules:
+      Bulky item pickup: ["Junk pickup"]
+      Illegal dumping: ["Illegal Dumping"]
+      Graffiti removal: ["Graffiti"]
+      Encampment: ["Encampment"]
+      Abandoned vehicle: ["Abandoned Vehicle", "Vehicle Concerns"]
+      Streetlight out: ["Streetlight"]
+      Pothole: ["Pothole"]
+      Trash and recycling: ["RGR", "Container Issues", "Missed Collection", "Garbage and Recycling", "Street Sweeping"]
+      Storm drains and sewers: ["Storm/Sewer"]
+
+  oakland:
+    raw: "description"
+    exclude: ["Parking - Refund", "EBMUD", "Volunteer - Community Bag Pick Up"]
+    rules:
+      Bulky item pickup: ["Bulky Services"]
+      Illegal dumping: ["Illegal Dumping"]
+      Graffiti removal: ["Graffiti"]
+      Encampment: ["Homeless Encampment"]
+      Abandoned vehicle: ["Abandoned Vehicle"]
+      Streetlight out: ["Street Light - Outage", "Park - Lighting"]
+      Pothole: ["Potholes"]
+      Street and sidewalk repair: ["Streets", "Sidewalk", "Curb & Gutter", "Pavement"]
+      Trash and recycling: ["Trash", "Recycl", "Litter", "Street Cleaning", "Compost"]
+      Trees: ["Tree "]
+      Storm drains and sewers: ["Storm Drain", "Sewer", "Drainage", "Pooling Water"]
+      Traffic signs and signals: ["Traffic", "Signal", "TE - "]
+      Parking: ["Parking"]
+
+  sacramento:
+    raw: "CategoryLevel1 / CategoryLevel2"
+    # Information-only and internal queues make up about a third of calls.
+    exclude:
+      - "Other / Information"
+      - "Other / Non City"
+      - "Review /"
+      - "Escalation /"
+      - "Web Form /"
+      - "Community Tag /"
+      - "Utility Billing /"
+      - "Business Resources /"
+      - "Recycle Guide or Dump Coupon"
+      - "Customer Service"
+      - "Duplicate Request"
+    rules:
+      Bulky item pickup: ["Scheduled Services", "Bulky"]
+      Illegal dumping: ["Illegal Dumping", "Junk & Debris"]
+      Graffiti removal: ["Graffiti"]
+      Encampment: ["Homeless Camp", "Unhoused"]
+      Abandoned vehicle: ["Vehicle On Street", "Abandoned Vehicle"]
+      Streetlight out: ["Relamp", "Street Lighting"]
+      Pothole: ["Pothole"]
+      Street and sidewalk repair: ["Street Maintenance", "Sidewalk", "Streets / General"]
+      Trash and recycling: ["Solid Waste"]
+      Trees: ["Urban Forestry"]
+      Storm drains and sewers: ["Drains", "Sewer"]
+      Traffic signs and signals: ["Traffic Signals", "Signs and Markings", "Traffic Investigation"]
+      Parking: ["Parking"]
+
+  los_angeles:
+    raw: "type"
+    # Information-Only, Feedback, Program Research and "Service Not Complete"
+    # (a follow-up on an earlier case) are also filtered out when downloading.
+    exclude: ["Information-Only", "Feedback", "Program Research", "Service Not Complete", "Searchlight", "Taxi Complaints"]
+    rules:
+      Bulky item pickup: ["Item Pickups"]
+      Illegal dumping: ["Illegal Dumping"]
+      Graffiti removal: ["Graffiti", "Illegal Sign Removal"]
+      Encampment: ["Homeless Encampment"]
+      Abandoned vehicle: ["Abandoned Vehicle"]
+      Streetlight out: ["Streetlight Repair", "Streetlight ADA"]
+      Pothole: ["Pothole"]
+      Street and sidewalk repair: ["Street Pavement", "Sidewalk", "Curb Issues", "General Street Inspection", "Guard/Warning Rail", "Median Island"]
+      Trash and recycling: ["Street Receptacles", "Street Sweeping", "Dead Animal", "Park Cleanliness"]
+      Trees: ["Tree "]
+      Storm drains and sewers: ["Flooding", "Watershed", "Illegal Discharge", "Land/Mud Slide"]
+      Traffic signs and signals: ["Traffic", "Bus Stop Parking Sign"]
+      Parking: ["Parking"]
+
+  san_francisco:
+    raw: "service_name / service_subtype"
+    exclude:
+      - "Information Reports"
+      - "Muni Service Feedback"
+      - "Muni Employee Feedback"
+      - "Citations"
+      - "RPP "
+      - "Taxi Compliment"
+      - "OOC Feedback"
+      - "Volunteer Programs"
+      - "Internal SR"
+      - "Records Request"
+      - "Waitlist Request"
+      - "Temporary Sign Applications"
+      - "Charging Station Site Nomination"
+    rules:
+      Bulky item pickup: ["bulky"]
+      # SF's largest type: items left on streets and sidewalks for Public Works to remove.
+      Illegal dumping: ["Street and Sidewalk Cleaning"]
+      Graffiti removal: ["Graffiti", "Illegal Postings"]
+      Encampment: ["Encampment"]
+      Abandoned vehicle: ["abandoned_vehicle"]
+      Streetlight out: ["Streetlights"]
+      Pothole: ["pavement_defect", "pothole"]
+      Street and sidewalk repair: ["Street Defect", "Sidewalk and Curb", "Blocked Street and Sidewalk"]
+      Trash and recycling: ["Litter Receptacle"]
+      Trees: ["Tree Maintenance"]
+      Storm drains and sewers: ["Sewer"]
+      Traffic signs and signals: ["Traffic Signs", "traffic_signal"]
+      Parking: ["Parking Enforcement"]

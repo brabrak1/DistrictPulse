@@ -1,0 +1,17 @@
+.hint {
+  margin-top: 8px;
+}
+
+/* 3 x 2 on wide screens, 2 columns in between, 1 on phones. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.chartPanel {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: var(--border);
+}
