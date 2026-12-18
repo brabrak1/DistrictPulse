@@ -310,6 +310,43 @@ export default function Methodology() {
         </p>
       </section>
 
+      <section id="federal-projects">
+        <h2 className="section-heading">Federal projects</h2>
+        <p>
+          Federal projects are Community Project Funding, the House&apos;s name
+          for earmarks: money in an appropriations law for a specific local
+          project at a member&apos;s request. Each law comes with disclosure
+          tables naming every project, its amount and the House and Senate
+          members who requested it. District Pulse reads those tables for
+          fiscal years 2022 onward, keeps California projects with at least
+          one California House requester, and names each member with the
+          district they held when the law passed. Fiscal year 2025 had no
+          earmarks, because that year ran on a full-year continuing
+          resolution. For fiscal year 2027, only the Military Construction and
+          Veterans Affairs law has passed so far. Amounts are what the law
+          provided, not what was requested; for energy and water projects it
+          is the amount Congress added.
+        </p>
+        <p>
+          Members were elected under the 2011 and 2021 maps, so a
+          member&apos;s old district number says little about where a project
+          is under today&apos;s map. District Pulse places each project by
+          where it is instead: the recipient&apos;s street address from the
+          member&apos;s request, found with the Census Geocoder, or failing
+          that a city or county named in the project, the same way as state
+          projects. A project at an address appears in the one district that
+          contains it. A House district&apos;s page also lists other projects
+          its current member requested that now lie elsewhere. This matching is
+          automatic and can be wrong; every project links to its disclosure
+          table.
+        </p>
+        <p>
+          The fiscal year 2026 Homeland Security table is a scanned image with
+          no text, so its California rows were typed in by hand from the
+          table.
+        </p>
+      </section>
+
       <section id="census">
         <h2 className="section-heading">Census figures: poverty and income</h2>
         <p>

@@ -46,6 +46,13 @@ AMBIGUOUS = {
 }
 
 
+# A city name followed by one of these names a region or landmark, not the city.
+FEATURE_WORDS = {
+    "valley", "river", "basin", "bay", "mountains", "mountain", "gardens", "delta", "harbor",
+    "watershed", "creek", "estuary", "slough", "lagoon", "wash", "foothills",
+}
+
+
 @dataclass(frozen=True)
 class Place:
     name: str
@@ -82,6 +89,9 @@ class Gazetteer:
         for key, options in places.items():
             best = sorted(options, key=lambda o: o["kind"] not in ("city", "town"))[0]
             self.places[key] = Place(best["name"], best["kind"], best["districts"])
+        # Census names Ventura "San Buenaventura (Ventura)"; the city's own name is the first part.
+        if "sanbuenaventuraventura" in self.places:
+            self.places.setdefault("sanbuenaventura", self.places["sanbuenaventuraventura"])
         self.counties: dict[str, Place] = counties
         # city -> normalized name -> [Place, ...] (an alias can cover several neighborhoods)
         self.hoods: dict[str, dict[str, list[Place]]] = {}
@@ -182,6 +192,12 @@ class Gazetteer:
             add(self._longest_prefix(_words(m.group(1)), self.counties))
         for m in re.finditer(r"((?:[A-Z][\w.'’\-]*\s){1,4})County\b", text):
             add(self._longest_suffix(_words(m.group(1)), self.counties))
+        # "Guerneville, CA": a place name followed by the state is a place, even a one-word CDP.
+        for m in re.finditer(r"((?:[A-Z][\w.'’\-]*\s?){1,4}),\s*(?:CA|California)\b", text):
+            p = self._longest_suffix(_words(m.group(1)), self.places)
+            if p and p not in found:
+                found.append(p)
+                cities.append(p)
         if found:
             # A named city is more specific than its county.
             return cities or found
@@ -203,6 +219,8 @@ class Gazetteer:
                     continue
                 if p.kind == "CDP" and n == 1:
                     continue  # one-word CDP names are too often something else
+                if i + n < len(words) and words[i + n].lower() in FEATURE_WORDS:
+                    continue  # "San Fernando Valley", "Los Angeles River": a region, not the city
                 add(p)
                 step = n  # don't match "Los Angeles" again inside "East Los Angeles"
                 break

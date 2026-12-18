@@ -135,6 +135,7 @@ def gaz() -> Gazetteer:
         "sacramento": [{"name": "Sacramento", "kind": "city", "districts": d("ad-7")}],
         "bell": [{"name": "Bell", "kind": "city", "districts": d("ad-64")}],
         "lincoln": [{"name": "Lincoln", "kind": "city", "districts": d("ad-5")}],
+        "guerneville": [{"name": "Guerneville", "kind": "CDP", "districts": d("ad-2")}],
     }
     counties = {
         "losangeles": Place("Los Angeles County", "county", {"ad": [["ad-52", 0.04]]}),
@@ -162,6 +163,11 @@ def test_places_fallback_names():
     # Ambiguous names only count after "City of".
     assert g.find("for the Lincoln Heights Senior Center.") == []
     assert g.find("for a grant to the California Museum.") == []
+    # A city name followed by a landform is a region.
+    assert g.find("for San Francisco Bay Trail gap closure") == []
+    # One-word CDPs count only with the state after them.
+    assert g.find("for the Guerneville library") == []
+    assert [p.name for p in g.find("West County Health Centers, Inc., Guerneville, CA for facilities")] == ["Guerneville"]
 
 
 def test_districts_for_merges_places():

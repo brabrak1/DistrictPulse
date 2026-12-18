@@ -1,0 +1,47 @@
+# Federal Community Project Funding (House earmarks) enacted into law, by fiscal year.
+# Tables: the disclosure tables from each law's joint explanatory statement, as posted on the
+# Senate Appropriations Committee's "Funded Projects" pages. Public domain (U.S. government works).
+# Requests: the House Appropriations Committee's consolidated member-request spreadsheets,
+# used for recipient addresses. Rows typed in by hand are in federal_cpf_manual.csv.
+senate_base: https://www.appropriations.senate.gov/wp-content/uploads/media/doc/
+house_base: https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/
+years:
+  2022:
+    law: P.L. 117-103
+    enacted: 2022-03-15
+    tables: [AG_CDS_003.PDF, CJS_CDS_V6.pdf, Defense_CDS.pdf, EW_CDSV5.pdf, FSGG_CDS_V3.PDF,
+             HOMELAND_CDS_V2.PDF, INT_CDS_V5.PDF, "LHHS_CDS_V3 (GPO Turn 3-5).pdf", MilCon_CDS.pdf, THUD_CDS_V6.PDF]
+    requests: https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/documents/Community%20Project%20Funding%20Request%20Table%20-%2006222021.csv_.xlsx
+  2023:
+    law: P.L. 117-328
+    enacted: 2022-12-29
+    tables: [AG_DISCL_FINAL.pdf, CJS_DISCL_20221218.pdf, EW_DISCL_20221206_3.pdf, FSGG_DISCL_20221206.pdf,
+             HOMELAND_DISCL_20221217.pdf, INTERIOR_DISCL_20221218.pdf, LHHS_DISCL_20221218_2.pdf,
+             MILCON_DISCL_20221217.pdf, THUD_DISCL_20221216.pdf]
+    requests: https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/documents/FY23%20CPF%20Requests%202022-06-06.xlsx
+  2024:
+    law: P.L. 118-42 and 118-47
+    enacted: 2024-03-09
+    tables: [fy24_ag-fda_cds_table.pdf, fy24_cjs_cds_table_updated.pdf, fy24_ewd_cds_table_updated.pdf,
+             fy24_interior_cds_table_updated.pdf, fy24_mcva_cds_table_updated.pdf, fy24_thud_cds_table_updated.pdf,
+             fy24_thud_cds_addendum.pdf, fy24_fsgg_cds_table.pdf, fy24_homeland_security_cds_table.pdf,
+             fy24_lhhs_cds_table.pdf]
+    requests: FY%202024%20House%20CPF%20Requests%202023-04-27%20%28430pm%29.xlsx
+  2025:
+    law: P.L. 119-4
+    enacted: 2025-03-15
+    none: The full-year continuing resolution for fiscal year 2025 funded no earmarks.
+  2026:
+    law: P.L. 119-37, 119-74, 119-75 and 119-86
+    enacted: 2025-11-12
+    tables: [fy26_ag_cds_public_law.pdf, fy26_mcva_cds_public_law.pdf, fy26_cjs_cds_public_law.pdf,
+             fy26_ewd_cds_public_law.pdf, fy26_interior_cds_public_law.pdf, fy26_fsgg_cds_public_law.pdf,
+             fy26_lhhs_cds_public_law.pdf, fy26_thud_cds_public_law.pdf]
+    thousands: [fy26_mcva_cds_public_law.pdf]
+    requests: evo-media-document/fy26-house-cpf-consolidated.xlsx
+  2027:
+    law: P.L. 119-163
+    note: Only the Military Construction and Veterans Affairs law has passed so far; the rest of the year runs on a continuing resolution.
+    enacted: 2026-12-12
+    tables: []
+    requests: evo-media-document/consolidated-table-of-fy27-cpf-requests.xlsx

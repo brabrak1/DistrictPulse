@@ -24,9 +24,15 @@ const FEATURES = [
   },
   {
     title: "Read what's changing",
-    status: "Partly available",
+    status: "Available now",
     available: true,
-    body: "A short written report on what moved recently, such as a spike in 311 requests or rents rising faster than elsewhere. A list of state budget projects located in the district is coming.",
+    body: "A short written report on what moved recently, such as a spike in 311 requests or rents rising faster than elsewhere.",
+  },
+  {
+    title: "See projects funded there",
+    status: "Available now",
+    available: true,
+    body: "State budget projects in each Senate and Assembly district since 2017, and federal earmarks in each U.S. House district since 2022, with the member of Congress who requested each.",
   },
 ];
 

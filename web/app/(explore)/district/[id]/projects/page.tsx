@@ -28,7 +28,7 @@ export async function generateMetadata({
   const d = districtById[id];
   if (!d) return { title: "District not found" };
   if (d.chamber === "ca") {
-    const list = federalProjectsFor(d.id);
+    const list = federalProjectsFor(d.id).inDistrict;
     return {
       title: `Federal projects in ${d.name} (${d.label})`,
       description: `${list.length} Community Project Funding awards in ${d.name}, worth ${formatDollars(total(list))}, with the member of Congress who requested each.`,
@@ -88,8 +88,10 @@ async function ProjectsContent({ params }: { params: Promise<{ id: string }> }) 
         {d.chamber === "ca" ? (
           <p className={styles.intro}>
             Community Project Funding: money Congress set aside for specific
-            local projects at a member&apos;s request. Each project shows the
-            member of Congress who asked for it.
+            local projects at a House member&apos;s request, in the laws for
+            fiscal years {projects.federal?.years[0]} through{" "}
+            {projects.federal?.years.at(-1)}. Each project shows the member of
+            Congress who asked for it, and the district they held then.
           </p>
         ) : (
           <p className={styles.intro}>

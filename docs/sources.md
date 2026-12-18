@@ -233,6 +233,35 @@ Verified 2026-12-16.
 
 Each neighborhood is given the share of its 2020 residents in each district from the Census blocks inside it (`districtpulse.neighborhoods`). Names too generic to find in text ("Central", "Mission", "Marina") are skipped; names found in both cities, like Chinatown, count only when the bill also names the city.
 
+## Federal Community Project Funding (Phase 7)
+
+- **Enacted projects:** the Community Project Funding / Congressionally Directed Spending disclosure tables
+  published with each appropriations law, as PDFs on the Senate Appropriations Committee's "Funded Projects"
+  pages, `https://www.appropriations.senate.gov/wp-content/uploads/media/doc/<file>.pdf`. File names by fiscal
+  year are in `config/federal_cpf.yaml`. Checked 2026-12-17.
+  - FY2022 P.L. 117-103, FY2023 P.L. 117-328, FY2024 P.L. 118-42 and 118-47 (the "updated" tables, as printed
+    in the Congressional Record, where both exist), FY2026 P.L. 119-37, 119-74, 119-75 and 119-86.
+  - FY2025: no earmarks (P.L. 119-4 was a full-year continuing resolution).
+  - FY2027: only Military Construction-VA (P.L. 119-163) is enacted; its one California House project is
+    typed into `config/federal_cpf_manual.csv` from the House committee's table.
+  - The FY2026 Homeland Security table (`fy26_hls_cds.pdf`) is a scanned image with no text layer; its 24
+    California House rows were typed in by hand into `config/federal_cpf_manual.csv` (2026-12-17).
+  - Format quirks: some pages are rotated, so tables come out transposed; FY2026 Military Construction is in
+    thousands of dollars; Energy and Water tables list the budget request, the additional amount and the total,
+    and the earmark is the additional amount.
+  - Terms: U.S. government works, public domain.
+- **Member requests (for addresses):** the House Appropriations Committee's consolidated request spreadsheets
+  (.xlsx), FY2022 and FY2023 from democrats-appropriations.house.gov, FY2024 onward from appropriations.house.gov;
+  URLs in `config/federal_cpf.yaml`. FY2022 and FY2024 onward give the recipient's address; FY2023's gives none.
+  Public domain. Matched to enacted rows by member, recipient and project words, and amount.
+- **Members:** unitedstates/congress-legislators, `legislators-current.json` and `legislators-historical.json`
+  (CC0), to match last names in the tables to the California members serving on each law's enactment date.
+- **Geocoding:** Census Geocoder batch endpoint
+  (`https://geocoding.geo.census.gov/geocoder/locations/addressbatch`, benchmark Public_AR_Current), free, no key;
+  results cached in `data/raw/cpf/geocoded.csv`. Points are placed in the TIGER 2026 district polygons.
+- **Software note:** tables are read with PyMuPDF (AGPL-3.0). It runs only in the data pipeline and is not
+  shipped with the site.
+
 ## Basemap
 
 | Service | URL | Terms |

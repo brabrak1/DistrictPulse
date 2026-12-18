@@ -11,6 +11,7 @@ from datetime import date
 
 from .paths import REPO
 from .project_places import Gazetteer
+from .projects_federal import federal_block
 from .projects_state import FIRST_ACT, collect, records
 
 OUT = REPO / "web" / "data" / "projects.json"
@@ -31,12 +32,7 @@ def build() -> dict:
             "projects": state,
         },
     }
-    try:
-        from .projects_federal import federal_block
-
-        out["federal"] = federal_block()
-    except ImportError:
-        pass
+    out["federal"] = federal_block(gazetteer)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
     return out
@@ -48,7 +44,8 @@ if __name__ == "__main__":
     print(f"state: {len(s)} projects, {out['state']['firstYear']}-{out['state']['lastYear']}, as of {out['state']['asOf']}")
     print("  with a place:", sum(r["level"] == "place" for r in s), "county only:", sum(r["level"] == "county" for r in s),
           "no place:", sum(r["level"] is None for r in s))
-    if "federal" in out:
-        f = out["federal"]["projects"]
-        print(f"federal: {len(f)} projects")
+    f = out["federal"]["projects"]
+    print(f"federal: {len(f)} projects, FY{out['federal']['years'][0]}-{out['federal']['years'][-1]}")
+    print("  at an address:", sum(r["level"] == "point" for r in f), "place:", sum(r["level"] == "place" for r in f),
+          "county:", sum(r["level"] == "county" for r in f), "nowhere:", sum(r["level"] is None for r in f))
     print(f"{OUT.stat().st_size / 1e6:.1f} MB")

@@ -36,6 +36,8 @@ uv run python -m districtpulse.cities       # the six city pages: districts, cit
 uv run python -m districtpulse.lookup       # district shapes, places and ZIPs for search (web/data/)
 uv run python -m districtpulse.legislators  # who represents each district, with portraits
 uv run python -m districtpulse.insights     # written insights from config/insight_rules.json
+uv run python -m districtpulse.neighborhoods # LA and SF neighborhoods, for placing projects
+uv run python -m districtpulse.projects     # state budget projects and federal earmarks (web/data/projects.json)
 uv run pytest
 
 # 2. Run the site
@@ -52,7 +54,7 @@ The built data files in `web/public/data/` are committed, so the site runs witho
 Two GitHub Actions workflows keep the data current once the repo is on GitHub:
 
 - `.github/workflows/data-311.yml`: daily, fetches new and changed 311 requests (status changes included) and commits `web/public/data/311.json`, then refreshes legislators and the written insights.
-- `.github/workflows/data-monthly.yml`: on the 22nd, rebuilds EDD unemployment, Zillow rents, ACS and ZIP figures, insurance non-renewals, housing permits, the city pages and the written insights, and commits any changes.
+- `.github/workflows/data-monthly.yml`: on the 22nd, rebuilds EDD unemployment, Zillow rents, ACS and ZIP figures, insurance non-renewals, housing permits, the city pages, state and federal projects and the written insights, and commits any changes.
 
 Both can also be run by hand from the Actions tab. An optional free Socrata app token (`SOCRATA_APP_TOKEN`, see `.env.example`) can be added as a repository secret. Once a year, when the Census Bureau publishes a new ACS 5-year release, bump `CURRENT` and `PREVIOUS` in `pipeline/districtpulse/acs.py`.
 
@@ -66,3 +68,4 @@ Built in phases; see the project spec.
 - Phase 4 (311 requests for Los Angeles, San Francisco, San Jose, Oakland and Sacramento; ZIP code map layer and area selection; click-a-number trend panel) is complete.
 - Phase 5 (home insurance non-renewals from CDI, housing permits vs. state target from HCD, rule-based "What's happening" insights from `config/insight_rules.json`) is complete.
 - Phase 6 (legislators with portraits on district and city pages, U.S. House members-elect until Jan. 3, 2027; search by district, city, legislator or address; pages for Los Angeles, San Francisco, San Jose, Oakland, Sacramento and Long Beach; meta descriptions and social preview images) is complete.
+- Phase 7 (projects tab: state budget projects for Senate and Assembly districts from the Budget Acts of 2017 onward; federal Community Project Funding for U.S. House districts, fiscal years 2022 onward, with the member who requested each) is complete.

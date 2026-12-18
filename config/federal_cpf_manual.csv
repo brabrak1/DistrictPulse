@@ -1,0 +1,29 @@
+# California House Community Project Funding rows typed in by hand from tables with no text layer.
+# FY2026 Homeland Security: the enacted table (P.L. 119-86) is a scanned image; rows read from it 2026-12-17.
+# FY2027 Military Construction-VA: the only FY2027 bill enacted so far (P.L. 119-163); one California House project.
+fiscal_year,bill,agency,account,project,recipient,location,amount,house,senate,origination,source_url
+2026,HS,FEMA,Federal Assistance-EOC,Artesia Emergency Operations Center,City of Artesia,,925000,Tran,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Brisbane Glen Park Pump Station Replacement,City of Brisbane,,1145144,Mullin,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,City of Camarillo Hybrid Microgrid Standby Power Resiliency Project,City of Camarillo,,1145144,Brownley,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Chino Hills Fire Risk Reduction Project,City of Chino Hills,,1628000,Kim (CA),,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Emergency Operations Center Upgrades Project,City of Concord,,1034487,DeSaulnier,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,San Francisquito Creek Floodway Study,City of East Palo Alto,,600000,Mullin,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Hillside Natural Area Hazardous Fuels Management,City of El Cerrito,,1145144,Garamendi,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Pump Station Upgrade Project,City of El Segundo,,1145144,Lieu,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,City of Irvine/COAST Wildfire Prevention SR-133 Restoration Project,City of Irvine,,1125000,Min,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Los Alamitos Emergency Operations Center,City of Los Alamitos,,382880,Tran,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Charleston Slough Tide Gates Improvement Project,City of Mountain View,,1145144,Liccardo,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Emergency Operations Center (EOC) Relocation,City of Rancho Cucamonga,,1034487,Aguilar,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Abalone Cove Landslide Stabilization Project,City of Rancho Palos Verdes,,1145144,Lieu,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Klondike Canyon Landslide Emergency Mitigation Project,City of Rancho Palos Verdes,,1145144,Lieu,Schiff,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Sacramento Fire Department EMS Division Integration EOC,City of Sacramento,,1034487,Matsui,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Hazard Mitigation Infrastructure Resiliency Project,City of San Bernardino,,1145144,Aguilar,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,City of Thousand Oaks Community Resilience Center Project,City of Thousand Oaks,,1145144,Brownley,Schiff,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,City of Westlake Village Emergency Operations Center Resilience Project,City of Westlake Village,,336000,Brownley,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Emergency Operations Center Technology Refresh,County of Butte,,130000,LaMalfa,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,County of Orange Emergency Operations Center,County of Orange,,1034487,Correa,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Sacramento County Emergency Operations Center Project,County of Sacramento,,990000,Bera,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-PDM,Seismic Resiliency Reservoir and Transmission Line Improvement Project,Diablo Water District,,1145144,DeSaulnier,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,Rio Vista Emergency Operations Center,Rio Vista Fire Department,,1034487,Thompson (CA),,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2026,HS,FEMA,Federal Assistance-EOC,San Miguel Community Services District Emergency Operations Center,San Miguel Community Services District,,1034487,Panetta,,H,https://www.appropriations.senate.gov/wp-content/uploads/media/doc/fy26_hls_cds.pdf
+2027,MCVA,Air Force,Military Construction,Construct Vehicle Search Area AFRL Gate ECP: Minor Construction,Edwards Air Force Base,"Edwards AFB, CA",4500000,Fong,,H,https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/evo-media-document/fy27-military-construction-veterans-affairs-updated-cpf-table-12.8.pdf

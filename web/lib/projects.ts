@@ -20,19 +20,31 @@ export type StateProject = {
   districts: { sd: [string, number][]; ad: [string, number][] };
 };
 
+export type FederalMember = {
+  name: string;
+  bioguide: string;
+  /** The district the member held when the law passed, e.g. "CA-12" (an older map). */
+  district: string;
+};
+
 export type FederalProject = {
   id: string;
   fy: number;
   amount: number;
-  recipient: string;
   project: string;
-  location: string | null;
-  members: { name: string; district: string | null; house: "House" | "Senate" }[];
-  district: string; // today's U.S. House district, e.g. "ca-12"
-  districtNote: string | null;
+  recipient: string | null;
   agency: string | null;
+  account: string | null;
   bill: string;
+  law: string;
   url: string;
+  members: FederalMember[];
+  senators: string | null;
+  memberUrl: string | null;
+  places: ProjectPlace[];
+  /** point: geocoded address; place or county: named in the text; null: nowhere. */
+  level: "point" | "place" | "county" | null;
+  districts: { ca: [string, number][]; sd: [string, number][]; ad: [string, number][] };
 };
 
 type Data = {
@@ -47,10 +59,11 @@ type Data = {
   federal?: {
     source: string;
     years: number[];
-    skipped: { fy: number; reason: string }[];
+    /** Years with no earmarks, or only some laws passed. */
+    notes: { fy: number; text: string }[];
+    laws: Record<string, string>;
     asOf: string;
     projects: FederalProject[];
-    terms?: string;
   };
 };
 
@@ -85,8 +98,41 @@ export function unplacedStateProjects(): StateProject[] {
   return projects.state.projects.filter((p) => p.level === null);
 }
 
-export function federalProjectsFor(id: string): FederalProject[] {
-  return (projects.federal?.projects ?? []).filter((p) => p.district === id);
+export type PlacedFederal = FederalProject & { share: number };
+
+export type FederalGroups = {
+  /** At a street address in the district, or in a place at least IN_DISTRICT inside it. */
+  inDistrict: PlacedFederal[];
+  sharedPlace: PlacedFederal[];
+  county: PlacedFederal[];
+  /** Requested by the district's current member but placed elsewhere or nowhere. */
+  byMemberElsewhere: FederalProject[];
+};
+
+/** A U.S. House district's federal projects. ``bioguide`` is its current member's. */
+export function federalProjectsFor(id: string, bioguide?: string | null): FederalGroups {
+  const groups: FederalGroups = { inDistrict: [], sharedPlace: [], county: [], byMemberElsewhere: [] };
+  for (const p of projects.federal?.projects ?? []) {
+    const hit = p.districts.ca.find(([d]) => d === id);
+    if (hit) {
+      const placed = { ...p, share: hit[1] };
+      if (p.level === "county") groups.county.push(placed);
+      else if (hit[1] >= IN_DISTRICT) groups.inDistrict.push(placed);
+      else groups.sharedPlace.push(placed);
+    } else if (bioguide && p.members.some((m) => m.bioguide === bioguide)) {
+      groups.byMemberElsewhere.push(p);
+    }
+  }
+  return groups;
+}
+
+export function unplacedFederalProjects(): FederalProject[] {
+  return (projects.federal?.projects ?? []).filter((p) => p.level === null);
+}
+
+/** Federal fiscal year 2026 runs October 2025 to September 2026. */
+export function federalYear(fy: number): string {
+  return `Fiscal year ${fy}`;
 }
 
 export function total(list: { amount: number }[]): number {

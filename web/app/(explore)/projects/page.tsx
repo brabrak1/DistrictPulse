@@ -8,23 +8,26 @@ import {
   projectWords,
   projects,
   total,
+  unplacedFederalProjects,
   unplacedStateProjects,
 } from "@/lib/projects";
+import { FederalTable } from "@/components/FederalProjects";
 import styles from "@/components/Projects.module.css";
 
 export const metadata: Metadata = {
-  title: "State projects with no place named",
+  title: "Projects with no place named",
   description:
-    "California budget projects whose bill text names no city, town or county, so District Pulse can't place them in a district.",
+    "California state budget projects and federal Community Project Funding that name no city, town or county, so District Pulse can't place them in a district.",
 };
 
 export default function UnplacedProjectsPage() {
   const list = unplacedStateProjects();
+  const federal = unplacedFederalProjects();
   const years = byYear(list, (p) => p.year);
   return (
     <>
       <section className="card" aria-labelledby="unplaced-title">
-        <p className="label">State projects</p>
+        <p className="label">State and federal projects</p>
         <h1 id="unplaced-title" className="page-title">
           Projects with no place named
         </h1>
@@ -44,6 +47,11 @@ export default function UnplacedProjectsPage() {
               </a>
             </li>
           ))}
+          {federal.length > 0 ? (
+            <li>
+              <a href="#federal">Federal ({federal.length})</a>
+            </li>
+          ) : null}
         </ul>
       </section>
 
@@ -96,6 +104,23 @@ export default function UnplacedProjectsPage() {
           </div>
         </section>
       ))}
+
+      {federal.length > 0 ? (
+        <section id="federal" className="card" aria-labelledby="federal-heading">
+          <h2 id="federal-heading" className="section-heading">
+            Federal projects with no place found{" "}
+            <span className={styles.yearMeta}>
+              · {federal.length} projects · {formatDollars(total(federal))}
+            </span>
+          </h2>
+          <p className={`small secondary ${styles.groupNote}`}>
+            California Community Project Funding with no street address and no
+            city, town or county District Pulse could find, so it isn&apos;t on
+            a district&apos;s page. Each still names the member who requested it.
+          </p>
+          <FederalTable list={federal} caption="Federal projects with no place found" />
+        </section>
+      ) : null}
 
       <p className={`small secondary ${styles.unplaced}`}>
         Source: {projects.state.source}. Amounts are as last amended, through

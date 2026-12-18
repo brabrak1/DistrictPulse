@@ -1,5 +1,6 @@
 # Monthly refresh: EDD unemployment, Zillow rents, the ZIP code figures,
-# insurance non-renewals, housing permits, the six city pages and the
+# insurance non-renewals, housing permits, the six city pages, state and
+# federal projects (new budget bills and appropriations laws), and the
 # written insights built from them. Legislators update daily, with 311.
 # Commits any changed files in web/public/data and web/data.
 #
@@ -68,6 +69,12 @@ jobs:
       - run: uv run python -m districtpulse.insurance
       - run: uv run python -m districtpulse.housing
       - run: uv run python -m districtpulse.cities
+      - name: Projects (neighborhoods only when not cached)
+        run: |
+          if [ ! -f ../data/build/neighborhoods.json ]; then
+            uv run python -m districtpulse.neighborhoods
+          fi
+          uv run python -m districtpulse.projects
       - run: uv run python -m districtpulse.insights
       - run: uv run pytest -q
 
