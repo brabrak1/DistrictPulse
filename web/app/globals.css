@@ -50,6 +50,15 @@ a:active {
   outline-offset: var(--focus-ring-offset);
 }
 
+/* MapLibre's zoom and attribution buttons swap the outline for a glow; give
+   them the same ring as everything else. */
+.maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible,
+.maplibregl-map .maplibregl-ctrl .maplibregl-ctrl-attrib-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: none;
+}
+
 button {
   font: inherit;
 }

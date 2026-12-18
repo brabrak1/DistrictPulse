@@ -16,9 +16,16 @@
   align-items: start;
 }
 
+/* Pinned beside the page, and never taller than the window: the legend and
+   ZIP picker under the map scroll inside the column instead of staying out of
+   reach until the page bottom (then lurching up all at once). */
 .mapColumn {
   position: sticky;
   top: 32px;
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-radius: var(--radius);
 }
 
 .content {
@@ -36,6 +43,8 @@
   }
   .mapColumn {
     position: static;
+    max-height: none;
+    overflow: visible;
   }
   .content {
     gap: 16px;

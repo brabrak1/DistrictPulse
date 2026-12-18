@@ -22,7 +22,8 @@ import styles from "./DistrictMap.module.css";
 // Free, no-key basemap (OpenFreeMap, OpenStreetMap data). See docs/sources.md.
 const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const SOURCE = "boundaries";
-const ZIPS = "zips";
+/** One ZIP tile file per district type, so the map downloads only the one it shows. */
+const zipSource = (c: ChamberKey) => `zips-${c}`;
 
 // Design-system colors (mirrors styles/tokens.css; MapLibre needs literal values).
 const C = {
@@ -157,6 +158,10 @@ export function DistrictMap() {
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
+        // On touch screens one finger scrolls the page and two move the map,
+        // so swiping down the page over the map doesn't get stuck panning it.
+        // Taps still open districts. Mouse and trackpad are unchanged.
+        cooperativeGestures: window.matchMedia("(pointer: coarse)").matches,
       });
       map = m;
       mapRef.current = m;
@@ -328,12 +333,12 @@ export function DistrictMap() {
         }
 
         // ZIP code pieces of the open district, shaded by the selected metric.
-        map.addSource(ZIPS, {
-          type: "vector",
-          url: `pmtiles://${window.location.origin}/data/zips.pmtiles`,
-          promoteId: "id",
-        });
         for (const c of CHAMBERS) {
+          map.addSource(zipSource(c), {
+            type: "vector",
+            url: `pmtiles://${window.location.origin}/data/zips_${c}.pmtiles`,
+            promoteId: "id",
+          });
           const ids = layerIds(c);
           const none = [
             "==",
@@ -344,7 +349,7 @@ export function DistrictMap() {
             {
               id: ids.zipFill,
               type: "fill",
-              source: ZIPS,
+              source: zipSource(c),
               "source-layer": `zip_${c}`,
               layout: { visibility: "none" },
               filter: none,
@@ -356,7 +361,7 @@ export function DistrictMap() {
             {
               id: ids.zipLine,
               type: "line",
-              source: ZIPS,
+              source: zipSource(c),
               "source-layer": `zip_${c}`,
               layout: { visibility: "none" },
               filter: none,
@@ -381,7 +386,7 @@ export function DistrictMap() {
             {
               id: ids.zipSelected,
               type: "line",
-              source: ZIPS,
+              source: zipSource(c),
               "source-layer": `zip_${c}`,
               layout: { visibility: "none", "line-join": "round" },
               filter: none,
@@ -402,14 +407,14 @@ export function DistrictMap() {
             if (f.id !== zipHover) {
               if (zipHover !== undefined) {
                 map.setFeatureState(
-                  { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                  { source: zipSource(c), sourceLayer: zipLayer, id: zipHover },
                   { hover: false },
                 );
               }
               zipHover = f.id;
               if (zipHover !== undefined) {
                 map.setFeatureState(
-                  { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                  { source: zipSource(c), sourceLayer: zipLayer, id: zipHover },
                   { hover: true },
                 );
               }
@@ -419,7 +424,7 @@ export function DistrictMap() {
           map.on("mouseleave", ids.zipFill, () => {
             if (zipHover !== undefined) {
               map.setFeatureState(
-                { source: ZIPS, sourceLayer: zipLayer, id: zipHover },
+                { source: zipSource(c), sourceLayer: zipLayer, id: zipHover },
                 { hover: false },
               );
             }
@@ -520,10 +525,11 @@ export function DistrictMap() {
     const map = mapRef.current;
     if (!ready || !map || !data || !selected) return;
     const layer = `zip_${selected.chamber}`;
-    map.removeFeatureState({ source: ZIPS, sourceLayer: layer });
+    const source = zipSource(selected.chamber);
+    map.removeFeatureState({ source, sourceLayer: layer });
     for (const z of data.zips) {
       map.setFeatureState(
-        { source: ZIPS, sourceLayer: layer, id: `${data.districtId}~${z.zip}` },
+        { source, sourceLayer: layer, id: `${data.districtId}~${z.zip}` },
         { b: bucket(z.figures[shadeMetric], data.breaks[shadeMetric]) },
       );
     }

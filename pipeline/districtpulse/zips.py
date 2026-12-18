@@ -3,7 +3,7 @@
 The district page lets people pick a ZIP code inside the district. This
 module writes:
 
-- ``web/public/data/zips.pmtiles``: one polygon per (ZIP, district) piece,
+- ``web/public/data/zips_{sd,ad,ca}.pmtiles``: one polygon per (ZIP, district) piece,
   layers ``zip_sd``, ``zip_ad``, ``zip_ca``. Piece ids look like
   ``ad-52~90011``.
 - ``web/public/data/zips.json``: each district's ZIP codes (with the share of
@@ -127,7 +127,11 @@ def build() -> dict:
         for district, g in pieces.sort_values("pop", ascending=False).groupby("district", sort=False):
             district_zips[district] = [[z, s] for z, s in zip(g["zcta"], g["share"]) if s > 0]
 
-    build_pmtiles(layer_files, WEB_DATA / "zips.pmtiles", minimum_zoom=6)
+    # One file per district type: the map shows one at a time, and a shared
+    # file made every tile carry all three (about 3x the download).
+    for name, path in layer_files.items():
+        build_pmtiles({name: path}, WEB_DATA / f"zips_{name.removeprefix('zip_')}.pmtiles", minimum_zoom=6)
+    (WEB_DATA / "zips.pmtiles").unlink(missing_ok=True)
 
     out = {
         "generated": datetime.now(timezone.utc).date().isoformat(),

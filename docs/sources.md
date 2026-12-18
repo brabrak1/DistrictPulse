@@ -132,7 +132,7 @@ Verified 2026-12-16. Pipeline: `pipeline/districtpulse/requests311.py`. Category
 ## ZIP code areas (Phase 4)
 
 - **Boundaries:** https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip (66 MB, public domain).
-  - Each ZIP is intersected with each district to make `web/public/data/zips.pmtiles`.
+  - Each ZIP is intersected with each district to make `web/public/data/zips_{sd,ad,ca}.pmtiles` (one file per district type).
   - Slivers smaller than 0.25 km² that have no 2020 residents are dropped.
 - **ZIP figures** (`web/public/data/zips.json`):
   - ACS 2020–2024 ZCTA rows from the same summary files as Phase 2. Poverty is shown only when its MOE is at most 10 points.
